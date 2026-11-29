@@ -30,7 +30,7 @@ O primeiro termo é o valor presente do crédito efetivamente recebido: quanto m
 
 O bem-estar agregado $\mathcal{W}(M)$ é a média de $U_i$ sobre as cotas que permanecem no grupo até a contemplação. Uma cota não contemplada até a última assembleia conta como contemplada nela, que é o que ocorre no encerramento do grupo. As cotas excluídas ficam fora dessa média e entram pelo quarto critério.
 
-A forma de $U_i$ é deliberadamente simples. Ela não captura aversão ao risco, nem o uso que o participante faria do bem, nem o custo de recorrer a crédito fora do consórcio enquanto espera. O objetivo não é medir o bem-estar em reais, e sim ordenar mecanismos sob uma métrica que use apenas o que o modelo determina: a urgência de cada um, quando recebeu e quanto pagou.
+A escolha de ordenar mecanismos pela utilidade dos participantes, e não pela receita da administradora ou pelo volume de lances, segue a comparação entre associações aleatórias e por lance de Besley, Coate e Loury [-@besley1993economics]. A forma de $U_i$ é deliberadamente simples. Ela não captura aversão ao risco, que Klonner [-@klonner2003rotating] mostra ser central para explicar a preferência pelas associações por lance, nem o uso que o participante faria do bem, nem o custo de recorrer a crédito fora do consórcio enquanto espera. O objetivo não é medir o bem-estar em reais, e sim ordenar mecanismos sob uma métrica que use apenas o que o modelo determina: a urgência de cada um, quando recebeu e quanto pagou.
 
 ## Dispersão do tempo de espera
 
@@ -38,7 +38,7 @@ O segundo critério, $\mathcal{E}(M)$, é o desvio-padrão de $w_i$ entre as mes
 
 ## Instabilidade do fundo
 
-O terceiro critério, $\mathcal{S}(M)$, é a fração das assembleias em que o sorteio previsto não ocorre por falta de saldo, havendo cota ativa elegível. É uma medida direta de quando o fundo comum deixa de cumprir o que o contrato promete ao participante que não oferta lance. A escolha dessa medida, e não de outras possíveis como o saldo ocioso ou o risco de insolvência no encerramento, segue de duas observações. O saldo ocioso tem leitura ambígua: saldo alto pode significar tanto folga quanto ineficiência na alocação. E a insolvência do grupo não ocorre no modelo, em que as saídas nunca excedem as entradas (seção 6.4). O que pode ocorrer, e varia com o mecanismo, é o fundo chegar à assembleia sem saldo para o sorteio, o que acontece, por exemplo, quando um lance livre alto e um embutido alto esvaziam o caixa no mês anterior.
+O terceiro critério, $\mathcal{S}(M)$, é a fração das assembleias em que o sorteio previsto não ocorre por falta de saldo, havendo cota ativa elegível. É uma medida direta de quando o fundo comum deixa de cumprir o que o contrato promete ao participante que não oferta lance. A escolha dessa medida, e não de outras possíveis como o saldo ocioso ou o risco de insolvência no encerramento, segue de duas observações. O saldo ocioso tem leitura ambígua: saldo alto pode significar tanto folga quanto ineficiência na alocação. E a insolvência do grupo não ocorre no modelo, em que as saídas nunca excedem as entradas (seção 6.3). O que pode ocorrer, e varia com o mecanismo, é o fundo chegar à assembleia sem saldo para o sorteio, o que acontece, por exemplo, quando um lance livre alto e um embutido alto esvaziam o caixa no mês anterior.
 
 ## Tempo de restituição aos excluídos
 
@@ -50,6 +50,6 @@ A hipótese H3 afirma que existe ao menos um desenho admissível que domina o vi
 
 A primeira é a comparação no ponto calibrado. Cada grupo do desenho experimental é simulado da formação ao encerramento sob cada mecanismo, com as mesmas sementes, de modo que as diferenças entre mecanismos não incluam ruído de amostragem entre grupos. Para cada critério, calcula-se a diferença média em relação a $M_0$, ponderada pela composição do painel de dados, com intervalo de confiança de 95% obtido por reamostragem de administradoras. O mecanismo $M$ domina $M_0$ se ao menos um critério melhora com o intervalo inteiro do lado favorável e nenhum critério tem o intervalo inteiro do lado desfavorável.
 
-A segunda parte é a robustez. A comparação é repetida para dez vetores de parâmetros sorteados entre os obtidos no bootstrap da calibração (seção 6.3). Em cada um, considera-se que um critério melhora ou piora quando a diferença pontual ultrapassa 1% do nível observado em $M_0$. A dominância é considerada robusta se se mantiver em ao menos oito dos dez sorteios.
+A segunda parte é a robustez. A comparação é repetida para dez vetores de parâmetros sorteados entre os obtidos no bootstrap da calibração (seção 6.2). Em cada um, considera-se que um critério melhora ou piora quando a diferença pontual ultrapassa 1% do nível observado em $M_0$. A dominância é considerada robusta se se mantiver em ao menos oito dos dez sorteios.
 
 Os limiares de 95%, 1% e oito em dez são convenções, e outras seriam defensáveis. O que importa para a validade do teste é que foram fixados antes de qualquer resultado da comparação. Em todos os mecanismos, a política de lance dos participantes é a mesma; a seção 4.5 discute o que isso implica para a leitura da regra.

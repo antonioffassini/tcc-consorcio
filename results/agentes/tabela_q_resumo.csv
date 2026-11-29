@@ -1,0 +1,5 @@
+desenho,estados_visitados,celulas_nao_atualizadas_em_visitados,estados_visitados_com_celula_nao_atualizada,massa_estados_com_celula_nao_atualizada,margem_mediana_melhor_segunda,frac_estados_margem_menor_0_005,estados_total,estados_menos_100,massa_10_estados_mais_visitados,acoes_por_estado_mediana,lance_guloso_medio_ponderado,frac_estados_mesma_acao_que_M0
+M0,214,235,84,0.4408,0.00496,0.5072,240,16,0.4092,11.0,0.3762,1.0
+M2,208,183,78,0.4275,0.00565,0.4734,240,14,0.4121,11.0,0.3846,0.2886
+"M3rs(0,05)",222,211,84,0.4281,0.00657,0.448,240,21,0.3996,11.0,0.3766,0.3084
+M4,222,276,90,0.4309,0.0049,0.5,240,29,0.3973,11.0,0.3526,0.3318

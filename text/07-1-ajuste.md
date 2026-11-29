@@ -27,6 +27,8 @@ paginas_alvo: 4
 
 # Ajuste aos momentos observados
 
+Os resultados estão divididos em dois capítulos, pela forma como o comportamento de lance entra na simulação, e dentro de cada um seguem a ordem em que as hipóteses foram testadas, e não a ordem em que foram numeradas. Este capítulo usa o comportamento calibrado: a política paramétrica da seção 4.1, ajustada aos dados e mantida igual sob todos os desenhos. Nele, o modelo é ajustado aos dados (seção 7.1) e confrontado com as estatísticas que não viu (H2, seção 7.2), e só então os desenhos são comparados (H3, seções 7.3 e 7.4). O Capítulo 8 troca essa política por agentes que aprendem a ofertar sob cada regra: mostra o que eles aprendem (seção 8.1), compara o lance aprendido com a teoria estática (H1, seção 8.2), refaz a comparação entre desenhos com o lance adaptado (H4, seção 8.3) e busca um desenho que resista a essa adaptação (seção 8.4). Cada passo foi registrado antes de rodar, e o que mudou depois de ver um resultado está dito no lugar em que mudou.
+
 Esta seção apresenta o resultado da calibração do modelo e o caminho que levou até ele. O caminho importa: o modelo calibrado aqui é a quarta versão do simulador, e as anteriores foram abandonadas ou revistas por motivos que os próprios dados, os contratos ou a plausibilidade econômica indicaram. Registrar esses motivos é parte do resultado, porque mostra quais suposições os agregados do Bacen são capazes de rejeitar.
 
 ## O modelo calibrado
@@ -62,13 +64,19 @@ $\hat\phi_1$ está identificado, com intervalo afastado de zero. Ele mede quanto
 
 $\hat{\bar r}$ indica que, além da restituição garantida, cada assembleia restitui excluídos até cerca de 0,158 crédito. O parâmetro está bem identificado e é ele que permite ao modelo reproduzir o peso dos excluídos no uso do fundo. O valor é da mesma ordem do limite que um dos regulamentos fixa, de 20% do menor crédito do grupo por assembleia [@portoseguro2025regulamento, art. 35.1], sem que esse limite tenha sido imposto à calibração.
 
+**Figura 7.1 — Momentos de calibração no Bacen (com dois erros-padrão) e no modelo calibrado.**
+
+![](results/figuras/fig_ajuste.png){width=90%}
+
+Fonte: elaborado pelos autores (`results/calibracao_momentos.csv`).
+
 ## Do protótipo ao modelo revisado
 
-O modelo da Tabela 7.1 é o quarto; as três primeiras versões são as da Tabela 7.3. A Tabela 7.3 mostra os mesmos momentos nas três versões: o protótipo de 26 de outubro, o modelo calibrado de 16 de novembro e o modelo revisado de 19 de novembro. As duas últimas linhas são momentos de teste, discutidos na seção 7.2, e aparecem aqui porque foram eles que motivaram a última revisão.
+O modelo da Tabela 7.1 é o quarto; as três primeiras versões são as da Tabela 7.3. A Tabela 7.3 mostra os mesmos momentos nas três versões: o protótipo (primeira versão), o primeiro modelo calibrado (segunda versão) e o modelo revisado pelos regulamentos (terceira versão). As duas últimas linhas são momentos de teste, discutidos na seção 7.2, e aparecem aqui porque foram eles que motivaram a última revisão.
 
 **Tabela 7.3 — Momentos nas três versões do modelo**
 
-| Momento | Dado | Protótipo (26/10) | Modelo de 16/11 | Modelo revisado (19/11) |
+| Momento | Dado | Protótipo (v1) | Calibrado (v2) | Revisado (v3) |
 |---|---|---|---|---|
 | Média da fração de lance | 0,7344 | 0,7672 | 0,7384 | 0,7420 |
 | Dispersão da fração de lance | 0,1163 | 0,0125 | 0,1173 | 0,1247 |
@@ -77,7 +85,7 @@ O modelo da Tabela 7.1 é o quarto; as três primeiras versões são as da Tabel
 | Spearman lance × tamanho (teste) | 0,3161 | não calculado | 0,0212 | 0,5320 |
 | Meses sem contemplação (teste) | 0,0663 | 0,1795 | 0,0398 | 0,0531 |
 
-Fonte: `results/versoes_modelo.csv`. No protótipo, a dispersão é entre grupos, e não entre administradoras, e a fração dos sorteios a excluídos foi calculada na rodada de 15 de novembro com as regras do protótipo (`results/sim_heterogeneidade.csv`).
+Fonte: `results/versoes_modelo.csv`. No protótipo, a dispersão é entre grupos, e não entre administradoras, e a fração dos sorteios a excluídos foi calculada numa rodada posterior, com as regras do protótipo (`results/sim_heterogeneidade.csv`).
 
 Seis suposições caíram entre a primeira e a terceira versão, e três entre a terceira e a quarta. O Quadro 7.1 as reúne, com o sinal que as denunciou e o que mudou.
 
@@ -89,7 +97,7 @@ Seis suposições caíram entre a primeira e a terceira versão, e três entre a
 | Dispersão entre administradoras vinda só dos tipos | Dispersão de 0,0125 entre grupos, contra 0,1163 entre administradoras | Camada de heterogeneidade contratual por administradora (seção 4.2) |
 | Número fixo de sorteios por administradora | No nível que dá a média, essa forma já gera dispersão acima da observada, sem espaço para heterogeneidade | Forma descartada antes da calibração (`results/sim_forma_heterogeneidade.csv`) |
 | Ativas e excluídas no mesmo sorteio | Só 0,3567 dos sorteios iam a excluídos, contra 0,7342 | Sorteio de excluídas separado, com teto $\bar r$, como em três dos quatro regulamentos |
-| Sorteios por assembleia proporcionais à capacidade do grupo; sobra sem sorteio | Spearman simulado de 0,0212 no teste de 16/11, contra 0,3161; nenhum regulamento fixa número de sorteios | Um sorteio previsto; heterogeneidade passa ao destino da sobra |
+| Sorteios por assembleia proporcionais à capacidade do grupo; sobra sem sorteio | Spearman simulado de 0,0212 no teste da segunda versão, contra 0,3161; nenhum regulamento fixa número de sorteios | Um sorteio previsto; heterogeneidade passa ao destino da sobra |
 | Teto do embutido de 25% do crédito | Leitura dos regulamentos | 30%, como nos dois que o fixam (Itaú, cl. 14.6; Santander) |
 | Mediana da urgência igual a 1 | Equivale a descontar a espera a cerca de 172% ao ano | Mediana 0,2, cerca de 22% ao ano (seção 4.2) |
 | Fração de administradoras que sorteiam a sobra calibrada | Bootstrap de 0 a 1: não identificada | Cláusula tirada dos regulamentos; $\eta_0$ para as demais (seção 4.2) |
@@ -97,8 +105,8 @@ Seis suposições caíram entre a primeira e a terceira versão, e três entre a
 
 Fontes: `results/versoes_modelo.csv`, `results/sim_heterogeneidade.csv`, `results/sim_forma_heterogeneidade.csv`.
 
-A primeira e a segunda correção vieram dos fatos estilizados e da primeira rodada, antes da calibração. A terceira foi decidida só com momentos de calibração. As três últimas vieram de outro lugar: o modelo de 16 de novembro ajustava os momentos de calibração quase exatamente, e foi o teste fora da amostra que mostrou um problema. O Spearman simulado perto de zero indicava que a regra de vagas proporcional à capacidade anulava, por construção, a relação entre tamanho do grupo e lance: se o número de sorteios cresce com o tamanho, o saldo que sobra para o lance não cresce. A suspeita levou à leitura dos regulamentos de cinco administradoras, que mostrou três divergências entre o modelo e a prática contratual. Com o modelo revisado, o Spearman simulado passa a 0,5320: excede o dado, mas tem o sinal e a ordem de grandeza certos.
+A primeira e a segunda correção vieram dos fatos estilizados e da primeira rodada, antes da calibração. A terceira foi decidida só com momentos de calibração. As três últimas vieram de outro lugar: o modelo da segunda versão ajustava os momentos de calibração quase exatamente, e foi o teste fora da amostra que mostrou um problema. O Spearman simulado perto de zero indicava que a regra de vagas proporcional à capacidade anulava, por construção, a relação entre tamanho do grupo e lance: se o número de sorteios cresce com o tamanho, o saldo que sobra para o lance não cresce. A suspeita levou à leitura dos regulamentos de cinco administradoras, que mostrou três divergências entre o modelo e a prática contratual. Com o modelo revisado, o Spearman simulado passa a 0,5320: excede o dado, mas tem o sinal e a ordem de grandeza certos.
 
 Dois erros de implementação foram corrigidos no mesmo período, sem efeito sobre os resultados. Uma mudança na regra de parcela, que a recalculava a cada assembleia, quebrou o teste que exige a contemplação de todas as cotas até o encerramento, e foi revertida para a parcela fixa da seção 4.1. A interpolação da superfície propagava valores ausentes de um nó para os vizinhos; corrigida, a recalibração deu o mesmo ponto.
 
-O episódio tem uma consequência metodológica que a seção 7.2 trata com cuidado: a revisão de 19 de novembro foi motivada pelos regulamentos, mas feita depois de conhecido o resultado do teste de 16 de novembro. O teste do modelo revisado não é cego. Os resultados da versão de 16 de novembro ficaram arquivados (`results/arquivo_2026-11-16/`), e essa versão é mantida como análise de sensibilidade da comparação entre mecanismos (seção 7.5).
+O episódio tem uma consequência metodológica que a seção 7.2 trata com cuidado: a revisão que deu origem à terceira versão foi motivada pelos regulamentos, mas feita depois de conhecido o resultado do teste da segunda. O teste do modelo revisado não é cego. Os resultados da segunda versão ficaram arquivados no repositório, e essa versão é mantida como análise de sensibilidade da comparação entre mecanismos (seção 7.4).

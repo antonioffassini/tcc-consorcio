@@ -1,6 +1,6 @@
 ---
 secao: 6.5
-titulo: Validação II: sobre-identificação
+titulo: "Validação II: sobre-identificação"
 status: rascunho
 responsavel:
 insumos:

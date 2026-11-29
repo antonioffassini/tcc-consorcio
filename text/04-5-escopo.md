@@ -41,4 +41,4 @@ Não se modelam o mercado secundário de cotas, a concorrência entre administra
 
 ## Leitura conjunta
 
-As simplificações não pesam igual para os três mecanismos. A política fixa é a mais relevante para $M_2$, cuja vantagem teórica depende justamente da mudança de comportamento. As simplificações sobre inadimplência e recolocação afetam os três mecanismos da mesma forma e deslocam níveis mais do que diferenças. Os resultados do Capítulo 7 são lidos com essa assimetria em mente.
+As simplificações não pesam igual para os três mecanismos. A política fixa é a mais relevante para $M_2$, cuja vantagem teórica depende justamente da mudança de comportamento. As simplificações sobre inadimplência e recolocação afetam os três mecanismos da mesma forma e deslocam níveis mais do que diferenças. Os resultados dos Capítulos 7 e 8 são lidos com essa assimetria em mente.

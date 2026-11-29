@@ -19,10 +19,10 @@ As hipóteses são afirmações verificáveis que, em conjunto, sustentam a prop
 
 | Hipótese | Papel | Responde a | Verificação |
 |---|---|---|---|
-| H1 — Insuficiência da teoria estática | auxiliar | Q1 | Agentes de aprendizado por reforço sob o desenho vigente (seção 7.3) |
+| H1 — Insuficiência da teoria estática | auxiliar | Q1 | Agentes de aprendizado por reforço sob o desenho vigente (seção 8.2) |
 | H2 — Adequação empírica do modelo | validação | Q2 | Ajuste por momentos simulados e teste em momentos reservados (seções 7.1 e 7.2) |
-| H3 — Dominância de desenho alternativo | comparação | Q3 | Comparação entre mecanismos com comportamento fixo e varredura de robustez (seções 7.4 e 7.5) |
-| H4 — Persistência da ordenação com lance adaptado | central | Q4 | Comparação entre mecanismos com agentes treinados sob cada desenho (seção 7.6) |
+| H3 — Dominância de desenho alternativo | comparação | Q3 | Comparação entre mecanismos com comportamento fixo e varredura de robustez (seções 7.3 e 7.4) |
+| H4 — Persistência da ordenação com lance adaptado | central | Q4 | Comparação entre mecanismos com agentes treinados sob cada desenho (seção 8.3) |
 
 Fonte: elaborado pelos autores.
 

@@ -30,17 +30,21 @@ num	arquivo	titulo	paginas	insumos	escopo
 5.4	05-4-momentos	Momentos-alvo para calibração	3	results/momentos	Quais momentos, por quê, e quais ficam de fora para sobre-identificar.
 5.5	05-5-limitacoes-dados	Limitações dos dados	2	nenhum	O que não é observável e o que isso impede de afirmar.
 6.1	06-1-arquitetura	Arquitetura da simulação	4	src/sim	Componentes, loop, seeds, custo computacional.
-6.2	06-2-agentes	Agentes de aprendizado por reforço	5	src/agents	Algoritmo, representação de estado, recompensa, treinamento.
-6.3	06-3-smm	Calibração por Simulated Method of Moments	5	src/calib	Função objetivo, pesos, otimizador, erros-padrão.
-6.4	06-4-validacao-analitica	Validação I: casos-limite com solução fechada	4	apêndice A; results/validacao	Marco de validação do solver.
-6.5	06-5-validacao-cross	Validação II: sobre-identificação	3	results/overid	Teste em momentos não usados na calibração.
+6.2	06-2-smm	Calibração por Simulated Method of Moments	5	src/calib	Função objetivo, pesos, otimizador, erros-padrão.
+6.3	06-3-validacao-analitica	Validação I: casos-limite com solução fechada	4	apêndice A; results/validacao	Marco de validação do solver.
+6.4	06-4-validacao-cross	Validação II: sobre-identificação	3	results/overid	Teste em momentos não usados na calibração.
+6.5	06-5-agentes	Agentes de aprendizado por reforço	5	src/agents	Algoritmo, representação de estado, recompensa, treinamento.
 6.6	06-6-protocolo	Protocolo experimental e reprodutibilidade	2	Makefile	Seeds, versões, comando único.
 7.1	07-1-ajuste	Ajuste aos momentos observados	4	results/	
 7.2	07-2-overid	Testes de sobre-identificação	3	results/	
-7.3	07-3-equilibrio	Equilíbrio emergente vs. teoria clássica	4	results/	
-7.4	07-4-mecanismos	Comparação entre mecanismos	5	results/	
-7.5	07-5-robustez	Robustez da ordenação	4	results/	A afirmação central. Varredura do espaço de parâmetros.
-8.1	08-1-implicacoes	Implicações para o desenho regulatório	3	cap. 7	Prescritivo com cautela. NÃO redigir norma.
-8.2	08-2-tradeoffs	Trade-offs entre critérios	2	cap. 7	
-8.3	08-3-ameacas	Ameaças à validade	3	nenhum	Honesto e exaustivo. Blindagem contra a banca.
-9	09-conclusao	Conclusão e trabalhos futuros	3	tudo	
+7.3	07-3-mecanismos	Comparação entre mecanismos	5	results/	
+7.4	07-4-robustez	Robustez da ordenação	4	results/	Robustez de H3: varredura dos parâmetros calibrados, escala da urgência, versões do modelo.
+8.1	08-1-aprendizado	O que os agentes aprenderam	5	results/agentes (tabelas Q)	Tabela Q, cobertura, política sob cada desenho, convergência pela leitura corrigida.
+8.2	08-2-equilibrio	Lance aprendido e teoria estática	4	results/agentes	H1: lance aprendido sob M0 contra a previsão estática.
+8.3	08-3-lance-adaptado	Comparação com lance adaptado (H4)	3	results/agentes	H4: H3 refeita com agentes treinados sob cada desenho.
+8.4	08-4-desenho-robusto	Um desenho robusto ao aprendizado	4	results/agentes	H5 (exploratória): família, M4, teste em B, segunda semente.
+9.1	09-1-implicacoes	Implicações para o desenho regulatório	3	caps. 7 e 8	Prescritivo com cautela. NÃO redigir norma.
+9.2	09-2-tradeoffs	Trade-offs entre critérios	2	caps. 7 e 8	
+9.3	09-3-ameacas	Ameaças à validade	3	nenhum	Honesto e exaustivo. Blindagem contra a banca.
+10	10-conclusao	Conclusão e trabalhos futuros	3	tudo	
+B	11-apendice-b-decisoes	Registro de decisões da pesquisa	3	ESTADO.md §4	Resumo do log de decisões: data, decisão, se foi antes ou depois do resultado que governa.

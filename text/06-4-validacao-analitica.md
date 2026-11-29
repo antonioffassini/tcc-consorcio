@@ -1,6 +1,6 @@
 ---
 secao: 6.4
-titulo: Validação I: casos-limite com solução fechada
+titulo: "Validação I: casos-limite com solução fechada"
 status: rascunho
 responsavel:
 insumos:

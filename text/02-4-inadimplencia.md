@@ -43,4 +43,4 @@ A conjunção das regras acima produz uma característica que nenhum modelo da l
 
 Em consequência, a probabilidade de contemplação de um participante ativo depende não apenas de quantos concorrentes ativos existem, mas de quantas cotas excluídas aguardam restituição — quantidade que é ela própria função da inadimplência acumulada do grupo. O sistema tem, portanto, realimentação: inadimplência gera exclusões, exclusões aumentam a demanda por recursos do fundo, o que reduz a disponibilidade para contemplações e alonga a espera dos adimplentes.
 
-Esse acoplamento será representado explicitamente na dinâmica de transição do modelo formulado no Capítulo 4, e é uma das dimensões em que os desenhos alternativos avaliados no Capítulo 7 podem diferir do desenho vigente.
+Esse acoplamento será representado explicitamente na dinâmica de transição do modelo formulado no Capítulo 4, e é uma das dimensões em que os desenhos alternativos avaliados nos Capítulos 7 e 8 podem diferir do desenho vigente.

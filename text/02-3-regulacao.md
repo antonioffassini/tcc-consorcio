@@ -16,7 +16,7 @@ paginas_alvo: 3
 
 # Arcabouço regulatório
 
-Esta seção delimita o conjunto de regras que restringe o espaço de mecanismos admissíveis. O objetivo não é análise jurídica do sistema de consórcios, mas a identificação precisa da fronteira dentro da qual desenhos alternativos de contemplação podem ser propostos no Capítulo 7. Um mecanismo que exija alteração legal e um mecanismo implementável por norma infralegal não têm o mesmo estatuto prescritivo, e o trabalho precisa distingui-los.
+Esta seção delimita o conjunto de regras que restringe o espaço de mecanismos admissíveis. O objetivo não é análise jurídica do sistema de consórcios, mas a identificação precisa da fronteira dentro da qual desenhos alternativos de contemplação podem ser propostos nos Capítulos 7 e 8. Um mecanismo que exija alteração legal e um mecanismo implementável por norma infralegal não têm o mesmo estatuto prescritivo, e o trabalho precisa distingui-los.
 
 ## Hierarquia normativa
 
@@ -40,6 +40,6 @@ a) A contemplação por sorteio e por lance está estabelecida em lei. Um desenh
 
 b) O condicionamento da contemplação à suficiência de recursos é legal e não pode ser relaxado por desenho alternativo;
 
-c) As regras de apuração do lance — modalidades admitidas, critério de desempate, precedência entre canais, tratamento do lance embutido — situam-se em norma infralegal e em contrato. **É neste espaço que residem os desenhos alternativos comparáveis**, e é a ele que o Capítulo 7 se restringe;
+c) As regras de apuração do lance — modalidades admitidas, critério de desempate, precedência entre canais, tratamento do lance embutido — situam-se em norma infralegal e em contrato. **É neste espaço que residem os desenhos alternativos comparáveis**, e é a ele que os Capítulos 7 e 8 se restringem;
 
 d) A prevalência do interesse do grupo sobre o interesse individual, princípio expresso na lei, é o fundamento normativo que legitima adotar o bem-estar agregado dos participantes e a estabilidade do fundo como critérios de avaliação, e não o resultado individual de um consorciado.

@@ -19,7 +19,7 @@ paginas_alvo: 3
 
 # Testes de sobre-identificação
 
-A hipótese H2 afirma que o modelo calibrado só nos agregados publicados reproduz momentos que não foram usados na calibração. Esta seção aplica o teste da seção 6.5, com a regra registrada antes do primeiro resultado, à versão atual do modelo e às duas versões anteriores.
+A hipótese H2 afirma que o modelo calibrado só nos agregados publicados reproduz momentos que não foram usados na calibração. É um teste de especificação no sentido da inferência indireta: se o modelo estiver bem especificado, as estatísticas que ele não foi ajustado para reproduzir devem ficar dentro do erro de medida [@gourieroux1993indirect]. Esta seção aplica o teste da seção 6.4, com a regra registrada antes do primeiro resultado, à versão atual do modelo e às duas versões anteriores.
 
 ## Resultado na versão atual
 
@@ -47,7 +47,7 @@ O teste é, portanto, capaz de rejeitar um modelo que inverta o sinal da relaç�
 
 **Tabela 7.5 — Teste de H2 nas três versões calibradas**
 
-| | 16/11 | 19/11 | 22/11 (atual) |
+| | Segunda versão | Terceira versão | Quarta versão (atual) |
 |---|---|---|---|
 | Spearman simulado (dado: 0,3161) | 0,0212 | 0,5320 | 0,5213 |
 | Razão no Spearman | −1,78 | 1,53 | 1,45 |
@@ -55,13 +55,13 @@ O teste é, portanto, capaz de rejeitar um modelo que inverta o sinal da relaç�
 | $J$ | 4,671 | 2,563 | 3,119 |
 | Valor-p | 0,0967 | 0,278 | 0,210 |
 
-Fontes: elaborado pelos autores (`results/arquivo_2026-11-16/h2_teste.csv`, `results/arquivo_2026-11-19/h2_teste.csv`, `results/h2_teste.csv`).
+Fontes: elaborado pelos autores (`results/h2_teste.csv` e resultados arquivados das versões anteriores).
 
-Nenhuma versão é rejeitada pela regra formal. Na de 16 de novembro, a não rejeição vinha da incerteza, e não da proximidade: o Spearman simulado era quase nulo. Foi esse resultado, junto com a leitura dos regulamentos, que levou à revisão de 19 de novembro (seção 7.1). A versão atual difere da de 19 de novembro na escala da urgência, na cláusula da sobra tirada dos regulamentos e na calibração de $\phi_1$; o resultado de H2 praticamente não muda entre as duas.
+Nenhuma versão é rejeitada pela regra formal. Na segunda, a não rejeição vinha da incerteza, e não da proximidade: o Spearman simulado era quase nulo. Foi esse resultado, junto com a leitura dos regulamentos, que levou à revisão da terceira versão (seção 7.1). A versão atual difere da terceira na escala da urgência, na cláusula da sobra tirada dos regulamentos e na calibração de $\phi_1$; o resultado de H2 praticamente não muda entre as duas.
 
 ## O peso das rodadas posteriores
 
-Os testes não valem o mesmo. Só o primeiro é cego: a regra foi escrita antes, e o modelo não havia sido ajustado para os momentos de teste. A revisão de 19 de novembro foi motivada pelos regulamentos, mas feita depois de visto o primeiro resultado, e não se pode descartar que a escolha entre as revisões possíveis tenha sido influenciada pelo que se sabia sobre o Spearman. A versão atual herda essa condição. Duas circunstâncias reduzem, sem eliminar, o problema: as revisões levaram o modelo para regras descritas nos contratos, e não para uma forma escolhida pelo ajuste; e o Spearman simulado excede o dado, o que não seria o resultado de um ajuste dirigido ao momento.
+Os testes não valem o mesmo. Só o primeiro é cego: a regra foi escrita antes, e o modelo não havia sido ajustado para os momentos de teste. A revisão da terceira versão foi motivada pelos regulamentos, mas feita depois de visto o primeiro resultado, e não se pode descartar que a escolha entre as revisões possíveis tenha sido influenciada pelo que se sabia sobre o Spearman. A versão atual herda essa condição. Duas circunstâncias reduzem, sem eliminar, o problema: as revisões levaram o modelo para regras descritas nos contratos, e não para uma forma escolhida pelo ajuste; e o Spearman simulado excede o dado, o que não seria o resultado de um ajuste dirigido ao momento.
 
 A fração de meses sem contemplação tem uma contaminação anterior, declarada na seção 5.4. A regra secundária, só com o Spearman, existe por isso, e ela também não rejeita.
 

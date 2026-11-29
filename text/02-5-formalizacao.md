@@ -6,6 +6,7 @@ responsavel:
 insumos:
 fontes:
 excecoes:
+  - 285
 paginas_alvo: 3
 ---
 
@@ -31,17 +32,17 @@ As seções anteriores descreveram o consórcio em linguagem institucional. Esta
 
 Cada uma das características abaixo, isoladamente, já dificulta a obtenção de equilíbrio em forma fechada; em conjunto, a inviabilizam para grupos de tamanho realista.
 
-**Prêmio de oferta estocástica.** O número de contemplações por assembleia é endógeno ao saldo do fundo, que por sua vez depende da adimplência agregada. O participante disputa um número incerto de vagas, e não um prêmio único.
+**Prêmio de oferta estocástica.** O número de contemplações por assembleia é endógeno ao saldo do fundo, que por sua vez depende da adimplência agregada. O participante disputa um número incerto de vagas, e não um prêmio único. Os modelos de associações rotativas supõem um único fundo por encontro [@besley1993economics; @klonner2008private], e a análise clássica do leilão de várias unidades idênticas supõe a quantidade ofertada conhecida [@vickrey1961counterspeculation]; no consórcio, a quantidade é resultado da própria assembleia.
 
-**Restrição de liquidez com duas tecnologias.** A capacidade de ofertar é limitada, mas o lance embutido oferece uma via alternativa com custo de oportunidade distinto. A escolha de modalidade é parte da estratégia.
+**Restrição de liquidez com duas tecnologias.** A capacidade de ofertar é limitada, mas o lance embutido oferece uma via alternativa com custo de oportunidade distinto. A escolha de modalidade é parte da estratégia. Na literatura de associações rotativas, a restrição de liquidez aparece como ausência de acesso ao crédito [@besley1993economics] ou como o custo de captar fora os recursos que complementam o fundo recebido [@klonner2008private], mas não como uma segunda forma de pagar o próprio lance.
 
-**Repetição com população decrescente.** Cada contemplação retira um concorrente da disputa e altera a distribuição de tipos entre os remanescentes. O jogo da assembleia seguinte não é o mesmo da anterior, e a inferência sobre os tipos dos concorrentes evolui ao longo do plano.
+**Repetição com população decrescente.** Cada contemplação retira um concorrente da disputa e altera a distribuição de tipos entre os remanescentes. O jogo da assembleia seguinte não é o mesmo da anterior, e a inferência sobre os tipos dos concorrentes evolui ao longo do plano. É a estrutura das associações rotativas por lance, uma sequência de leilões em que quem recebe o fundo deixa de concorrer [@besley1993economics; @klonner2008private], com a diferença de que, no consórcio, a sequência tem centenas de etapas, e não algumas dezenas.
 
-**Realimentação por exclusão.** Inadimplência e exclusão alteram simultaneamente o número de concorrentes e a disponibilidade de recursos, em sentidos opostos, com efeito líquido dependente do estado.
+**Realimentação por exclusão.** Inadimplência e exclusão alteram simultaneamente o número de concorrentes e a disponibilidade de recursos, em sentidos opostos, com efeito líquido dependente do estado. Pelas regras da Resolução BCB n. 285/2023, a cota excluída continua a disputar sorteios para restituição, e a vaga pode ser recolocada [@bcb2023res285], de modo que o mesmo evento retira um concorrente da disputa pelo crédito e acrescenta um à disputa pelo fundo.
 
 ## Consequência
 
-O objeto é um jogo bayesiano dinâmico, de horizonte finito, com informação privada bidimensional, restrição orçamentária, população variável e prêmio de oferta endógena. Os modelos analíticos disponíveis na literatura de associações rotativas de poupança e crédito, revistos no Capítulo 3, obtêm resultados sob simplificações que removem ao menos duas dessas quatro características — tipicamente, assumindo prêmio único por período e ausência de restrição de liquidez.
+O objeto é um jogo bayesiano dinâmico, de horizonte finito, com informação privada bidimensional, restrição orçamentária, população variável e prêmio de oferta endógena. Os modelos analíticos disponíveis na literatura de associações rotativas de poupança e crédito, revistos no Capítulo 3, obtêm resultados sob simplificações que removem ao menos duas dessas quatro características — tipicamente, assumindo prêmio único por período e ausência de restrição de liquidez [@besley1993economics; @klonner2003rotating]. A teoria de leilões oferece soluções em forma fechada para o leilão isolado [@vickrey1961counterspeculation], e sua versão econométrica identifica as preferências a partir dos lances observados nesse mesmo ambiente estático [@guerre2000optimal; @athey2002identification]. Quando, além disso, os participantes aprendem uns com os outros, nem a convergência do aprendizado está garantida, porque o ambiente de cada um muda com o aprendizado dos demais [@busoniu2008comprehensive].
 
 Duas rotas se abrem a partir daí. A primeira é preservar a solução analítica e aceitar as simplificações, com o risco de que a conclusão sobre eficiência do mecanismo seja consequência delas. A segunda é preservar as características institucionais e obter a solução por métodos computacionais, aceitando que o resultado seja aproximado e exigindo, em contrapartida, validação explícita do procedimento de aproximação.
 

@@ -33,4 +33,4 @@ g) Comparar o mecanismo vigente a desenhos alternativos admissíveis e verificar
 
 h) Comparar o comportamento de agentes que aprendem por reforço com a previsão dos modelos estáticos de leilão.
 
-Os objetivos (a) e (b) são desenvolvidos no Capítulo 5; (c) no Capítulo 4; (d), (e) e (f) no Capítulo 6; (g) e (h) no Capítulo 7.
+Os objetivos (a) e (b) são desenvolvidos no Capítulo 5; (c) no Capítulo 4; (d), (e) e (f) no Capítulo 6; (g) e (h) nos Capítulos 7 e 8.

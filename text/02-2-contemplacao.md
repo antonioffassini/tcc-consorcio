@@ -5,7 +5,11 @@ status: rascunho
 responsavel:
 insumos:
 fontes:
+  - results/exemplo_assembleia.csv
 excecoes:
+  - 200
+  - 30%
+  - 1
   - 94
   - 20%
   - 36.12
@@ -20,6 +24,14 @@ paginas_alvo: 4
 A Lei n. 11.795/2008 estabelece que a contemplação do consorciado ocorre por sorteio ou por lance [@brasil2008lei11795]. Esta seção detalha os dois canais e as regras que os articulam, por serem elas o objeto direto da avaliação conduzida neste trabalho.
 
 ## Restrição de recursos e ordem de precedência
+
+Um exemplo ilustra a restrição. Num grupo de 400 cotas, com crédito de R$ 200 mil e prazo de 200 meses, a parcela mensal é de R$ 1 mil, desconsiderados a taxa de administração e o fundo de reserva, e a assembleia arrecada R$ 400 mil. O sorteio consome R$ 200 mil. Se um participante oferta lance de 30%, ele recebe a carta de R$ 200 mil e antecipa R$ 60 mil, e o fundo fecha a assembleia com R$ 60 mil de sobra, que não bastam para outra contemplação (Figura 2.1; `results/exemplo_assembleia.csv`). O lance não é um pagamento à administradora nem aos demais: é a antecipação das parcelas da própria cota, que volta ao fundo e financia as contemplações seguintes.
+
+**Figura 2.1 — Uma assembleia em números, exemplo ilustrativo (R$ mil).**
+
+![](results/figuras/fig_assembleia_cascata.png){width=80%}
+
+Fonte: elaborado pelos autores.
 
 A regra mais consequente do sistema não trata de como o vencedor é escolhido, mas de quantas contemplações existem. A contemplação está condicionada à existência de recursos suficientes no grupo para a aquisição do bem, conjunto de bens ou serviços a que o grupo esteja referenciado **e** para a restituição aos excluídos. O número de cotas contempladas em uma assembleia não é, portanto, um parâmetro do plano: é uma variável determinada pelo saldo do fundo comum naquele instante.
 

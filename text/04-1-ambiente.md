@@ -1,6 +1,6 @@
 ---
 secao: 4.1
-titulo: Ambiente: estados, ações, transições
+titulo: "Ambiente: estados, ações, transições"
 status: rascunho
 responsavel:
 insumos:
@@ -63,9 +63,15 @@ b^*_{i,t} = \max\!\left(0,\ \phi_0 + \phi_1 \theta_i + \phi_2 \frac{T - t}{T}\ri
 \qquad b_{i,t} = \min\!\left(b^*_{i,t},\ \bar b_{i,t}\right).
 $$
 
-A especificação não pretende ser a melhor resposta de um participante racional. É uma regra comportamental com poucos parâmetros, suficiente para que os agregados do Bacen a identifiquem (seção 6.3). Os coeficientes $\phi_1$ e $\phi_2$ ficam fixos em 0,1 e -0,1 (`results/parametros_modelo.csv`): o lance cresce com a urgência e com a proximidade do encerramento do grupo. Apenas o intercepto $\phi_0$ é calibrado. A distância entre essa regra e a política que emergiria de participantes que aprendem por interação repetida é o objeto da hipótese H1 (seção 7.3).
+A especificação não pretende ser a melhor resposta de um participante racional. É uma regra comportamental com poucos parâmetros, suficiente para que os agregados do Bacen a identifiquem (seção 6.2). Os coeficientes $\phi_1$ e $\phi_2$ ficam fixos em 0,1 e -0,1 (`results/parametros_modelo.csv`): o lance cresce com a urgência e com a proximidade do encerramento do grupo. Apenas o intercepto $\phi_0$ é calibrado. A distância entre essa regra e a política que emergiria de participantes que aprendem por interação repetida é o objeto da hipótese H1 (seção 8.2).
 
 ## Transições
+
+**Figura 4.1 — Sequência de uma assembleia no modelo.**
+
+![](results/figuras/fig_assembleia_fluxo.png){width=100%}
+
+Fonte: elaborado pelos autores.
 
 A assembleia $t$ percorre sete passos, sempre na mesma ordem. Os passos 2 a 5 constituem o mecanismo de contemplação $M$ e são detalhados na seção 4.3; aqui interessa o efeito de cada um sobre o estado.
 
@@ -96,7 +102,7 @@ e a contemplação por lance é viável quando $R_t \ge 1 - b_{i,t}$. O número 
 
 **7. Recolocação.** Cada vaga excluída é recolocada, com probabilidade $\rho$, para um participante novo, cujo tipo é sorteado da mesma distribuição dos participantes iniciais (seção 4.2). No painel, a reposição líquida de vagas no primeiro terço do prazo supera as exclusões, na razão de 1,24; como o modelo não cria vagas além das excluídas, adota-se $\rho = 1$ (`results/parametros_fixos.csv`).
 
-Ao fim do prazo, excluídas e inadimplentes que restam são restituídas com o saldo remanescente até que ele se esgote. A conservação do dinheiro — o que entrou por parcelas e lances livres é igual ao que saiu em créditos e restituições, mais o saldo final — é verificada em teste automatizado para cada mecanismo e configuração (seção 6.4).
+Ao fim do prazo, excluídas e inadimplentes que restam são restituídas com o saldo remanescente até que ele se esgote. A conservação do dinheiro — o que entrou por parcelas e lances livres é igual ao que saiu em créditos e restituições, mais o saldo final — é verificada em teste automatizado para cada mecanismo e configuração (seção 6.3).
 
 ## O que fica de fora do ambiente
 
