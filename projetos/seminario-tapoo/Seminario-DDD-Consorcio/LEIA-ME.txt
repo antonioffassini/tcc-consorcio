@@ -1,0 +1,19 @@
+Seminário de TAPOO — Modelagem com Domain-Driven Design: o caso do consórcio
+Pedro Freitas Fassini (NUSP 12566571) · Antônio Freitas Fassini (NUSP 12551032)
+
+Seminario-DDD-Consorcio.pdf
+  33 páginas em 16:9, com as fontes embutidas (IBM Plex Sans e JetBrains Mono).
+  É o arquivo mais seguro para enviar e para projetar.
+
+Seminario-DDD-Consorcio.pptx
+  33 slides em 16:9. Cada slide é uma imagem em alta resolução (1920×1080) do
+  slide final, então fontes, cores e desenhos aparecem idênticos em qualquer
+  computador. As notas do apresentador (quem fala, tempo, cliques e frase de
+  passagem) estão em cada slide.
+  Nesta versão os textos não são editáveis e não há revelação por clique.
+  Para a versão editável e animada, use o deck online: Exportar › PowerPoint.
+
+fontes/
+  Arquivos .ttf das duas famílias usadas, com as licenças (SIL Open Font License).
+  Instale-os antes de abrir a versão editável exportada do deck online,
+  para que o PowerPoint use as fontes certas.

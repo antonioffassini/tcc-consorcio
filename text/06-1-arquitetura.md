@@ -9,7 +9,7 @@ insumos:
   - ESTADO.md §4, 2026-11-15 (simulação no grão do painel; mistura) e 2026-11-16 (desenho numérico)
 fontes:
   - results/sim_heterogeneidade.csv
-  - results/h3_config_sobra.csv
+  - results/h2_config_sobra.csv
   - results/calibracao_config.csv
 excecoes:
   - 7919
@@ -58,7 +58,7 @@ O agente de aprendizado por reforço não usa biblioteca de aprendizado de máqu
 
 **Desenho e painel (`src/sim/painel.py`).** Monta o conjunto de grupos a simular a partir do painel A e calcula os momentos simulados no mesmo grão dos dados.
 
-**Calibração e comparação (`src/analysis/`).** `calibracao.py` implementa a função objetivo, a superfície de resposta, o bootstrap e o teste de H2 (seções 6.2 e 6.4); `comparacao.py` implementa os critérios da seção 4.4 e a comparação pareada entre mecanismos (seção 7.3).
+**Calibração e comparação (`src/analysis/`).** `calibracao.py` implementa a função objetivo, a superfície de resposta, o bootstrap e o teste de H1 (seções 6.2 e 6.4); `comparacao.py` implementa os critérios da seção 4.4 e a comparação pareada entre mecanismos (seção 7.3).
 
 **Interface de docking (`src/sim/docking.py`).** Recebe um arquivo JSON com parâmetros, mecanismo e sementes, roda o simulador e devolve outro JSON com as métricas por semente e agregadas. É a única ponte entre o simulador do trabalho e a implementação em Java.
 
@@ -106,7 +106,7 @@ A cláusula contratual da seção 4.2, se a administradora sorteia ou não a sob
 
 Cada grupo do desenho recebe uma semente própria, sorteada uma vez a partir da semente do desenho e guardada com ele. A semente da réplica $r$ é a do grupo somada a 7919 vezes $r$. Com isso, a mesma réplica usa os mesmos números aleatórios em qualquer ponto do espaço de parâmetros e sob qualquer mecanismo, o que tem duas consequências. Na calibração, diferenças na função objetivo entre dois pontos refletem a mudança de parâmetro, e não do sorteio, e a superfície de resposta fica suave. Na comparação entre mecanismos, cada grupo enfrenta a mesma sequência de choques de inadimplência e os mesmos tipos de participantes sob $M_0$, $M_1$ e $M_2$, e a diferença entre mecanismos é medida grupo a grupo, com variância muito menor que a de amostras independentes. O gerador é o PCG64 do NumPy.
 
-A calibração usa três réplicas, cada uma com seu próprio desenho de grupos (sementes de desenho 0, 1 e 2), e a comparação entre mecanismos usa as mesmas três, num total de 1.629 grupos simulados (`results/calibracao_config.csv`; `results/h3_config_sobra.csv`).
+A calibração usa três réplicas, cada uma com seu próprio desenho de grupos (sementes de desenho 0, 1 e 2), e a comparação entre mecanismos usa as mesmas três, num total de 1.629 grupos simulados (`results/calibracao_config.csv`; `results/h2_config_sobra.csv`).
 
 ## Custo computacional
 

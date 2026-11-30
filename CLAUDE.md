@@ -10,15 +10,15 @@ Um único domínio, o **mecanismo de contemplação do Sistema de Consórcios br
 
 | Entrega | Grupo | Prazo | Onde mora |
 |---|---|---|---|
-| **TCC** — avaliação computacional do mecanismo por simulação multiagente calibrada nos dados do Bacen. Orientador: Prof. Dr. Paulo Sergio Cugnasca | Pedro F. Fassini, Antônio F. Fassini, Pedro Paulo T. Silveira | semana de 30/11–04/12 (data a confirmar na EPUSP) | `tcc/` |
-| **POO** — jogo educacional web "Consórcio: espera ou lance?", em Java, arquitetura hexagonal (Laboratório de POO) | Pedro e Antônio (exceção de 2 integrantes autorizada pelo professor) | entrega única 01/12/2026 | `poo-jogo/` |
-| **Seminário de TAPOO** — Arquitetura Hexagonal, com o motor do jogo como caso real | Pedro e Antônio | inscrição até 10/11; apresentação entre 17/11 e 26/11, de 35 a 45 min | `seminario-tapoo/` |
-| **IA (PCS3838, Prof. Jaime Sichman)** — classificação supervisionada de reclamações de consumidores sobre consórcio | trio do TCC | etapa 1 (dataset): data a confirmar no Moodle | `ia-reclamacoes/` |
+| **TCC** — avaliação computacional do mecanismo por simulação multiagente calibrada nos dados do Bacen. Orientador: Prof. Dr. Paulo Sergio Cugnasca | Pedro F. Fassini, Antônio F. Fassini, Pedro Paulo T. Silveira | evolução 2: 23/11 (docs na véspera); pôster, press release e página: 01/12; **monografia: 08/12**, com "de acordo"; vídeo: 09/12; banca: 15–16/12 (`ESTADO.md` §5 item 32) | raiz |
+| **POO** — jogo educacional web "Consórcio: espera ou lance?", em Java, modelo em DDD com portas e adaptadores (Laboratório de POO) | Pedro e Antônio (exceção de 2 integrantes autorizada pelo professor) | entrega única 01/12/2026 | `projetos/poo-jogo/` |
+| **Seminário de TAPOO** — Modelagem com DDD (desde 15/11), com o modelo de domínio do jogo como caso real | Pedro e Antônio | apresentação entre 17/11 e 26/11, de 35 a 45 min (data do grupo a confirmar) | `projetos/seminario-tapoo/` |
+| **IA (PCS3838, Prof. Jaime Sichman)** — classificação supervisionada de reclamações de consumidores sobre consórcio | trio do TCC | etapa 1 (dataset): data a confirmar no Moodle | `projetos/ia-reclamacoes/` |
 
-**Como as quatro se ligam** (detalhe em `VISAO-INTEGRADA.md`):
+**Como as quatro se ligam** (detalhe em `projetos/VISAO-INTEGRADA.md`):
 - O TCC fornece o modelo, os parâmetros calibrados e os casos de verificação ao jogo.
 - O jogo devolve ao TCC uma segunda implementação independente, para *docking* (seção 6.5).
-- O seminário usa o motor do jogo como caso real.
+- O seminário usa o modelo de domínio do jogo como caso real.
 - O projeto de IA alimenta a motivação e as implicações do TCC (caps. 1 e 8) e os eventos do jogo.
 
 **Regra de prioridade:** o TCC é o caminho crítico e **nunca espera** pelos outros. Se algo apertar, o jogo usa os parâmetros do protótipo e o docking vira trabalho em andamento.
@@ -27,15 +27,28 @@ Um único domínio, o **mecanismo de contemplação do Sistema de Consórcios br
 
 ## 2. Onde mora cada coisa
 
-Repositório `projetos-consorcio` (antes `tcc-consorcio`). Na raiz ficam só os arquivos comuns e uma pasta por entrega:
+Pasta local `tcc-consorcio`, remoto `antonioffassini/tcc-consorcio` (privado). **O TCC fica na raiz**; as outras três entregas ficam em `projetos/`. A reorganização em `tcc/` + uma pasta por entrega, decidida em 09/11, não foi aplicada e foi abandonada em 22/11 (`ESTADO.md` §4): todo caminho deste arquivo é relativo à raiz, e os comandos `make`, `python` e `pytest` rodam da raiz. Caminho antigo com prefixo `tcc/` (em `ESTADO.md` até 22/11, em prompts antigos) se lê sem o prefixo.
 
 ```
-projetos-consorcio/
-├── CLAUDE.md  ESTADO.md  VISAO-INTEGRADA.md  PROMPTS.md  .gitignore
-├── tcc/              (TCC: Python, monografia, dados)
-├── poo-jogo/         (jogo Java, Maven)
-├── seminario-tapoo/  (slides e roteiro)
-└── ia-reclamacoes/   (PCS3838)
+tcc-consorcio/
+├── CLAUDE.md  ESTADO.md  CONTEXT.md        governança (ler primeiro)
+├── Makefile  requirements.txt  README.md  DESCRICAO.md  .gitignore
+├── data/raw/bacen/         236 zips do Bacen, imutáveis
+├── data/processed/         painéis A e B, descartável, fora do git
+├── src/pipeline/ src/sim/ src/analysis/   código Python do TCC
+├── tests/                  pytest
+├── results/                CSVs: única fonte de número do texto
+├── text/                   monografia, 45 seções
+├── refs/                   refs.bib, abnt.csl, pdfs/, fichamentos/
+├── docs/                   plano, ABNT, bibliografia, manifesto, apresentações
+├── prompts/  scripts/      P0–P7; audit.py, build_docx.sh
+├── build/                  saídas do make docx
+├── apresentacoes/          decks exportados
+└── projetos/
+    ├── VISAO-INTEGRADA.md  PROMPTS.md
+    ├── poo-jogo/           PLANO.md; o código Maven entra aqui
+    ├── seminario-tapoo/    PLANO.md, MODELO-DOMINIO.md
+    └── ia-reclamacoes/     PLANO.md
 ```
 
 **Comum**
@@ -43,29 +56,29 @@ projetos-consorcio/
 | Caminho | Conteúdo |
 |---|---|
 | `ESTADO.md` | Estado, log de decisões (§4), pendências, achados, histórico — das quatro entregas |
-| `VISAO-INTEGRADA.md` | Mapa das conexões, calendário combinado, riscos |
-| `PROMPTS.md` | Prompts de abertura de cada chat |
+| `projetos/VISAO-INTEGRADA.md` | Mapa das conexões, calendário combinado, riscos |
+| `projetos/PROMPTS.md` | Prompts de abertura de cada chat |
 
-**TCC (`tcc/`; caminhos abaixo relativos a essa pasta, e os comandos `make` e `python` rodam de dentro dela)**
+**TCC (raiz)**
 
 | Caminho | Conteúdo |
 |---|---|
 | `CONTEXT.md` | Constituição do TCC: tese, pergunta, hipóteses, escopo excluído, notação canônica, fontes |
-| `docs/PLANO.md`, `docs/GUIA-ABNT.md`, `docs/BIBLIOGRAFIA.md`, `docs/estrutura.tsv` | Plano, normas, controle bibliográfico, manifesto das 42 seções |
-| `text/*.md` | Monografia, um arquivo por seção, com frontmatter |
+| `docs/PLANO.md`, `docs/GUIA-ABNT.md`, `docs/BIBLIOGRAFIA.md`, `docs/estrutura.tsv` | Plano, normas, controle bibliográfico, manifesto das 45 seções |
+| `text/*.md` | Monografia, um arquivo por seção, com frontmatter; o pandoc junta em ordem alfabética |
 | `refs/refs.bib`, `refs/pdfs/`, `refs/fichamentos/` | Referências verificadas, um PDF por chave, fichamentos |
 | `data/raw/` (imutável), `data/processed/` (descartável) | Dados do Bacen e painéis |
-| `results/` | **Única fonte de número para o texto do TCC** |
-| `src/pipeline/`, `src/analysis/`, `src/sim/`, `tests/` | Pipeline, momentos, simulador (Python), testes |
+| `results/` | **Única fonte de número para o texto do TCC**; `results/arquivo_2026-11-16/` guarda a calibração substituída |
+| `src/pipeline/`, `src/analysis/`, `src/sim/`, `tests/` | Pipeline, momentos/calibração/comparação, simulador (Python), testes |
 | `scripts/audit.py`, `prompts/` | Auditoria de ancoragem; prompts P0 a P7 |
 
 **Outras entregas**
 
 | Caminho | Conteúdo |
 |---|---|
-| `poo-jogo/PLANO.md` | Plano do jogo; o código Maven fica em `poo-jogo/` |
-| `seminario-tapoo/PLANO.md` | Roteiro do seminário, referências, slides |
-| `ia-reclamacoes/PLANO.md` | Dataset, modelagem, entregas da PCS3838 |
+| `projetos/poo-jogo/PLANO.md` | Plano do jogo; o código Maven fica em `projetos/poo-jogo/` |
+| `projetos/seminario-tapoo/PLANO.md`, `MODELO-DOMINIO.md` | Roteiro do seminário, referências, modelo de domínio em DDD |
+| `projetos/ia-reclamacoes/PLANO.md` | Dataset, modelagem, entregas da PCS3838 |
 
 ## 3. Regras invioláveis
 
@@ -74,7 +87,7 @@ projetos-consorcio/
 2. **Nenhuma citação sem PDF em `refs/pdfs/`.** Nunca gerar referência de memória. Faltando a referência, escrever `[CITAR: descrição]`; faltando o resultado, `[RESULTADO PENDENTE: qual]`.
 3. **Nenhuma seção escrita antes de o P0 dar `PRONTA`.**
 4. **Nenhuma decisão de modelagem fora do log em `ESTADO.md` §4.**
-5. **Nenhum experimento novo depois do congelamento** (fim de S5 no cronograma vigente).
+5. **Nenhum experimento novo depois do congelamento** (fim de S5 no cronograma vigente; ver `ESTADO.md` §1).
 
 **De todas as entregas:**
 6. **Referência só depois de conferida na fonte primária.** Vale para slides, relatórios e o trabalho de IA. Candidata não conferida é marcada como tal.
@@ -105,10 +118,10 @@ Registrar na hora, não no fim. Cada entrada indica a entrega (`[TCC]`, `[POO]`,
 **Ao fim de toda sessão:** atualizar §1, §6, uma linha em §7 e a data no topo.
 
 ### Git
-Repositório único `antonioffassini/projetos-consorcio` (antes `tcc-consorcio`; o GitHub redireciona o nome antigo), privado. Ao fim de cada passo concluído:
+Repositório único `antonioffassini/tcc-consorcio`, privado. Ao fim de cada passo concluído:
 - **Se houver shell no computador:** `git add`, `git commit` com mensagem descritiva prefixada pela entrega (`[TCC]`, `[POO]` …) e `git push`, sem pedir.
 - **Sem shell:** listar os arquivos alterados e pedir o commit ao Pedro, pelo GitHub Desktop.
-- Nunca fazer commit de `tcc/data/processed/`, `.venv/`, `target/` nem segredos. Nunca fazer `force push`.
+- Nunca fazer commit de `data/processed/`, `.venv/`, `target/`, `build/monografia.*` nem segredos. Nunca fazer `force push`.
 
 ### Bibliografia
 `docs/BIBLIOGRAFIA.md` controla a bibliografia do TCC. Status: `candidata` → `verificada` → `pdf baixado` → `fichada` → `citada`; só entra em `refs/refs.bib` a partir de `verificada`. As outras entregas mantêm a lista de referências no próprio `PLANO.md`, com o mesmo critério de verificação.

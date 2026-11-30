@@ -5,13 +5,13 @@ status: rascunho
 responsavel:
 insumos:
   - results/overid
-  - ESTADO.md §4, 2026-11-16 (critério de rejeição de H2) e 2026-11-09 (projeto do jogo como segunda implementação)
+  - ESTADO.md §4, 2026-11-16 (critério de rejeição de H1) e 2026-11-09 (projeto do jogo como segunda implementação)
   - src/analysis/calibracao.py (momentos_teste, h2)
   - src/sim/docking.py
   - projetos/seminario-tapoo/MODELO-DOMINIO.md (desenho do motor Java: agregado, portas, gerador, CLI)
   - projetos/poo-jogo/PLANO.md
 fontes:
-  - results/h2_teste.csv
+  - results/h1_teste.csv
 excecoes:
   - 5,99
   - 2,24
@@ -21,9 +21,9 @@ paginas_alvo: 3
 
 # Validação II: sobre-identificação e docking
 
-A validação da seção 6.3 pergunta se o simulador faz o que diz fazer. Esta seção trata de duas perguntas diferentes. A primeira é se o modelo calibrado descreve os dados além daquilo que foi usado para ajustá-lo — a hipótese H2. A segunda é se o resultado depende da implementação, isto é, se outra equipe, escrevendo outro código a partir da mesma especificação, chegaria aos mesmos números. A primeira é respondida pelo teste de sobre-identificação; a segunda, pela comparação com uma implementação independente (*docking*). O protocolo das duas foi fixado antes dos resultados, e os resultados estão na seção 7.2.
+A validação da seção 6.3 pergunta se o simulador faz o que diz fazer. Esta seção trata de duas perguntas diferentes. A primeira é se o modelo calibrado descreve os dados além daquilo que foi usado para ajustá-lo — a hipótese H1. A segunda é se o resultado depende da implementação, isto é, se outra equipe, escrevendo outro código a partir da mesma especificação, chegaria aos mesmos números. A primeira é respondida pelo teste de sobre-identificação; a segunda, pela comparação com uma implementação independente (*docking*). O protocolo das duas foi fixado antes dos resultados, e os resultados estão na seção 7.2.
 
-## O teste de H2
+## O teste de H1
 
 Os momentos de teste $\mu^{\text{tes}}$ são a correlação de Spearman entre fração de lance e tamanho dos grupos e a fração de grupos e meses sem contemplação (seção 5.4). A diferença entre simulado e dado é
 
@@ -43,11 +43,11 @@ $$
 J = \Delta^\top \Sigma^{-1} \Delta,
 $$
 
-comparada à distribuição qui-quadrado com dois graus de liberdade: **H2 é rejeitada se $J$ > 5,99**, nível de 5%. Para cada momento, relata-se também a razão entre a diferença e seu erro-padrão, com limiar de Bonferroni de 2,24.
+comparada à distribuição qui-quadrado com dois graus de liberdade: **H1 é rejeitada se $J$ > 5,99**, nível de 5%. Para cada momento, relata-se também a razão entre a diferença e seu erro-padrão, com limiar de Bonferroni de 2,24.
 
 Três cláusulas adicionais foram fixadas junto com a regra. Como a fração sem contemplação está parcialmente contaminada (seção 5.4), registrou-se uma regra secundária só com o Spearman, com rejeição se a razão passar de 1,96 em módulo; se as duas regras divergirem, o texto relata as duas e não escolhe a mais favorável. Se o Spearman simulado tiver sinal oposto ao do dado, isso conta como rejeição qualitativa, mesmo com $J$ abaixo do limiar. E não rejeitar não equivale a confirmar: junto com o teste, relata-se a menor diferença que ele detectaria com poder de 80%, para que se saiba o que o teste é capaz de ver.
 
-Na terceira versão do modelo, revisada pelos regulamentos, a mesma regra foi aplicada sem alteração. Como a revisão foi feita depois de conhecido o resultado da versão anterior, o segundo teste não é cego, e isso é declarado ao lado do resultado (`results/h2_teste.csv`, coluna de observação).
+Na terceira versão do modelo, revisada pelos regulamentos, a mesma regra foi aplicada sem alteração. Como a revisão foi feita depois de conhecido o resultado da versão anterior, o segundo teste não é cego, e isso é declarado ao lado do resultado (`results/h1_teste.csv`, coluna de observação).
 
 ## Docking com o jogo em Java
 

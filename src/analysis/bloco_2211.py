@@ -2,12 +2,12 @@
 
 Reconstrói o desenho calibrado de 19/11 (forma "sobra", sementes de desenho 0–2) a partir de
 results/calibracao_theta.csv e results/calibracao_bootstrap.csv, sem a superfície em disco, e roda a
-comparação H3 duas vezes:
-  - conferência: base de 19/11 (deve reproduzir results/h3_diferencas_sobra.csv);
+comparação H2 duas vezes:
+  - conferência: base de 19/11 (deve reproduzir results/h2_diferencas_sobra.csv);
   - invariante: F_theta = LogNormal(log 0,2; 0,5) e phi1 = 0,5 — mesmo comportamento, só W muda.
 
 Uso (da raiz):  python -m src.analysis.bloco_2211 invariante
-Saídas: results/sens_invariante/h3_{metricas,diferencas,robustez}_sobra.csv, h3_conferencia_sobra.csv
+Saídas: results/sens_invariante/h2_{metricas,diferencas,robustez}_sobra.csv, h2_conferencia_sobra.csv
 """
 from __future__ import annotations
 
@@ -36,21 +36,21 @@ def invariante(args):
     base = base_parametros(fixos, "sobra")
     ts = dict(phi0=float(th["phi0"]), teto_restituicao=float(th["teto_restituicao"]))
     wn = painel.pesos("sobra", (float(th["pi"]),), painel.niveis_de("sobra"))
-    cp.CONJUNTO = "h3"
+    cp.CONJUNTO = "h2"
     # conferência contra a rodada de 19/11
     df0 = cp.roda_comparacao(des, base, ts, wn, "sobra", processos=args.processos, log=print)
     _, d0 = cp.resume(df0, args.B, SEMENTE)
-    ant = pd.read_csv(Path("results") / "h3_diferencas_sobra.csv")
+    ant = pd.read_csv(Path("results") / "h2_diferencas_sobra.csv")
     conf = d0[["mecanismo", "W", "E", "S", "Rst"]].merge(ant[["mecanismo", "W", "E", "S", "Rst"]], on="mecanismo",
                                                          suffixes=("_agora", "_1911"))
-    conf.round(6).to_csv(out / "h3_conferencia_sobra.csv", index=False)
+    conf.round(6).to_csv(out / "h2_conferencia_sobra.csv", index=False)
     print(conf.round(5).to_string(index=False), flush=True)
     # invariante
     base_i = replace(base, mu_theta=base.mu_theta + np.log(ESCALA), phi1=base.phi1 / ESCALA)
     df = cp.roda_comparacao(des, base_i, ts, wn, "sobra", processos=args.processos, log=print)
     niveis, difs = cp.resume(df, args.B, SEMENTE)
-    niveis.round(6).to_csv(out / "h3_metricas_sobra.csv", index=False)
-    difs.round(6).to_csv(out / "h3_diferencas_sobra.csv", index=False)
+    niveis.round(6).to_csv(out / "h2_metricas_sobra.csv", index=False)
+    difs.round(6).to_csv(out / "h2_diferencas_sobra.csv", index=False)
     print(difs.round(4).to_string(index=False), flush=True)
     rng = np.random.default_rng(SEMENTE + 7)
     escolha = rng.choice(len(th_b), size=min(args.n_theta, len(th_b)), replace=False)
@@ -63,7 +63,7 @@ def invariante(args):
         dfs.append(cp.roda_comparacao(des[:1], base_i, tsk, wk, "sobra", processos=args.processos,
                                       rep_seeds=[SEMENTE + 1000 + k], log=lambda s: None))
     rob = cp.robustez(dfs, nivel_m0)
-    rob.round(6).to_csv(out / "h3_robustez_sobra.csv", index=False)
+    rob.round(6).to_csv(out / "h2_robustez_sobra.csv", index=False)
     res = rob.groupby("mecanismo")["domina_pontual"].agg(["sum", "count"]).reset_index()
     res["robusta"] = res["sum"] >= 0.8 * res["count"]
     print(res.to_string(index=False))
@@ -123,7 +123,7 @@ def m3(args):
     out = Path(os.environ.get("TCC_RESULTS", "results"))
     rodada = args.rodada
     if rodada == 1:
-        dif = pd.read_csv(out / "h3_diferencas_sobra_reg_m3A.csv"); niv = pd.read_csv(out / "h3_metricas_sobra_reg_m3A.csv")
+        dif = pd.read_csv(out / "h2_diferencas_sobra_reg_m3A.csv"); niv = pd.read_csv(out / "h2_metricas_sobra_reg_m3A.csv")
         rel = tabela_relativa(dif, niv)
         rel.round(4).to_csv(out / "m3_rodada1_A.csv", index=False)
         e = escolhe(rel)
@@ -138,7 +138,7 @@ def m3(args):
             Path(out / "m3_escolha.txt").write_text(f"rodada=1\nescolhida={e}\ndomina_A=False\nb_best={b_best}\nsobra={sobra}\n")
             print("PROXIMO: rodada 2 com", len(nomes), "variantes")
     else:
-        dif = pd.read_csv(out / "h3_diferencas_sobra_reg_m3A2.csv"); niv = pd.read_csv(out / "h3_metricas_sobra_reg_m3A2.csv")
+        dif = pd.read_csv(out / "h2_diferencas_sobra_reg_m3A2.csv"); niv = pd.read_csv(out / "h2_metricas_sobra_reg_m3A2.csv")
         rel = tabela_relativa(dif, niv)
         info = dict(l.split("=") for l in Path(out / "m3_escolha.txt").read_text().split())
         melhor = rel.sort_values(["domina_M0", "piora_max_pct", "pct_W"], ascending=[False, True, False]).iloc[0]["mecanismo"]

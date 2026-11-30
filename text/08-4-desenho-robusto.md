@@ -5,17 +5,17 @@ status: rascunho
 responsavel:
 insumos:
   - results/agentes/
-  - ESTADO.md §4, 2026-11-22 (critério de H4, protocolo dos agentes), escrito antes de rodar
+  - ESTADO.md §4, 2026-11-22 (critério de H3, protocolo dos agentes), escrito antes de rodar
   - src/analysis/agentes_rl.py
 fontes:
   - results/agentes/tabela_q_resumo.csv
-  - results/h5_politica/h5_robustez_resumo.csv
-  - results/agentes/h5_relativas_B_s1.csv
-  - results/agentes/h5_diferencas_A.csv
-  - results/agentes/h5_relativas_B.csv
-  - results/agentes/h5_relativas_A.csv
-  - results/agentes/h4_metricas.csv
-  - results/agentes/h4_relativas.csv
+  - results/h4_politica/h4_robustez_resumo.csv
+  - results/agentes/h4_relativas_B_s1.csv
+  - results/agentes/h4_diferencas_A.csv
+  - results/agentes/h4_relativas_B.csv
+  - results/agentes/h4_relativas_A.csv
+  - results/agentes/h3_metricas.csv
+  - results/agentes/h3_relativas.csv
   - results/agentes/treino_M2_s0_t2.csv
   - results/agentes/treino_M3rs_p0.05_s0_t2.csv
   - results/m3_relativas_B.csv
@@ -32,11 +32,11 @@ paginas_alvo: 3
 
 # Um desenho robusto ao aprendizado
 
-A rejeição de H4 (seção 8.3) deixa uma pergunta que este trabalho formulou só depois de vê-la, e que por isso é tratada como exploratória: existe um desenho admissível que domine o vigente mesmo quando o lance se adapta (hipótese H5)? O diagnóstico de H4 orientou a busca. O atenuante de $M_3^{rs}(0{,}05)$ dependia de os participantes deixarem saldo para o sorteio da sobra, e é justamente isso que o aprendizado desfaz. Um atenuante robusto deve atuar sobre algo que o participante não controla.
+A rejeição de H3 (seção 8.3) deixa uma pergunta que este trabalho formulou só depois de vê-la, e que por isso é tratada como exploratória: existe um desenho admissível que domine o vigente mesmo quando o lance se adapta (hipótese H4)? O diagnóstico de H3 orientou a busca. O atenuante de $M_3^{rs}(0{,}05)$ dependia de os participantes deixarem saldo para o sorteio da sobra, e é justamente isso que o aprendizado desfaz. Um atenuante robusto deve atuar sobre algo que o participante não controla.
 
 Foram registradas, antes de qualquer treino, oito variantes em duas linhas. A primeira é o lance fixo, praticado por algumas administradoras: um percentual postado, e um sorteio entre os que aceitam pagá-lo, à frente do lance livre ou no lugar dele (seção 2.2). Num preço postado, o participante só decide aceitar ou não, e não há lance a sombrear. A segunda é $M_3^{rs}(0{,}05)$ com o sorteio das cotas ativas ponderado pela espera já cumprida, com $\beta$ igual a 0,25 ou 1, como em $M_1$. A segunda linha foi acrescentada depois de um teste de fumaça do código, de um grupo, sem intervalos de confiança, que mostrou o lance fixo alongando a espera; a emenda está registrada. Os agentes foram treinados de novo sob cada variante, a escolha foi feita no conjunto A pela regra de dominância, com desempate pelo maior bem-estar, e o teste, no conjunto B.
 
-**Tabela 8.5 — Família de H5 no conjunto A, com lance aprendido, em % do nível de $M_0$**
+**Tabela 8.5 — Família de H4 no conjunto A, com lance aprendido, em % do nível de $M_0$**
 
 | Variante | $\mathcal{W}$ | $\mathcal{E}$ | $\mathcal{S}$ | $\mathcal{R}$ | Domina? |
 |---|---|---|---|---|---|
@@ -49,9 +49,9 @@ Foram registradas, antes de qualquer treino, oito variantes em duas linhas. A pr
 | $M_3^{rs}(0{,}05)$, espera $\beta = 0{,}25$ | 1,07 | −0,83 | −1,22 | −0,16 | sim |
 | $M_3^{rs}(0{,}05)$, espera $\beta = 1$ | −0,16 | −2,97 | −1,51 | −0,18 | sim |
 
-Fonte: elaborado pelos autores (`results/agentes/h5_relativas_A.csv`).
+Fonte: elaborado pelos autores (`results/agentes/h4_relativas_A.csv`).
 
-Nenhuma variante de lance fixo domina. Todas aumentam o bem-estar, mas pioram a dispersão e o tempo de restituição, e a espera média cresce entre 2,48 e 12,95 meses (`results/agentes/h5_diferencas_A.csv`). O mecanismo é o mesmo de H4, em forma mais aguda: o preço postado fica abaixo dos lances que os agentes ofertam sob a regra vigente, a arrecadação cai, e o fundo contempla menos cotas por mês. As duas variantes com sorteio ponderado pela espera dominam. Pela regra registrada, a escolhida é a de $\beta = 0{,}25$, que tem o maior bem-estar; ela é chamada $M_4$ daqui em diante.
+Nenhuma variante de lance fixo domina. Todas aumentam o bem-estar, mas pioram a dispersão e o tempo de restituição, e a espera média cresce entre 2,48 e 12,95 meses (`results/agentes/h4_diferencas_A.csv`). O mecanismo é o mesmo de H3, em forma mais aguda: o preço postado fica abaixo dos lances que os agentes ofertam sob a regra vigente, a arrecadação cai, e o fundo contempla menos cotas por mês. As duas variantes com sorteio ponderado pela espera dominam. Pela regra registrada, a escolhida é a de $\beta = 0{,}25$, que tem o maior bem-estar; ela é chamada $M_4$ daqui em diante.
 
 ## O desenho $M_4$
 
@@ -67,7 +67,7 @@ $M_4$ é $M_3^{rs}(0{,}05)$ com uma única mudança, no sorteio das cotas ativas
 
 Fonte: elaborado pelos autores.
 
-Cada peça tem uma função. O preço uniforme tira o motivo para reduzir a oferta abaixo do valor e gera o ganho de bem-estar e de estabilidade visto em H3. O lance mínimo e o sorteio da sobra impedem que o preço caia e que o saldo fique parado. O peso da espera atua sobre algo que o participante não controla: ninguém escolhe há quantos meses está no grupo, e por isso o aprendizado não consegue desfazer o efeito do peso, ao contrário do que aconteceu com o sorteio da sobra. A admissibilidade é a mesma de $M_1$ e de $M_3$: a contemplação continua a ocorrer por sorteio e por lance, e o peso apenas redistribui as chances do sorteio entre os elegíveis, sem excluir ninguém dele. Com $\beta = 0{,}25$, o peso cresce devagar com a espera, e o sorteio continua próximo do uniforme; com $\beta = 1$, o peso cresce na proporção da espera.
+Cada peça tem uma função. O preço uniforme tira o motivo para reduzir a oferta abaixo do valor e gera o ganho de bem-estar e de estabilidade visto em H2. O lance mínimo e o sorteio da sobra impedem que o preço caia e que o saldo fique parado. O peso da espera atua sobre algo que o participante não controla: ninguém escolhe há quantos meses está no grupo, e por isso o aprendizado não consegue desfazer o efeito do peso, ao contrário do que aconteceu com o sorteio da sobra. A admissibilidade é a mesma de $M_1$ e de $M_3$: a contemplação continua a ocorrer por sorteio e por lance, e o peso apenas redistribui as chances do sorteio entre os elegíveis, sem excluir ninguém dele. Com $\beta = 0{,}25$, o peso cresce devagar com a espera, e o sorteio continua próximo do uniforme; com $\beta = 1$, o peso cresce na proporção da espera.
 
 A escolha e o teste seguiram o mesmo protocolo da família $M_3$: escolha no conjunto A, avaliação no conjunto B, com os agentes treinados de novo sob o desenho.
 
@@ -79,15 +79,15 @@ A escolha e o teste seguiram o mesmo protocolo da família $M_3$: escolha no con
 | Política calibrada | 0,15 (−0,07; 0,29) | −2,32 (−3,02; −1,76) | −2,95 (−7,39; −1,07) | −0,15 (−0,29; 0,03) | sim |
 | Política calibrada, $F_\theta$ Gamma | 1,43 (0,83; 1,78) | −0,22 (−0,93; 0,36) | −1,95 (−6,62; 1,12) | −0,21 (−0,39; 0,09) | sim |
 
-Fonte: elaborado pelos autores (`results/agentes/h5_relativas_B.csv`).
+Fonte: elaborado pelos autores (`results/agentes/h4_relativas_B.csv`).
 
-No conjunto B, com lance aprendido, $M_4$ domina o vigente: aumenta o bem-estar, reduz a dispersão da espera e a instabilidade do fundo, e não piora o tempo de restituição. Pela regra registrada, **H5 não é rejeitada**; as verificações abaixo mostram o quanto esse resultado depende do treino. A dominância se mantém com a política calibrada e sob a forma Gamma da urgência, as duas situações em que $M_3^{rs}(0{,}05)$ a perdia ou dependia dela. A espera média cresce 1,62%, porque o sorteio passa a favorecer quem espera há mais tempo e o lance mínimo exclui parte dos lances baixos; a espera média não é critério de avaliação, mas o aumento é relatado.
+No conjunto B, com lance aprendido, $M_4$ domina o vigente: aumenta o bem-estar, reduz a dispersão da espera e a instabilidade do fundo, e não piora o tempo de restituição. Pela regra registrada, **H4 não é rejeitada**; as verificações abaixo mostram o quanto esse resultado depende do treino. A dominância se mantém com a política calibrada e sob a forma Gamma da urgência, as duas situações em que $M_3^{rs}(0{,}05)$ a perdia ou dependia dela. A espera média cresce 1,62%, porque o sorteio passa a favorecer quem espera há mais tempo e o lance mínimo exclui parte dos lances baixos; a espera média não é critério de avaliação, mas o aumento é relatado.
 
-A razão da robustez está na divisão de trabalho entre as peças. O preço uniforme continua a produzir o ganho de bem-estar e a redução da instabilidade. O peso da espera no sorteio compensa o aumento de dispersão que o preço uniforme causa quando os agentes aprendem, e o faz por um canal que o lance não alcança: a espera já cumprida de cada cota não depende do que ela oferta. O resultado tem dois limites de origem, discutidos na seção 9.3: H5 foi formulada depois de H4, e o ganho de bem-estar com a política calibrada tem intervalo que cruza o zero.
+A razão da robustez está na divisão de trabalho entre as peças. O preço uniforme continua a produzir o ganho de bem-estar e a redução da instabilidade. O peso da espera no sorteio compensa o aumento de dispersão que o preço uniforme causa quando os agentes aprendem, e o faz por um canal que o lance não alcança: a espera já cumprida de cada cota não depende do que ela oferta. O resultado tem dois limites de origem, discutidos na seção 9.3: H4 foi formulada depois de H3, e o ganho de bem-estar com a política calibrada tem intervalo que cruza o zero.
 
 ## Verificações depois do teste
 
-Duas verificações foram decididas depois do teste no conjunto B e são relatadas como saíram. Com a política calibrada, nos dez sorteios dos parâmetros calibrados da seção 7.4, $M_4$ domina o vigente em nove (`results/h5_politica/h5_robustez_resumo.csv`), acima do limiar de oito usado para $M_3^{rs}(0{,}05)$. Com uma segunda semente de treino dos agentes, o resultado muda.
+Duas verificações foram decididas depois do teste no conjunto B e são relatadas como saíram. Com a política calibrada, nos dez sorteios dos parâmetros calibrados da seção 7.4, $M_4$ domina o vigente em nove (`results/h4_politica/h4_robustez_resumo.csv`), acima do limiar de oito usado para $M_3^{rs}(0{,}05)$. Com uma segunda semente de treino dos agentes, o resultado muda.
 
 **Tabela 8.7 — Variantes com peso da espera, segunda semente dos agentes, conjunto B, em % do nível de $M_0$ (IC de 95%)**
 
@@ -96,16 +96,16 @@ Duas verificações foram decididas depois do teste no conjunto B e são relatad
 | $M_4$ ($\beta = 0{,}25$) | 2,46 (1,73; 3,13) | 2,17 (1,50; 2,54) | 0,96 (0,07; 2,92) | −0,02 (−0,11; 0,07) | não |
 | $\beta = 1$ | 0,06 (−1,03; 1,29) | −0,21 (−2,19; 1,33) | 0,04 (−1,47; 1,06) | −0,10 (−0,19; −0,01) | sim |
 
-Fonte: elaborado pelos autores (`results/agentes/h5_relativas_B_s1.csv`).
+Fonte: elaborado pelos autores (`results/agentes/h4_relativas_B_s1.csv`).
 
 Com a segunda semente, $M_4$ deixa de dominar: o bem-estar sobe mais do que com a primeira, mas a dispersão e a instabilidade pioram, como em $M_3^{rs}(0{,}05)$. A variante com peso mais forte, $\beta = 1$, treinada com a segunda semente só para este diagnóstico, não piora nenhum critério nas duas sementes, mas seu ganho de bem-estar desaparece, e com a segunda semente o único critério que melhora é o tempo de restituição.
 
 **Figura 8.5 — Desenhos com lance aprendido, conjunto B, em % do nível de $M_0$ (IC de 95%).**
 
-![](results/figuras/fig_h4_h5.png){width=100%}
+![](results/figuras/fig_h3_h4.png){width=100%}
 
-Fonte: elaborado pelos autores (`results/agentes/h4_relativas.csv`, `results/agentes/h5_relativas_B.csv`, `results/agentes/h5_relativas_B_s1.csv`).
+Fonte: elaborado pelos autores (`results/agentes/h3_relativas.csv`, `results/agentes/h4_relativas_B.csv`, `results/agentes/h4_relativas_B_s1.csv`).
 
-A leitura que o conjunto dos resultados sustenta é mais estreita do que a do teste no conjunto B. Pela regra registrada, H5 não é rejeitada, mas a dominância de $M_4$ depende da semente de treino dos agentes. O que se mantém nas duas sementes é uma fronteira: o peso da espera no sorteio troca bem-estar por igualdade na espera, e existe uma intensidade, $\beta = 1$, em que nenhum critério piora em relação ao vigente com o lance aprendido. Um desenho que melhore ao mesmo tempo o bem-estar e a dispersão, com o comportamento adaptado e de forma robusta ao treino, não foi encontrado.
+A leitura que o conjunto dos resultados sustenta é mais estreita do que a do teste no conjunto B. Pela regra registrada, H4 não é rejeitada, mas a dominância de $M_4$ depende da semente de treino dos agentes. O que se mantém nas duas sementes é uma fronteira: o peso da espera no sorteio troca bem-estar por igualdade na espera, e existe uma intensidade, $\beta = 1$, em que nenhum critério piora em relação ao vigente com o lance aprendido. Um desenho que melhore ao mesmo tempo o bem-estar e a dispersão, com o comportamento adaptado e de forma robusta ao treino, não foi encontrado.
 
 A tabela aprendida ajuda a entender por que a semente pesa tanto aqui. Como mostra a seção 8.1, em metade dos estados a melhor ação supera a segunda por menos de 0,005 de utilidade, e outro treino pode inverter a escolha; sob $M_4$, a vantagem sobre o vigente na dispersão é de menos de um ponto percentual, e é coerente que inversões desse tipo bastem para desfazê-la.

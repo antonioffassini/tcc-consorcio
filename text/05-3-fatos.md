@@ -32,7 +32,7 @@ O dado mais importante é onde está essa dispersão. A variância total da fra�
 
 ## 2. Administradoras de grupos maiores contemplam mais por lance; o prazo não importa
 
-A correlação de Spearman entre a fração de lance da administradora no trimestre e o tamanho mediano dos seus grupos é 0,3161. Com o prazo mediano, é −0,0085, isto é, nenhuma. A relação com o tamanho tem uma leitura mecânica simples: num grupo maior, a arrecadação mensal cobre mais créditos, mas o sorteio previsto continua sendo um só por assembleia, de modo que o saldo que sobra para o lance cresce com o tamanho do grupo. Que essa leitura seja suficiente para reproduzir a correlação é justamente o que o teste de H2 verifica, e por isso o número fica fora da calibração (seção 5.4).
+A correlação de Spearman entre a fração de lance da administradora no trimestre e o tamanho mediano dos seus grupos é 0,3161. Com o prazo mediano, é −0,0085, isto é, nenhuma. A relação com o tamanho tem uma leitura mecânica simples: num grupo maior, a arrecadação mensal cobre mais créditos, mas o sorteio previsto continua sendo um só por assembleia, de modo que o saldo que sobra para o lance cresce com o tamanho do grupo. Que essa leitura seja suficiente para reproduzir a correlação é justamente o que o teste de H1 verifica, e por isso o número fica fora da calibração (seção 5.4).
 
 Uma leitura exploratória anterior ao pipeline havia dado correlação maior, com outra medida de tamanho. Vale o número do pipeline; o registro da diferença fica no log do projeto.
 

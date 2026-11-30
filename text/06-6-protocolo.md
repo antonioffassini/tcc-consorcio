@@ -9,7 +9,7 @@ insumos:
   - ESTADO.md §4 (registro de decisões e critérios antes dos resultados)
 fontes:
   - results/calibracao_config.csv
-  - results/h3_config_sobra.csv
+  - results/h2_config_sobra.csv
 excecoes:
   - 20261116
 paginas_alvo: 2
@@ -26,12 +26,12 @@ O trabalho seguiu a ordem abaixo, e cada etapa só começou depois de registrada
 2. cálculo dos fatos estilizados e partição dos momentos em calibração e teste, registrada antes da calibração (seção 5.4);
 3. especificação do modelo e dos mecanismos, com os testes da seção 6.3;
 4. calibração (seção 6.2), refeita na terceira e na quarta versão, depois das revisões do modelo;
-5. registro da regra de rejeição de H2, depois teste de H2 (seções 6.4 e 7.2);
-6. registro dos critérios, da regra de dominância e da família de desenhos, depois comparação com comportamento fixo (H3, seções 7.3 e 7.4);
-7. registro do protocolo dos agentes e dos critérios de convergência, depois treino e testes de H1 e H4 (seções 6.5, 8.2 e 8.3);
+5. registro da regra de rejeição de H1, depois teste de H1 (seções 6.4 e 7.2);
+6. registro dos critérios, da regra de dominância e da família de desenhos, depois comparação com comportamento fixo (H2, seções 7.3 e 7.4);
+7. registro do protocolo dos agentes e dos critérios de convergência, depois treino e teste de H3 (seções 6.5, 8.1 e 8.3);
 8. registro de uma família de desenhos robustos ao aprendizado, depois escolha e teste (seção 8.4).
 
-A ordem não foi cega em três pontos, todos registrados e declarados nas seções 7.2, 8.4 e 9.3: a revisão do modelo depois de conhecido o primeiro teste de H2; a reabertura dos experimentos na quinta fase, depois da data de congelamento prevista no plano, para incorporar as cláusulas dos regulamentos; e a formulação da busca da seção 8.4 depois de conhecido o resultado de H4.
+A ordem não foi cega em três pontos, todos registrados e declarados nas seções 7.2, 8.4 e 9.3: a revisão do modelo depois de conhecido o primeiro teste de H1; a reabertura dos experimentos na quinta fase, depois da data de congelamento prevista no plano, para incorporar as cláusulas dos regulamentos; e a formulação da busca da seção 8.4 depois de conhecido o resultado de H3.
 
 ## Escolher num conjunto, testar em outro
 

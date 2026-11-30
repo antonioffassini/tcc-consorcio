@@ -17,9 +17,9 @@ paginas_alvo: 3
 
 ## A lacuna
 
-Dois corpos de literatura tocam o objeto deste trabalho sem tratá-lo diretamente. A literatura brasileira sobre consórcios concentra-se na ótica da administradora e no problema atuarial de suficiência do fundo comum. A literatura internacional estuda as associações rotativas de poupança e crédito (ROSCAs, na sigla em inglês), arranjos informais presentes em muitos países em que um grupo de conhecidos contribui periodicamente para um fundo que é entregue, a cada rodada, a um dos membros, escolhido por sorteio ou por lance [@besley1993economics; @kovsted1999rotating; @klonner2003rotating; @klonner2008private]. A ROSCA é o antecedente informal do consórcio, e sua literatura compara justamente os dois canais de alocação que a regulação brasileira adotou. O Quadro 1 resume as diferenças que impedem a transposição direta desses resultados.
+Dois corpos de literatura tocam o objeto deste trabalho sem tratá-lo diretamente. A literatura brasileira sobre consórcios concentra-se na ótica da administradora e no problema atuarial de suficiência do fundo comum. A literatura internacional estuda as associações rotativas de poupança e crédito (ROSCAs, na sigla em inglês), arranjos informais presentes em muitos países em que um grupo de conhecidos contribui periodicamente para um fundo que é entregue, a cada rodada, a um dos membros, escolhido por sorteio ou por lance [@besley1993economics; @kovsted1999rotating; @klonner2003rotating; @klonner2008private]. A ROSCA é o antecedente informal do consórcio, e sua literatura compara justamente os dois canais de alocação que a regulação brasileira adotou. O Quadro 1.1 resume as diferenças que impedem a transposição direta desses resultados.
 
-**Quadro 1 — ROSCA e consórcio brasileiro**
+**Quadro 1.1 — ROSCA e consórcio brasileiro**
 
 | | ROSCA | Consórcio brasileiro |
 |---|---|---|
@@ -47,12 +47,10 @@ Dessa lacuna e dessas dificuldades decorre a pergunta que orienta o trabalho:
 
 > **Em que medida o mecanismo de contemplação vigente no Sistema de Consórcios brasileiro é eficiente, sob critérios de bem-estar dos participantes e de estabilidade financeira do grupo, quando comparado a desenhos alternativos de alocação admissíveis sob a mesma regulação?**
 
-A pergunta desdobra-se em quatro questões, cada uma ligada a uma das hipóteses da seção 1.5:
+A pergunta desdobra-se em três questões, cada uma ligada a uma das hipóteses da seção 1.5:
 
-**Q1.** O comportamento de lance que emerge quando participantes que diferem em urgência e em liquidez decidem repetidamente sob as regras vigentes pode ser descrito pelos modelos clássicos de leilão, dispensando a simulação?
+**Q1.** É possível ajustar um modelo desse comportamento de modo que ele reproduza os agregados publicados pelo regulador, dispondo-se apenas de observação agregada?
 
-**Q2.** É possível ajustar um modelo desse comportamento de modo que ele reproduza os agregados publicados pelo regulador, dispondo-se apenas de observação agregada?
+**Q2.** Existe desenho alternativo de contemplação que supere o vigente sob os critérios adotados, e essa superioridade se mantém diante da incerteza que resta sobre os parâmetros do modelo?
 
-**Q3.** Existe desenho alternativo de contemplação que supere o vigente sob os critérios adotados, e essa superioridade se mantém diante da incerteza que resta sobre os parâmetros do modelo?
-
-**Q4.** A ordenação entre desenhos obtida com comportamento de lance fixo se mantém quando os participantes adaptam o lance à regra em vigor?
+**Q3.** A ordenação entre desenhos obtida com comportamento de lance fixo se mantém quando os participantes adaptam o lance à regra em vigor?

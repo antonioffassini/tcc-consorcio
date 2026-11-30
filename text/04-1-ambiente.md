@@ -63,7 +63,7 @@ b^*_{i,t} = \max\!\left(0,\ \phi_0 + \phi_1 \theta_i + \phi_2 \frac{T - t}{T}\ri
 \qquad b_{i,t} = \min\!\left(b^*_{i,t},\ \bar b_{i,t}\right).
 $$
 
-A especificação não pretende ser a melhor resposta de um participante racional. É uma regra comportamental com poucos parâmetros, suficiente para que os agregados do Bacen a identifiquem (seção 6.2). Os coeficientes $\phi_1$ e $\phi_2$ ficam fixos em 0,1 e -0,1 (`results/parametros_modelo.csv`): o lance cresce com a urgência e com a proximidade do encerramento do grupo. Apenas o intercepto $\phi_0$ é calibrado. A distância entre essa regra e a política que emergiria de participantes que aprendem por interação repetida é o objeto da hipótese H1 (seção 8.2).
+A especificação não pretende ser a melhor resposta de um participante racional. É uma regra comportamental com poucos parâmetros, suficiente para que os agregados do Bacen a identifiquem (seção 6.2). O intercepto $\phi_0$ e o peso da urgência $\phi_1$ são calibrados (seção 6.2); o coeficiente do prazo restante fica fixo em $\phi_2 = -0{,}1$ (`results/parametros_modelo.csv`), de modo que o lance cresce com a proximidade do encerramento do grupo. A distância entre essa regra e a política que emergiria de participantes que aprendem por interação repetida é discutida na seção 8.2.
 
 ## Transições
 

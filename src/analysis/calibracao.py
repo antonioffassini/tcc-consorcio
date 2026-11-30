@@ -1,10 +1,10 @@
-"""Calibração por método de momentos simulados (SMM) e teste de H2.
+"""Calibração por método de momentos simulados (SMM) e teste de H1.
 
 Uso (da raiz do TCC):
   python -m src.analysis.calibracao identificacao              # jacobiano (modelo de 16/11)
   python -m src.analysis.calibracao calibra --forma sobra      # modelo revisado (19/11)
   python -m src.analysis.calibracao calibra --forma fracao     # modelo de 16/11 (sensibilidade)
-  python -m src.analysis.calibracao h2 --forma sobra           # só depois do critério (ESTADO §4, 16/11)
+  python -m src.analysis.calibracao h1 --forma sobra           # só depois do critério (ESTADO §4, 16/11)
 
 Desenho (ESTADO §4, 15/11, 16/11 e 19/11):
   - forma "sobra" (base desde 19/11): sorteio de excluídas separado (uma restituição
@@ -494,7 +494,7 @@ def calibra(args):
 
 def momentos_teste(F, Z, Wg, alvo, adms, m_s=None, sigma_s=None, n_sorteios=500, seed=SEMENTE, w=None):
     """mu_tes simulado: frac_sem_contempl pela mistura; spearman_lance_tamanho como média sobre
-    realizações do nível contratual por administradora (ESTADO §4, critério de H2).
+    realizações do nível contratual por administradora (ESTADO §4, critério de H1).
     w = pesos dos níveis (se None, forma 'fracao' com (m_s, sigma_s))."""
     w = painel.pesos_fracao(m_s, sigma_s) if w is None else np.asarray(w, float)
     sem = 0.0
@@ -514,7 +514,7 @@ def momentos_teste(F, Z, Wg, alvo, adms, m_s=None, sigma_s=None, n_sorteios=500,
     return dict(spearman_lance_tamanho=float(np.mean(sp)), frac_sem_contempl=float(sem))
 
 
-def h2(args):
+def h1(args):
     P = carrega_pkl(args.proc, args.forma)
     sup, th, boot, th_b = P["sup"], P["theta"], P["boot"], P["th_b"]
     forma = sup.forma
@@ -569,13 +569,13 @@ def h2(args):
                   observacao=obs + "; só spearman_lance_tamanho"))
     L.append(dict(item="sinal_spearman_simulado_negativo", t=m_sim["spearman_lance_tamanho"], limiar=0.0,
                   rejeita=bool(m_sim["spearman_lance_tamanho"] < 0), observacao=obs))
-    pd.DataFrame(L).round(6).to_csv(RES / "h2_teste.csv", index=False)
+    pd.DataFrame(L).round(6).to_csv(RES / "h1_teste.csv", index=False)
     print(pd.DataFrame(L).round(4).to_string(index=False))
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("comando", choices=["identificacao", "calibra", "h2"])
+    ap.add_argument("comando", choices=["identificacao", "calibra", "h1"])
     ap.add_argument("--proc", default="data/processed", type=Path)
     ap.add_argument("--forma", default="sobra", choices=["sobra", "fracao", "sobra_reg"])
     ap.add_argument("--eta0", default=painel.ETA0, type=float, help="forma sobra_reg: P(sorteio da sobra) nas adms sem regulamento")
@@ -588,7 +588,7 @@ def main(argv=None):
     ap.add_argument("--reusar-superficie", action="store_true",
                     help="reaproveita as simulações da grade guardadas em data/processed")
     args = ap.parse_args(argv)
-    {"identificacao": identificacao, "calibra": calibra, "h2": h2}[args.comando](args)
+    {"identificacao": identificacao, "calibra": calibra, "h1": h1}[args.comando](args)
 
 
 if __name__ == "__main__":

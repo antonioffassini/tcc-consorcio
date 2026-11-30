@@ -1,4 +1,4 @@
-"""Passo 4: comparação M0 × M1 × M2 com o Theta calibrado (H3).
+"""Passo 4: comparação M0 × M1 × M2 com o Theta calibrado (H2).
 
 Uso (da raiz do TCC):
   python -m src.analysis.comparacao --forma sobra     # modelo revisado (base)
@@ -11,8 +11,8 @@ Critérios e regra de decisão: ESTADO §4, 19/11 (escritos antes desta rodada).
   S  fração das assembleias em que o sorteio previsto não ocorre por falta de saldo;
   Rst meses médios entre exclusão e restituição (encerramento = T).
 Política de lance igual em todos os mecanismos (limitação: crítica de Lucas).
-Saídas: results/h3_metricas_<forma>.csv, results/h3_diferencas_<forma>.csv,
-        results/h3_robustez_<forma>.csv, results/h3_config_<forma>.csv.
+Saídas: results/h2_metricas_<forma>.csv, results/h2_diferencas_<forma>.csv,
+        results/h2_robustez_<forma>.csv, results/h2_config_<forma>.csv.
 """
 from __future__ import annotations
 
@@ -34,13 +34,13 @@ CRITERIOS = {"W": +1, "E": -1, "S": -1, "Rst": -1}   # +1: maior é melhor; -1: 
 BETAS = (0.5, 1.0, 2.0)
 
 
-CONJUNTO = "h3"   # "h3": M0, M1, M2; "m3": M0, M2 e a família M3; ou lista de nomes
+CONJUNTO = "h2"   # "h2": M0, M1, M2; "m3": M0, M2 e a família M3; ou lista de nomes
 
 
 def mecanismos(conjunto=None):
     conjunto = CONJUNTO if conjunto is None else conjunto
     todos = [("M0", M0)] + [(f"M1_beta{b:g}", m1_espera(b)) for b in BETAS] + [("M2", M2)] + familia_m3()
-    if conjunto == "h3":
+    if conjunto == "h2":
         nomes = ["M0"] + [f"M1_beta{b:g}" for b in BETAS] + ["M2"]
     elif conjunto == "m3":
         nomes = ["M0", "M2"] + [n for n, _ in familia_m3()]
@@ -181,7 +181,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--proc", default="data/processed", type=Path)
     ap.add_argument("--forma", default="sobra", choices=["sobra", "fracao", "sobra_reg"])
-    ap.add_argument("--mecanismos", default="h3", help='"h3", "m3" ou lista separada por vírgula')
+    ap.add_argument("--mecanismos", default="h2", help='"h2", "m3" ou lista separada por vírgula')
     ap.add_argument("--conjunto", default="todas", choices=["todas", "A", "B"],
                     help="A = réplica 0 do desenho calibrado; B = desenhos novos (sementes 10, 11, 12); ESTADO §4, 22/11")
     ap.add_argument("--sufixo", default="", help="acrescentado ao nome dos arquivos de saída")
@@ -216,8 +216,8 @@ def main(argv=None):
                          log=lambda s: print(s, flush=True))
     sfx = a.forma + a.sufixo
     niveis, difs = resume(df, a.B, SEMENTE)
-    niveis.round(6).to_csv(RES / f"h3_metricas_{sfx}.csv", index=False)
-    difs.round(6).to_csv(RES / f"h3_diferencas_{sfx}.csv", index=False)
+    niveis.round(6).to_csv(RES / f"h2_metricas_{sfx}.csv", index=False)
+    difs.round(6).to_csv(RES / f"h2_diferencas_{sfx}.csv", index=False)
     print(niveis.round(4).to_string(index=False)); print(difs.round(4).to_string(index=False), flush=True)
     # robustez à incerteza de calibração
     if a.n_theta <= 0:
@@ -233,7 +233,7 @@ def main(argv=None):
         print(f"  robustez {k + 1}/{len(escolha)}", flush=True)
     rob = robustez(dfs, nivel_m0)
     rob["indice_bootstrap"] = rob["sorteio_theta"].map(dict(enumerate(map(int, escolha))))
-    rob.round(6).to_csv(RES / f"h3_robustez_{sfx}.csv", index=False)
+    rob.round(6).to_csv(RES / f"h2_robustez_{sfx}.csv", index=False)
     resumo = rob.groupby("mecanismo")["domina_pontual"].agg(["sum", "count"]).reset_index()
     resumo["robusta"] = resumo["sum"] >= 0.8 * resumo["count"]
     print(resumo.to_string(index=False))
@@ -243,7 +243,7 @@ def main(argv=None):
                politica="fixa entre mecanismos (crítica de Lucas); [DECISÃO PENDENTE: papel do RL na comparação]",
                robustez=resumo.to_dict(orient="records"))
     pd.DataFrame([dict(chave=k, valor=json.dumps(v, ensure_ascii=False, default=str)) for k, v in cfg.items()]).to_csv(
-        RES / f"h3_config_{sfx}.csv", index=False)
+        RES / f"h2_config_{sfx}.csv", index=False)
 
 
 if __name__ == "__main__":

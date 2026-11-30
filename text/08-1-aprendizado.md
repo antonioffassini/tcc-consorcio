@@ -14,7 +14,7 @@ fontes:
   - results/agentes/tabela_q_convergencia.csv
   - results/agentes/treino_M0_s0_t2_reprod.csv
   - results/agentes/repeticao_M0_s0.csv
-  - results/agentes/h1_teste_repeticao_s0.csv
+  - results/agentes/estatica_teste_repeticao_s0.csv
   - results/agentes/visitas_M0_s0_t2.npy
 excecoes:
   - 0,005
@@ -69,7 +69,7 @@ Sob $M_0$, 214 dos 240 estados foram visitados ao menos uma vez; os 26 restantes
 
 Fonte: elaborado pelos autores (`results/agentes/visitas_M0_s0_t2.npy`).
 
-Em 84 dos estados visitados sob $M_0$, uma ou mais ações nunca foram atualizadas e mantêm o valor inicial otimista. São, quase sempre, os lances de 0,45 e 0,50 nos estados de liquidez baixa: lances acima de $\lambda_i$ mais o teto do embutido, que nenhuma cota daquele estado podia dar. Na avaliação dos desenhos, isso não tem efeito, porque o agente só escolhe entre as ações que pode dar. Mas a leitura da ação aprendida diretamente da tabela precisa excluir essas células, e a primeira versão das contas de H1 e da convergência não as excluía. A correção está registrada no log do projeto e é tratada abaixo e na seção 8.2.
+Em 84 dos estados visitados sob $M_0$, uma ou mais ações nunca foram atualizadas e mantêm o valor inicial otimista. São, quase sempre, os lances de 0,45 e 0,50 nos estados de liquidez baixa: lances acima de $\lambda_i$ mais o teto do embutido, que nenhuma cota daquele estado podia dar. Na avaliação dos desenhos, isso não tem efeito, porque o agente só escolhe entre as ações que pode dar. Mas a leitura da ação aprendida diretamente da tabela precisa excluir essas células, e a primeira versão da comparação com a teoria estática e da convergência não as excluía. A correção está registrada no log do projeto e é tratada abaixo e na seção 8.2.
 
 ## A política aprendida sob cada desenho
 
@@ -102,7 +102,7 @@ O critério de convergência da seção 6.5 compara, a cada 500 episódios, a a�
 
 Para medir a estabilidade correta, o treino sob $M_0$ na semente 0 foi repetido com o mesmo código, a mesma semente e o mesmo protocolo, acrescentando apenas o cálculo da estabilidade sobre as ações efetivamente atualizadas. A repetição reproduz a curva original número a número até o episódio 5.000 e, a partir daí, se afasta dela: a repetição rodou num ambiente de execução diferente do original, e diferenças de arredondamento na última casa decimal entre ambientes bastam para trocar a melhor ação num estado do planalto, o que muda as escolhas seguintes (`results/agentes/repeticao_M0_s0.csv`). O próprio afastamento confirma a fragilidade descrita acima.
 
-Pela leitura corrigida, a repetição satisfaz o critério registrado: no episódio 15.000, com a exploração no piso, a ação de maior valor está estável em 0,9952 da massa de estados, acima de 0,95. O caminho até lá é menos liso do que a leitura bruta sugeria: entre o episódio 10.000 e o fim, a estabilidade corrigida oscila e chega a 0,9450 numa das verificações (Figura 8.3). A política final da repetição coincide com a do treino original em 0,8802 da massa de estados; o lance aprendido médio é de 0,3733, contra 0,3762, e H1, recalculada sobre a repetição, dá diferença de 0,1022 com a teoria, a mesma decisão (`results/agentes/h1_teste_repeticao_s0.csv`). A conclusão é que o critério de convergência continua satisfeito com a leitura corrigida, mas que a política convergida não é única: em cerca de um terço dos estados, que somam 0,12 da massa de visitas, outro treino com a mesma semente chegou a outra ação.
+Pela leitura corrigida, a repetição satisfaz o critério registrado: no episódio 15.000, com a exploração no piso, a ação de maior valor está estável em 0,9952 da massa de estados, acima de 0,95. O caminho até lá é menos liso do que a leitura bruta sugeria: entre o episódio 10.000 e o fim, a estabilidade corrigida oscila e chega a 0,9450 numa das verificações (Figura 8.3). A política final da repetição coincide com a do treino original em 0,8802 da massa de estados; o lance aprendido médio é de 0,3733, contra 0,3762, e a comparação com a teoria estática, recalculada sobre a repetição, dá diferença de 0,1022 (`results/agentes/estatica_teste_repeticao_s0.csv`). A conclusão é que o critério de convergência continua satisfeito com a leitura corrigida, mas que a política convergida não é única: em cerca de um terço dos estados, que somam 0,12 da massa de visitas, outro treino com a mesma semente chegou a outra ação.
 
 **Figura 8.3 — Estabilidade da ação aprendida ao longo do treino sob $M_0$ (semente 0).**
 
@@ -112,4 +112,4 @@ Fonte: elaborado pelos autores (`results/agentes/tabela_q_convergencia.csv`). Te
 
 ## O que esta seção sustenta
 
-A tabela aprendida é interpretável: os lances que vencem são distinguidos com clareza dos que não vencem, e a política reage à fase do grupo e ao corte observado, como se esperaria de quem otimiza. Ela também mostra os limites do aprendizado: metade dos estados com ações de valor quase igual e uma parte com pouca experiência. As seções seguintes usam essa política de três modos: para comparar o lance aprendido com a teoria (H1, seção 8.2), para refazer a comparação entre desenhos com o lance adaptado a cada regra (H4, seção 8.3) e para buscar um desenho que domine o vigente mesmo assim (seção 8.4).
+A tabela aprendida é interpretável: os lances que vencem são distinguidos com clareza dos que não vencem, e a política reage à fase do grupo e ao corte observado, como se esperaria de quem otimiza. Ela também mostra os limites do aprendizado: metade dos estados com ações de valor quase igual e uma parte com pouca experiência. As seções seguintes usam essa política de três modos: para comparar o lance aprendido com a teoria (seção 8.2), para refazer a comparação entre desenhos com o lance adaptado a cada regra (H3, seção 8.3) e para buscar um desenho que domine o vigente mesmo assim (seção 8.4).

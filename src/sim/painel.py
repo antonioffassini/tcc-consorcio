@@ -285,7 +285,7 @@ def sorteia_niveis(des: Desenho, psi, rng, forma: str = "fracao") -> np.ndarray:
 def momentos_realizacao(des: Desenho, sims: dict, kappa_adm: np.ndarray) -> dict:
     """Momentos numa realização do nível contratual por administradora
     (kappa_adm[j] = nível da adm. j, um dos níveis de `sims`). Inclui mu_tes:
-    só usar depois de escrito o critério de rejeição de H2."""
+    só usar depois de escrito o critério de rejeição de H1."""
     adm_obs = des.obs["gid"].map(des.grupos.set_index("gid")["adm"]).values
     k_obs = np.asarray(kappa_adm, float)[adm_obs]
     S = np.zeros_like(sims[next(iter(sims))])

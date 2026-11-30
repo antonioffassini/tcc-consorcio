@@ -5,17 +5,17 @@ status: rascunho
 responsavel:
 insumos:
   - results/
-  - ESTADO.md §4, 2026-11-19 (critérios e regra de H3) e 2026-11-22 (família M3, regra de escolha, conjuntos A e B, diagnóstico de decomposição), todos escritos antes de rodar; §5 item 34
+  - ESTADO.md §4, 2026-11-19 (critérios e regra de H2) e 2026-11-22 (família M3, regra de escolha, conjuntos A e B, diagnóstico de decomposição), todos escritos antes de rodar; §5 item 34
   - src/analysis/comparacao.py, src/analysis/bloco_2211.py, src/analysis/tabelas_2211.py
 fontes:
   - results/m3_decomposicao_B.csv
   - results/texto_2211_apresentacao.csv
-  - results/h3_metricas_sobra_reg.csv
-  - results/h3_relativas_sobra_reg.csv
-  - results/h3_config_sobra_reg.csv
+  - results/h2_metricas_sobra_reg.csv
+  - results/h2_relativas_sobra_reg.csv
+  - results/h2_config_sobra_reg.csv
   - results/m3_rodada1_A.csv
   - results/m3_relativas_B.csv
-  - results/h3_metricas_sobra_reg_m3B.csv
+  - results/h2_metricas_sobra_reg_m3B.csv
 excecoes:
   - 0,05
   - 0,10
@@ -29,7 +29,7 @@ paginas_alvo: 6
 
 # Comparação entre mecanismos
 
-Esta seção compara o mecanismo vigente $M_0$ com os desenhos $M_1$, $M_2$ e com a família $M_3$, no modelo calibrado na seção 7.1. Os critérios são os da seção 4.4. A regra de decisão de H3 foi registrada no log do projeto antes da primeira comparação; a família $M_3$, a regra de escolha dentro dela e a separação entre amostra de escolha e amostra de avaliação foram registradas antes de qualquer variante rodar.
+Esta seção compara o mecanismo vigente $M_0$ com os desenhos $M_1$, $M_2$ e com a família $M_3$, no modelo calibrado na seção 7.1. Os critérios são os da seção 4.4. A regra de decisão de H2 foi registrada no log do projeto antes da primeira comparação; a família $M_3$, a regra de escolha dentro dela e a separação entre amostra de escolha e amostra de avaliação foram registradas antes de qualquer variante rodar.
 
 ## Desenho do experimento
 
@@ -39,7 +39,7 @@ As diferenças contra $M_0$ são pareadas por grupo e agregadas com o peso de ca
 
 ## Níveis sob o mecanismo vigente
 
-Sob $M_0$, o bem-estar médio é 0,4901 crédito por cota; o desvio-padrão da espera, 47,28 meses, para uma espera média de 53,03 meses; o sorteio previsto falha por falta de saldo em 0,91% das assembleias; e o excluído espera, em média, 115,28 meses pela restituição (`results/h3_metricas_sobra_reg.csv`). A fração de contemplações por lance na vida inteira dos grupos é 0,7003. O nível do bem-estar é maior que o da versão anterior do modelo porque a urgência passou a ter escala financeira plausível (seção 4.2): a espera pesa menos, e a utilidade de uma contemplação tardia fica mais perto da de uma imediata.
+Sob $M_0$, o bem-estar médio é 0,4901 crédito por cota; o desvio-padrão da espera, 47,28 meses, para uma espera média de 53,03 meses; o sorteio previsto falha por falta de saldo em 0,91% das assembleias; e o excluído espera, em média, 115,28 meses pela restituição (`results/h2_metricas_sobra_reg.csv`). A fração de contemplações por lance na vida inteira dos grupos é 0,7003. O nível do bem-estar é maior que o da versão anterior do modelo porque a urgência passou a ter escala financeira plausível (seção 4.2): a espera pesa menos, e a utilidade de uma contemplação tardia fica mais perto da de uma imediata.
 
 ## $M_1$ e $M_2$
 
@@ -52,7 +52,7 @@ Sob $M_0$, o bem-estar médio é 0,4901 crédito por cota; o desvio-padrão da e
 | $M_1$, $\beta=2$ | −2,67 (−3,23; −2,11) | −5,56 (−6,84; −4,53) | 1,43 (0,55; 2,98) | −0,15 (−0,23; −0,06) | não |
 | $M_2$ | 1,19 (0,96; 1,49) | 0,81 (0,71; 0,96) | −2,63 (−6,56; −0,70) | −0,06 (−0,17; 0,06) | não |
 
-Fonte: elaborado pelos autores (`results/h3_relativas_sobra_reg.csv`). Menor é melhor em todos os critérios, exceto no bem-estar.
+Fonte: elaborado pelos autores (`results/h2_relativas_sobra_reg.csv`). Menor é melhor em todos os critérios, exceto no bem-estar.
 
 **$M_1$ troca bem-estar por igualdade.** O peso pela espera reduz o desvio-padrão da espera de 2,27% a 5,56%, conforme $\beta$, e reduz o bem-estar de 1,10% a 2,67%, com o intervalo inteiro do lado desfavorável. O mecanismo da perda é direto: o sorteio passa a favorecer quem entrou antes, e não quem tem mais urgência, e a vez tirada dos recém-chegados urgentes custa mais utilidade do que a dada aos antigos. O resultado é coerente com a comparação clássica entre os dois tipos de ROSCA: com participantes idênticos, o sorteio basta, e é a diferença de preferências que dá valor a um canal que ordena pela disposição a pagar [@besley1993economics].
 
@@ -60,9 +60,9 @@ Fonte: elaborado pelos autores (`results/h3_relativas_sobra_reg.csv`). Menor é 
 
 **Figura 7.2 — Desenhos com comportamento de lance mantido, em % do nível de $M_0$ (IC de 95%).**
 
-![](results/figuras/fig_h3.png){width=100%}
+![](results/figuras/fig_h2.png){width=100%}
 
-Azul: favorável; laranja: desfavorável; cinza: intervalo cruza o zero. Fonte: elaborado pelos autores (`results/h3_relativas_sobra_reg.csv`, `results/m3_relativas_B.csv`).
+Azul: favorável; laranja: desfavorável; cinza: intervalo cruza o zero. Fonte: elaborado pelos autores (`results/h2_relativas_sobra_reg.csv`, `results/m3_relativas_B.csv`).
 
 ## Família $M_3$
 
@@ -103,7 +103,7 @@ Fonte: elaborado pelos autores (`results/m3_relativas_B.csv`).
 
 Em amostras independentes, $M_3^{rs}(0{,}05)$ melhora o bem-estar em 1,28% e a instabilidade em 3,30%, ambos com o intervalo inteiro do lado favorável, e não piora a dispersão nem o tempo de restituição: domina $M_0$ pela regra registrada. $M_2$ repete o padrão do conjunto A.
 
-**O que o ganho custa fora dos critérios.** Dois efeitos não entram na regra e precisam ser ditos. A espera média sobe 1,85% (`results/m3_relativas_B.csv`): o desenho troca um pouco de espera média por mais bem-estar, porque contempla mais cedo quem tem mais urgência. E a fração das contemplações feitas por lance cai de 0,6895 para 0,4378 (`results/h3_metricas_sobra_reg_m3B.csv`): com o lance mínimo, parte dos ofertantes de lance baixo sai do leilão, e o saldo correspondente vai ao sorteio da sobra. Um regulador que acompanhe a fração de lance como indicador de funcionamento do mercado veria uma mudança grande nesse número, sem que ela signifique pior alocação.
+**O que o ganho custa fora dos critérios.** Dois efeitos não entram na regra e precisam ser ditos. A espera média sobe 1,85% (`results/m3_relativas_B.csv`): o desenho troca um pouco de espera média por mais bem-estar, porque contempla mais cedo quem tem mais urgência. E a fração das contemplações feitas por lance cai de 0,6895 para 0,4378 (`results/h2_metricas_sobra_reg_m3B.csv`): com o lance mínimo, parte dos ofertantes de lance baixo sai do leilão, e o saldo correspondente vai ao sorteio da sobra. Um regulador que acompanhe a fração de lance como indicador de funcionamento do mercado veria uma mudança grande nesse número, sem que ela signifique pior alocação.
 
 ## De onde vem o ganho
 

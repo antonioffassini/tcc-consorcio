@@ -1,4 +1,4 @@
-"""Verificação do passo 4 (19/11): métricas de H3 por grupo e regra de dominância."""
+"""Verificação do passo 4 (19/11): métricas de H2 por grupo e regra de dominância."""
 import numpy as np
 import pandas as pd
 

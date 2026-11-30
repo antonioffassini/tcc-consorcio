@@ -6,7 +6,7 @@ responsavel:
 insumos:
   - cap. 7
 fontes:
-  - results/h3_relativas_sobra_reg.csv
+  - results/h2_relativas_sobra_reg.csv
   - results/m3_decomposicao_B.csv
   - results/texto_2211_apresentacao.csv
 excecoes:
@@ -19,7 +19,7 @@ Os quatro critérios da seção 4.4 não andam juntos, e a regra de dominância 
 
 ## Bem-estar contra igualdade da espera
 
-A tensão entre os dois critérios tem antecedente na literatura de associações rotativas: com participantes idênticos, o sorteio é preferível ao lance, mas a conclusão não se mantém quando as necessidades diferem, porque o lance passa a alocar o fundo a quem mais precisa dele [@besley1993economics; @klonner2008private]. O conflito mais nítido é o de $M_1$. Favorecer no sorteio quem espera há mais tempo reduz a dispersão da espera, entre 2,27% e 5,56% conforme a intensidade, e reduz o bem-estar, entre 1,10% e 2,67% (`results/h3_relativas_sobra_reg.csv`). Os dois critérios medem coisas que um regulador pode querer ao mesmo tempo: que ninguém espere muito mais que os outros e que o crédito chegue a quem mais precisa dele cedo. Com urgências diferentes, as duas metas puxam em direções opostas, porque igualar a espera significa ignorar a urgência.
+A tensão entre os dois critérios tem antecedente na literatura de associações rotativas: com participantes idênticos, o sorteio é preferível ao lance, mas a conclusão não se mantém quando as necessidades diferem, porque o lance passa a alocar o fundo a quem mais precisa dele [@besley1993economics; @klonner2008private]. O conflito mais nítido é o de $M_1$. Favorecer no sorteio quem espera há mais tempo reduz a dispersão da espera, entre 2,27% e 5,56% conforme a intensidade, e reduz o bem-estar, entre 1,10% e 2,67% (`results/h2_relativas_sobra_reg.csv`). Os dois critérios medem coisas que um regulador pode querer ao mesmo tempo: que ninguém espere muito mais que os outros e que o crédito chegue a quem mais precisa dele cedo. Com urgências diferentes, as duas metas puxam em direções opostas, porque igualar a espera significa ignorar a urgência.
 
 ## Preço do lance contra saldo do fundo
 

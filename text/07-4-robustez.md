@@ -5,19 +5,19 @@ status: rascunho
 responsavel:
 insumos:
   - results/
-  - ESTADO.md §4, 2026-11-19 (regra de robustez de H3) e 2026-11-22 (nova base, rodada invariante, conjuntos A e B, corte das sensibilidades); §5 itens 29, 33 e 34
+  - ESTADO.md §4, 2026-11-19 (regra de robustez de H2) e 2026-11-22 (nova base, rodada invariante, conjuntos A e B, corte das sensibilidades); §5 itens 29, 33 e 34
 fontes:
   - results/sens_forma_ajuste.csv
   - results/sens_forma_relativas.csv
   - results/sens_mistura/calibracao_momentos.csv
   - results/sens_gamma/calibracao_momentos.csv
   - results/texto_2211_apresentacao.csv
-  - results/h3_robustez_resumo_sobra_reg.csv
-  - results/h3_relativas_sobra_reg.csv
+  - results/h2_robustez_resumo_sobra_reg.csv
+  - results/h2_relativas_sobra_reg.csv
   - results/m3_relativas_B.csv
-  - results/h3_relativas.csv
-  - results/h3_robustez_resumo.csv
-  - results/sens_invariante/h3_diferencas_sobra.csv
+  - results/h2_relativas.csv
+  - results/h2_robustez_resumo.csv
+  - results/sens_invariante/h2_diferencas_sobra.csv
 excecoes:
   - 172
   - 0,05
@@ -28,7 +28,7 @@ paginas_alvo: 4
 
 # Robustez da ordenação
 
-A hipótese H3 tem duas partes: existe um desenho que domina o vigente, e essa ordenação é robusta à incerteza de calibração compatível com os dados. A seção 7.3 tratou da primeira. Esta seção trata da segunda por três vias: repetindo a comparação em parâmetros sorteados do bootstrap de calibração, mudando a escala da urgência sem mudar o comportamento e comparando as versões anteriores do modelo, que diferem da atual justamente nas regras contratuais revistas.
+A hipótese H2 tem duas partes: existe um desenho que domina o vigente, e essa ordenação é robusta à incerteza de calibração compatível com os dados. A seção 7.3 tratou da primeira. Esta seção trata da segunda por três vias: repetindo a comparação em parâmetros sorteados do bootstrap de calibração, mudando a escala da urgência sem mudar o comportamento e comparando as versões anteriores do modelo, que diferem da atual justamente nas regras contratuais revistas.
 
 ## Incerteza de calibração
 
@@ -45,19 +45,19 @@ A comparação foi repetida em dez estimativas de $\Theta$ sorteadas entre as do
 | $M_2$ | conjunto B | 6 de 10 | 0,35 a 1,87 | 0,24 a 1,67 |
 | $M_3^{rs}(0{,}05)$ | conjunto B | **8 de 10** | 0,11 a 2,14 | −3,63 a 1,23 |
 
-Fonte: elaborado pelos autores (`results/h3_robustez_resumo_sobra_reg.csv`).
+Fonte: elaborado pelos autores (`results/h2_robustez_resumo_sobra_reg.csv`).
 
 $M_1$ perde bem-estar em todos os sorteios. $M_2$ ganha bem-estar em todos, mas aumenta a dispersão em todos, e essa piora passa do limiar em três ou quatro dos dez: não atinge os oito exigidos. $M_3^{rs}(0{,}05)$ domina pontualmente em oito dos dez sorteios e passa na regra. Nos dois restantes, a dispersão da espera sobe acima de 1%; o sinal do efeito sobre a dispersão é, portanto, o ponto frágil do desenho, como já era o de $M_2$.
 
-Com a dominância no conjunto B pela regra do intervalo (seção 7.3) e a robustez de oito em dez, **$M_3^{rs}(0{,}05)$ cumpre as duas partes de H3**. $M_2$ e $M_1$ não cumprem nenhuma.
+Com a dominância no conjunto B pela regra do intervalo (seção 7.3) e a robustez de oito em dez, **$M_3^{rs}(0{,}05)$ cumpre as duas partes de H2**. $M_2$ e $M_1$ não cumprem nenhuma.
 
 ## Escala da urgência
 
-A escala da urgência foi a primeira suspeita sobre a versão anterior do modelo: com a mediana de $\theta$ em 1, o participante típico descontava a espera a cerca de 172% ao ano. Para isolar esse efeito, a comparação da terceira versão foi repetida com $\theta$ multiplicado por 0,2 e $\phi_1$ dividido por 0,2. Com os mesmos números aleatórios, os lances são idênticos; só muda o peso da espera no bem-estar. A ordenação não mudou: $M_2$ continua sem dominar pela piora na dispersão, e os $M_1$ continuam perdendo bem-estar (`results/sens_invariante/h3_diferencas_sobra.csv`). A conclusão sobre os desenhos não dependia, portanto, da escala implausível.
+A escala da urgência foi a primeira suspeita sobre a versão anterior do modelo: com a mediana de $\theta$ em 1, o participante típico descontava a espera a cerca de 172% ao ano. Para isolar esse efeito, a comparação da terceira versão foi repetida com $\theta$ multiplicado por 0,2 e $\phi_1$ dividido por 0,2. Com os mesmos números aleatórios, os lances são idênticos; só muda o peso da espera no bem-estar. A ordenação não mudou: $M_2$ continua sem dominar pela piora na dispersão, e os $M_1$ continuam perdendo bem-estar (`results/sens_invariante/h2_diferencas_sobra.csv`). A conclusão sobre os desenhos não dependia, portanto, da escala implausível.
 
 ## Versões anteriores do modelo
 
-A terceira via muda a estrutura, e não os parâmetros. Na segunda versão, ativas e excluídas disputam o mesmo sorteio, o número de sorteios por assembleia varia entre administradoras e a sobra fica no fundo. Nela, $M_2$ dominava $M_0$ pela regra do intervalo e de forma robusta, com ganho de bem-estar de 2,56% (`results/h3_relativas.csv`). Na versão atual, o mesmo $M_2$ não domina: o que muda de sinal entre as versões é o efeito sobre a dispersão da espera.
+A terceira via muda a estrutura, e não os parâmetros. Na segunda versão, ativas e excluídas disputam o mesmo sorteio, o número de sorteios por assembleia varia entre administradoras e a sobra fica no fundo. Nela, $M_2$ dominava $M_0$ pela regra do intervalo e de forma robusta, com ganho de bem-estar de 2,56% (`results/h2_relativas.csv`). Na versão atual, o mesmo $M_2$ não domina: o que muda de sinal entre as versões é o efeito sobre a dispersão da espera.
 
 A comparação separa o que é estável do que depende da estrutura. São estáveis, em todas as versões, o ganho de bem-estar do preço uniforme, a redução da instabilidade do fundo e a perda de bem-estar de $M_1$. O que depende das regras contratuais é o efeito sobre a dispersão, e é exatamente ele que $M_3$ corrige ao mandar a sobra a sorteio.
 
@@ -80,7 +80,7 @@ Antes de ler a comparação, é preciso saber se as formas alternativas são tã
 
 **Tabela 7.12 — Aderência aos dados das três formas de $F_\theta$, protocolo simplificado**
 
-| Forma | $Q$ no ótimo | $t$ Spearman (H2) | Wald conjunto (H2) | Rejeitada em H2? |
+| Forma | $Q$ no ótimo | $t$ Spearman (H1) | Wald conjunto (H1) | Rejeitada em H1? |
 |---|---|---|---|---|
 | Lognormal | 2,79 | 1,21 | 1,62 | não |
 | Gamma | 4,76 | 1,55 | 4,46 | não |

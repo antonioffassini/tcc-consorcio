@@ -1,4 +1,4 @@
-"""Agentes de aprendizado por reforço para H1 e H4 (ESTADO §4, 22/11).
+"""Agentes de aprendizado por reforço para a comparação com a teoria estática e H3 (ESTADO §4, 22/11).
 
 Q-learning tabular por Monte Carlo (toda visita) com uma tabela única compartilhada por
 todas as cotas (parâmetros compartilhados). Cada cota é um agente que, a cada assembleia em

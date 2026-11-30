@@ -1,10 +1,10 @@
 """Tabelas derivadas para o texto (caps. 7 e 8), sem simulação nova.
 
-1. results/h3_relativas.csv — diferenças de H3 contra M0 em % do nível de M0,
+1. results/h2_relativas.csv — diferenças de H2 contra M0 em % do nível de M0,
    com os limites do IC de 95%, por forma (sobra = base; fracao = modelo de 16/11).
 2. results/versoes_modelo.csv — os mesmos momentos nas três versões do modelo
    (protótipo de 26/10, modelo de 16/11, modelo revisado de 19/11).
-3. results/h3_robustez_relativas.csv — robustez de H3 (10 sorteios de Theta) em % do
+3. results/h2_robustez_relativas.csv — robustez de H2 (10 sorteios de Theta) em % do
    nível de M0, com o resumo por mecanismo (mínimo, máximo, contagem de dominância pontual).
 
 Uso: python -m src.analysis.tabelas_texto
@@ -22,8 +22,8 @@ CRIT = ["W", "E", "S", "Rst", "espera_media", "frac_lance"]
 def relativas():
     linhas = []
     for forma in ("sobra", "fracao"):
-        niv = pd.read_csv(RES / f"h3_metricas_{forma}.csv").set_index("mecanismo").loc["M0"]
-        dif = pd.read_csv(RES / f"h3_diferencas_{forma}.csv").set_index("mecanismo")
+        niv = pd.read_csv(RES / f"h2_metricas_{forma}.csv").set_index("mecanismo").loc["M0"]
+        dif = pd.read_csv(RES / f"h2_diferencas_{forma}.csv").set_index("mecanismo")
         for mec, r in dif.iterrows():
             if mec == "M0":
                 continue
@@ -34,7 +34,7 @@ def relativas():
                                    pct=100 * r[c] / base, pct_ic_inf=100 * r[f"{c}_ic_inf"] / base,
                                    pct_ic_sup=100 * r[f"{c}_ic_sup"] / base))
     out = pd.DataFrame(linhas).round(6)
-    out.to_csv(RES / "h3_relativas.csv", index=False)
+    out.to_csv(RES / "h2_relativas.csv", index=False)
     return out
 
 
@@ -44,8 +44,8 @@ def versoes():
     het = het[het.config == "A_prototipo"].set_index("momento")
     v1 = pd.read_csv(ARQ / "calibracao_momentos.csv").set_index("momento")
     v2 = pd.read_csv(RES / "calibracao_momentos.csv").set_index("momento")
-    h1 = pd.read_csv(ARQ / "h2_teste.csv").set_index("item")
-    h2 = pd.read_csv(RES / "h2_teste.csv").set_index("item")
+    h1 = pd.read_csv(ARQ / "h1_teste.csv").set_index("item")
+    h2 = pd.read_csv(RES / "h1_teste.csv").set_index("item")
     dado = pd.read_csv(RES / "fatos_momentos.csv").set_index("nome")["valor"]
     rows = [
         ("frac_lance_media", dado["frac_lance_media"], p.loc["frac_lance", "simulado"],
@@ -71,8 +71,8 @@ def versoes():
 def robustez_relativas():
     linhas, resumo = [], []
     for forma in ("sobra", "fracao"):
-        niv = pd.read_csv(RES / f"h3_metricas_{forma}.csv").set_index("mecanismo").loc["M0"]
-        rob = pd.read_csv(RES / f"h3_robustez_{forma}.csv")
+        niv = pd.read_csv(RES / f"h2_metricas_{forma}.csv").set_index("mecanismo").loc["M0"]
+        rob = pd.read_csv(RES / f"h2_robustez_{forma}.csv")
         for c in ("W", "E", "S", "Rst"):
             rob[f"pct_{c}"] = 100 * rob[c] / niv[c]
         rob.insert(0, "forma", forma)
@@ -83,9 +83,9 @@ def robustez_relativas():
                 d[f"pct_{c}_min"], d[f"pct_{c}_max"] = g[f"pct_{c}"].min(), g[f"pct_{c}"].max()
             resumo.append(d)
     out = pd.concat(linhas).round(6)
-    out.to_csv(RES / "h3_robustez_relativas.csv", index=False)
+    out.to_csv(RES / "h2_robustez_relativas.csv", index=False)
     res = pd.DataFrame(resumo).round(4)
-    res.to_csv(RES / "h3_robustez_resumo.csv", index=False)
+    res.to_csv(RES / "h2_robustez_resumo.csv", index=False)
     return res
 
 

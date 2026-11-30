@@ -6,7 +6,7 @@ Gera results/parametros_fixos.csv (h por idade, rho, teto do embutido),
 results/sim_heterogeneidade.csv (efeito acumulado de cada revisão) e
 results/sim_forma_heterogeneidade.csv (momentos por nível contratual, nas duas
 formas candidatas, para a escolha da forma). Parâmetros comportamentais de chute (os
-padrão de `Parametros`), sem calibração. Os momentos de teste de H2
+padrão de `Parametros`), sem calibração. Os momentos de teste de H1
 (spearman_lance_tamanho, frac_sem_contempl) NÃO são calculados aqui: ficam
 guardados até o critério de rejeição estar escrito (passo 3).
 """

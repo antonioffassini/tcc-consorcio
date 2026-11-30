@@ -1,10 +1,10 @@
-"""Treino e avaliação dos agentes de aprendizado (H1 e H4; ESTADO §4, 22/11).
+"""Treino e avaliação dos agentes de aprendizado (comparação com a teoria estática e H3; ESTADO §4, 22/11).
 
 Uso (da raiz):
   python -m src.analysis.agentes_rl treino --mecanismo M0 --semente 0
   python -m src.analysis.agentes_rl treino --mecanismo M2 --semente 0 --aquece results/agentes/Q_M0_s0.npy
-  python -m src.analysis.agentes_rl h1
-  python -m src.analysis.agentes_rl h4
+  python -m src.analysis.agentes_rl estatica
+  python -m src.analysis.agentes_rl h3
 Saídas em results/agentes/.
 """
 from __future__ import annotations
@@ -77,7 +77,7 @@ def treino(args):
     print("convergiu" if convergiu else "NÃO convergiu", tag)
 
 
-def h1(args):
+def estatica(args):
     """Lance guloso aprendido sob M0 contra a previsão estática b_st = min(lambda + emb_max, v)."""
     base, _ = base_e_desenho()
     L = []
@@ -110,7 +110,7 @@ def h1(args):
         L.append(dict(semente=s, dif_abs_media=mad, lance_aprendido_medio=float(np.average(d["lance_aprendido"], weights=d["massa"])),
                       lance_estatico_medio=float(np.average(d["lance_estatico"], weights=d["massa"])),
                       limiar=0.05, H1_aceita=bool(mad > 0.05)))
-    t = pd.DataFrame(L); t.round(4).to_csv(OUT / "h1_teste.csv", index=False); print(t.round(4).to_string(index=False))
+    t = pd.DataFrame(L); t.round(4).to_csv(OUT / "estatica_teste.csv", index=False); print(t.round(4).to_string(index=False))
 
 
 def _roda_ag(a):
@@ -120,8 +120,8 @@ def _roda_ag(a):
     return cp.metricas_grupo(r, par.T)
 
 
-def h4(args):
-    """H3 refeita com a política gulosa aprendida sob cada mecanismo, no conjunto B."""
+def h3(args):
+    """H2 refeita com a política gulosa aprendida sob cada mecanismo, no conjunto B."""
     base, sup = base_e_desenho()
     a, b, _ = _carrega("data/processed")
     des = [painel.atribui_sobra(painel.monta_desenho(a, b, 12, seed=s), painel.ETA0, seed=s) for s in (10, 11, 12)]
@@ -140,11 +140,11 @@ def h4(args):
         print(f"  réplica {r_}", flush=True)
     df = pd.DataFrame(linhas)
     niveis, difs = cp.resume(df, 500, SEMENTE)
-    niveis.round(6).to_csv(OUT / "h4_metricas.csv", index=False); difs.round(6).to_csv(OUT / "h4_diferencas.csv", index=False)
+    niveis.round(6).to_csv(OUT / "h3_metricas.csv", index=False); difs.round(6).to_csv(OUT / "h3_diferencas.csv", index=False)
     print(niveis.round(4).to_string(index=False)); print(difs.round(4).to_string(index=False))
 
 
-def h5(args):
+def h4(args):
     """Família M4 com lance aprendido (ESTADO §4, 23/11): conjunto A (escolha) ou B (teste)."""
     base, sup = base_e_desenho()
     nomes = ["M0"] + [n for n in args.mecs.split(",") if n and n != "M0"]
@@ -170,14 +170,14 @@ def h5(args):
     df = pd.DataFrame(linhas)
     niveis, difs = cp.resume(df, 500, SEMENTE)
     sfx = f"_{args.conjunto}" + ("" if args.semente == 0 else f"_s{args.semente}")
-    niveis.round(6).to_csv(OUT / f"h5_metricas{sfx}.csv", index=False)
-    difs.round(6).to_csv(OUT / f"h5_diferencas{sfx}.csv", index=False)
+    niveis.round(6).to_csv(OUT / f"h4_metricas{sfx}.csv", index=False)
+    difs.round(6).to_csv(OUT / f"h4_diferencas{sfx}.csv", index=False)
     print(niveis.round(4).to_string(index=False)); print(difs.round(4).to_string(index=False))
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("comando", choices=["treino", "h1", "h4", "h5"])
+    ap.add_argument("comando", choices=["treino", "estatica", "h3", "h4"])
     ap.add_argument("--conjunto", default="A", choices=["A", "B"])
     ap.add_argument("--mecs", default="")
     ap.add_argument("--mecanismo", default="M0")
@@ -185,14 +185,14 @@ def main(argv=None):
     ap.add_argument("--aquece", default="")
     ap.add_argument("--tentativa", default=1, type=int)
     a = ap.parse_args(argv)
-    {"treino": treino, "h1": h1, "h4": h4, "h5": h5}[a.comando](a)
+    {"treino": treino, "estatica": estatica, "h3": h3, "h4": h4}[a.comando](a)
 
 
 if __name__ == "__main__":
     main()
 
 
-def h1_detalhe():
+def estatica_detalhe():
     """Lance aprendido (guloso) e previsão estática por quintil de urgência e faixa do prazo restante, semente 0."""
     from src.sim.grupo import sorteia_theta
     base, _ = base_e_desenho()
@@ -209,12 +209,12 @@ def h1_detalhe():
                            bst=bst, aprendido=g_med[sid // 4]))
     t = df.groupby(["tq", "rb"]).agg(lance_estatico=("bst", "mean"), lance_aprendido=("aprendido", "mean")).reset_index()
     t["diferenca"] = t["lance_aprendido"] - t["lance_estatico"]
-    t.round(4).to_csv(OUT / "h1_detalhe.csv", index=False); print(t.round(3).to_string(index=False))
+    t.round(4).to_csv(OUT / "estatica_detalhe.csv", index=False); print(t.round(3).to_string(index=False))
 
 
-def h4_relativas():
-    """H4 em % do nível de M0 (com cópia arredondada a 2 casas para o texto)."""
-    niv = pd.read_csv(OUT / "h4_metricas.csv").set_index("mecanismo"); dif = pd.read_csv(OUT / "h4_diferencas.csv")
+def h3_relativas():
+    """H3 em % do nível de M0 (com cópia arredondada a 2 casas para o texto)."""
+    niv = pd.read_csv(OUT / "h3_metricas.csv").set_index("mecanismo"); dif = pd.read_csv(OUT / "h3_diferencas.csv")
     L = []
     for _, r in dif.iterrows():
         if r["mecanismo"] == "M0":
@@ -225,4 +225,4 @@ def h4_relativas():
                           ic_sup=r[c + "_ic_sup"], pct=100 * r[c] / n0, pct_ic_inf=100 * r[c + "_ic_inf"] / n0,
                           pct_ic_sup=100 * r[c + "_ic_sup"] / n0, pct_2c=round(100 * r[c] / n0, 2),
                           pct_ic_inf_2c=round(100 * r[c + "_ic_inf"] / n0, 2), pct_ic_sup_2c=round(100 * r[c + "_ic_sup"] / n0, 2)))
-    pd.DataFrame(L).round(4).to_csv(OUT / "h4_relativas.csv", index=False)
+    pd.DataFrame(L).round(4).to_csv(OUT / "h3_relativas.csv", index=False)

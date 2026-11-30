@@ -24,7 +24,7 @@ Quando vários agentes aprendem no mesmo ambiente, a garantia de convergência d
 
 ## Aprendizado como modelo de comportamento
 
-O aprendizado por reforço também é usado para descrever como pessoas jogam. Erev e Roth [-@erev1998predicting] examinam experimentos de longa duração com jogos de equilíbrio único em estratégias mistas e mostram que mesmo um modelo de aprendizado por reforço de um parâmetro prevê o comportamento melhor do que o equilíbrio, tanto no ajuste quanto na previsão de experimentos não usados na estimação. O resultado justifica tratar o lance aprendido como hipótese de comportamento, a ser comparada com a previsão da teoria estática (hipótese H1).
+O aprendizado por reforço também é usado para descrever como pessoas jogam. Erev e Roth [-@erev1998predicting] examinam experimentos de longa duração com jogos de equilíbrio único em estratégias mistas e mostram que mesmo um modelo de aprendizado por reforço de um parâmetro prevê o comportamento melhor do que o equilíbrio, tanto no ajuste quanto na previsão de experimentos não usados na estimação. O resultado justifica tratar o lance aprendido como hipótese de comportamento, e não só como solução numérica.
 
 ## Precedentes em mercados
 

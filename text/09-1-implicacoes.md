@@ -7,14 +7,14 @@ insumos:
   - cap. 7
   - ESTADO.md §5 itens 34 e 35
 fontes:
-  - results/h5_politica/h5_robustez_resumo.csv
-  - results/agentes/h5_relativas_B_s1.csv
-  - results/agentes/h5_relativas_B.csv
+  - results/h4_politica/h4_robustez_resumo.csv
+  - results/agentes/h4_relativas_B_s1.csv
+  - results/agentes/h4_relativas_B.csv
   - results/sens_forma_relativas.csv
   - results/m3_decomposicao_B.csv
   - results/texto_2211_apresentacao.csv
   - results/m3_relativas_B.csv
-  - results/h3_metricas_sobra_reg_m3B.csv
+  - results/h2_metricas_sobra_reg_m3B.csv
 excecoes:
   - 14.5
   - 9.1
@@ -45,9 +45,9 @@ Dois dos três instrumentos já existem no mercado. Uma das administradoras lida
 
 ## O que não se pode afirmar
 
-Quatro limites qualificam a implicação. O primeiro é a magnitude: o ganho de bem-estar é da ordem de 1%, medido numa utilidade estilizada, e o trabalho afirma a ordenação entre desenhos, e não o tamanho do ganho. O segundo é a dependência do comportamento: quando o lance se adapta à regra, $M_3^{rs}(0{,}05)$ deixa de dominar o vigente (seção 8.3); o ganho de bem-estar se mantém, e até cresce, mas a dispersão da espera passa a piorar. O terceiro é a forma da distribuição de urgência: sob uma Gamma, que os dados não rejeitam, o desenho também deixa de dominar, pelo mesmo motivo (seção 7.4). O quarto é a fração de lance: sob o desenho proposto, a parcela das contemplações feitas por lance cai de 0,6895 para 0,4378 (`results/h3_metricas_sobra_reg_m3B.csv`). Um indicador que hoje se lê como sinal de funcionamento do mercado mudaria de nível sem que isso significasse pior alocação, e um regulador que adotasse o desenho precisaria rever o que acompanha.
+Quatro limites qualificam a implicação. O primeiro é a magnitude: o ganho de bem-estar é da ordem de 1%, medido numa utilidade estilizada, e o trabalho afirma a ordenação entre desenhos, e não o tamanho do ganho. O segundo é a dependência do comportamento: quando o lance se adapta à regra, $M_3^{rs}(0{,}05)$ deixa de dominar o vigente (seção 8.3); o ganho de bem-estar se mantém, e até cresce, mas a dispersão da espera passa a piorar. O terceiro é a forma da distribuição de urgência: sob uma Gamma, que os dados não rejeitam, o desenho também deixa de dominar, pelo mesmo motivo (seção 7.4). O quarto é a fração de lance: sob o desenho proposto, a parcela das contemplações feitas por lance cai de 0,6895 para 0,4378 (`results/h2_metricas_sobra_reg_m3B.csv`). Um indicador que hoje se lê como sinal de funcionamento do mercado mudaria de nível sem que isso significasse pior alocação, e um regulador que adotasse o desenho precisaria rever o que acompanha.
 
-O segundo e o terceiro limites têm resposta parcial na busca exploratória de H5 (seção 8.4). O desenho $M_4$ mantém o preço uniforme, o lance mínimo e o sorteio da sobra, e acrescenta ao sorteio das cotas ativas um peso pela espera já cumprida. Com a política calibrada, ele domina o vigente em nove de dez sorteios dos parâmetros e sob a forma Gamma da urgência; com o lance aprendido, domina com a semente de treino registrada, mas não com uma segunda. Com peso mais forte, nenhum critério piora em relação ao vigente nas duas sementes, mas o ganho de bem-estar desaparece. A implicação para o regulador tem, assim, duas partes de força diferente. A primeira é firme: o preço uniforme no lance melhora o bem-estar dos participantes e a estabilidade do fundo em todos os testes. A segunda é uma direção, e não uma prescrição: ponderar o sorteio pela espera é o instrumento que este trabalho encontrou para conter o custo do preço uniforme em igualdade na espera, por atuar num canal que o lance não alcança, e a intensidade certa desse peso depende do comportamento que os participantes desenvolverem sob a nova regra.
+O segundo e o terceiro limites têm resposta parcial na busca exploratória de H4 (seção 8.4). O desenho $M_4$ mantém o preço uniforme, o lance mínimo e o sorteio da sobra, e acrescenta ao sorteio das cotas ativas um peso pela espera já cumprida. Com a política calibrada, ele domina o vigente em nove de dez sorteios dos parâmetros e sob a forma Gamma da urgência; com o lance aprendido, domina com a semente de treino registrada, mas não com uma segunda. Com peso mais forte, nenhum critério piora em relação ao vigente nas duas sementes, mas o ganho de bem-estar desaparece. A implicação para o regulador tem, assim, duas partes de força diferente. A primeira é firme: o preço uniforme no lance melhora o bem-estar dos participantes e a estabilidade do fundo em todos os testes. A segunda é uma direção, e não uma prescrição: ponderar o sorteio pela espera é o instrumento que este trabalho encontrou para conter o custo do preço uniforme em igualdade na espera, por atuar num canal que o lance não alcança, e a intensidade certa desse peso depende do comportamento que os participantes desenvolverem sob a nova regra.
 
 O resultado sobre o peso pela espera também tem uma leitura regulatória. Favorecer no sorteio quem espera há mais tempo reduz a dispersão da espera, mas custa bem-estar, porque tira a vez de quem tem mais urgência. Uma regra que pareça mais justa por igualar a espera pode, portanto, piorar a situação média dos participantes.
 

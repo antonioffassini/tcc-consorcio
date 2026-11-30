@@ -33,7 +33,7 @@ paginas_alvo: 4
 
 # Agentes de aprendizado por reforço
 
-A política paramétrica $\pi_\phi$ da seção 4.1 serve à calibração, mas impõe uma forma ao comportamento e não muda quando a regra muda. Para as hipóteses H1 e H4, o comportamento de lance é substituído por agentes que aprendem por tentativa e erro dentro do ambiente simulado, sem regra de lance imposta. Esta seção descreve o algoritmo, a representação do estado, a recompensa, o treinamento e o critério de convergência, todos registrados no log do projeto antes do primeiro treino.
+A política paramétrica $\pi_\phi$ da seção 4.1 serve à calibração, mas impõe uma forma ao comportamento e não muda quando a regra muda. Para a hipótese H3, o comportamento de lance é substituído por agentes que aprendem por tentativa e erro dentro do ambiente simulado, sem regra de lance imposta. Esta seção descreve o algoritmo, a representação do estado, a recompensa, o treinamento e o critério de convergência, todos registrados no log do projeto antes do primeiro treino.
 
 ## Algoritmo
 
@@ -57,7 +57,7 @@ A recompensa é a utilidade realizada $U_i$ da seção 4.4, a mesma usada no cri
 
 ## Treinamento
 
-O treinamento usa os parâmetros calibrados na seção 6.2. Cada episódio é a vida inteira de um grupo, de trinta grupos do desenho calibrado percorridos em ciclo, com prazo, tamanho e cláusula da sobra próprios. A tabela começa com valores otimistas, acima de qualquer utilidade possível, o que força a experimentação de todas as ações no início do treino [@banchio2022artificial].
+O treinamento usa o ambiente do Capítulo 6: as regras da assembleia, os parâmetros estimados diretamente no painel e nos regulamentos e o teto de restituição $\bar r$ calibrado na seção 6.2. Os coeficientes da política paramétrica, $\phi_0$ e $\phi_1$, não entram, porque o lance passa a ser escolhido pelos agentes. Cada episódio é a vida inteira de um grupo, de trinta grupos do desenho calibrado percorridos em ciclo, com prazo, tamanho e cláusula da sobra próprios. A tabela começa com valores otimistas, acima de qualquer utilidade possível, o que força a experimentação de todas as ações no início do treino [@banchio2022artificial].
 
 Foram feitas duas tentativas, ambas registradas antes de rodar. Na primeira, a atualização usou passo constante de 0,1, com $\varepsilon$ caindo de 0,3 a 0,02 e até 4.000 episódios. Na segunda, a estimativa de cada par $(s,a)$ passou a ser a média de todas as utilidades observadas, com $\varepsilon$ caindo de 0,3 a 0,02 ao longo de 15.000 episódios e até 20.000 episódios. Sob os desenhos alternativos, o treino parte da tabela aprendida sob $M_0$, com exploração menor, e dura ao menos 7.500 episódios: os participantes chegam à regra nova com o comportamento que tinham sob a vigente e se ajustam a partir dele.
 
@@ -91,4 +91,4 @@ Na primeira tentativa, os agentes não convergiram: a ação de maior valor fico
 
 ## O que os agentes não são
 
-Os agentes não são calibrados aos dados: a calibração usa a política paramétrica, e os agentes treinam sobre o ambiente já calibrado. O comportamento que aprendem é o que maximiza a utilidade do modelo, e não necessariamente o dos participantes reais. Há, porém, evidência experimental de que modelos simples de aprendizado por reforço preveem o comportamento de pessoas em jogos repetidos melhor que o equilíbrio [@erev1998predicting], o que dá ao lance aprendido algum interesse descritivo, além do normativo. Por isso, o papel deles é responder a perguntas condicionais, não estimar o comportamento observado: se uma regra estática descreveria o lance de quem otimiza nesse ambiente (H1), se a ordenação entre desenhos sobrevive quando o lance se adapta à regra (H4) e se algum desenho domina o vigente nessas condições (seção 8.4).
+Os agentes não são calibrados aos dados: a calibração usa a política paramétrica, e os agentes treinam sobre o ambiente já calibrado. O comportamento que aprendem é o que maximiza a utilidade do modelo, e não necessariamente o dos participantes reais. Há, porém, evidência experimental de que modelos simples de aprendizado por reforço preveem o comportamento de pessoas em jogos repetidos melhor que o equilíbrio [@erev1998predicting], o que dá ao lance aprendido algum interesse descritivo, além do normativo. Por isso, o papel deles é responder a perguntas condicionais, não estimar o comportamento observado: se a ordenação entre desenhos sobrevive quando o lance se adapta à regra (H3) e se algum desenho domina o vigente nessas condições (seção 8.4).

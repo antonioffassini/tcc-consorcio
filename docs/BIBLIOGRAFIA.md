@@ -16,47 +16,65 @@ limpo quando os arquivos estiverem em disco.
 Ciclo: `candidata` → `verificada` → `pdf baixado` → `fichada` → `citada`.
 Só entra em `refs/refs.bib` a partir de `verificada`. Atualize esta tabela ao mudar de estado.
 
+Atualizado em 22/11 (noite): 23 PDFs conferidos na página de rosto (título, autores, periódico, volume, páginas) e gravados em `refs/pdfs/` com o nome da chave. "pdf baixado" abaixo = PDF em disco **e** dados do `.bib` conferidos contra ele.
+
+**Regra de versão (22/11):** cita-se a versão que está no PDF. Working paper não sustenta citação ao artigo publicado.
+
 | Chave | Status | Próxima ação |
 |---|---|---|
-| brasil2008lei11795 | verificada | baixar PDF (texto consolidado, Planalto) |
-| bcb2009circ3432 | verificada | baixar PDF (normativos.bcb.gov.br) |
-| bcb2023res285 | verificada | baixar PDF |
+| **Fontes institucionais** | | |
+| brasil2008lei11795, bcb2009circ3432, bcb2023res285 | pdf baixado (25/09) | — |
+| bcb2023res362, bcb2024in525, bcb2024res381 | pdf baixado (25/09); entradas criadas no `.bib` em 22/11 | — |
 | bcb2026consorcios | verificada | salvar página/CSV de referência |
-| abac2026anuario | verificada | baixar anuário |
-| besley1993economics | verificada | baixar PDF |
-| kovsted1999rotating | verificada | baixar PDF |
-| handa1999economics | verificada | baixar PDF |
-| vandenbrink1997microeconomics | verificada | baixar PDF |
-| klonner2003rotating | verificada | baixar PDF |
-| klonner2008private | verificada | baixar PDF — **ler primeiro** |
-| kuo1993loans | verificada | localizar (periódico taiwanês; não bloqueante) |
-| guerre2000optimal | verificada | baixar PDF |
-| athey2002identification | verificada | baixar PDF — **ler primeiro** |
-| athey2007nonparametric | verificada | baixar PDF — **ler primeiro** |
-| campo2011semiparametric | verificada | baixar PDF |
-| aradillas2013identification | verificada | baixar PDF |
-| calvano2020artificial | verificada | baixar PDF |
-| calvano2021imperfect | verificada | baixar PDF |
-| banchio2022artificial | verificada | baixar PDF (arXiv:2202.05947) — **ler primeiro** |
-| khezr2025use | verificada | baixar PDF |
-| canese2021multiagent | verificada | baixar PDF |
-| lucas1976econometric | candidata (19/11: Lucas, R. E. Econometric policy evaluation: a critique, Carnegie-Rochester Conference Series on Public Policy, v. 1, 1976 — conferir na fonte) | verificar e baixar — sustenta 4.5 |
-| vickrey1961counterspeculation | verificada (16/11: J. Finance 16(1), 8–37, conferido em catálogos e no PDF do artigo) | baixar PDF — sustenta 4.3 (M2) |
-| krishna2010auction | verificada (16/11: 2. ed., Academic Press/Elsevier, ©2010, ISBN 9780123745071, conferido no catálogo da editora) | obter PDF ou capítulos 2 e parte II — sustenta 4.3 (M2) |
-| portoseguro2025regulamento | verificada (17/11: texto lido na URL oficial da administradora, versão mai./2025) | baixar PDF para `refs/pdfs/` — sustenta 4.2, 4.3 e §5 item 26 |
-| itau2024condicoes | verificada (17/11: texto lido na URL oficial da administradora, V. 01, jul./2024) | baixar PDF para `refs/pdfs/` — sustenta 4.2, 4.3 e §5 item 26 |
-| santander2025regulamento | verificada (17/11: texto lido na URL oficial da administradora, fev./2025) | baixar PDF para `refs/pdfs/` — sustenta 4.2, 4.3 e §5 item 26 |
-| ademicon2024contrato | verificada (17/11: texto lido na URL oficial da administradora, revisado em 16/12/2024) | baixar PDF para `refs/pdfs/` — sustenta 4.2, 4.3 e §5 item 26 |
-| sicredi2026regulamento | verificada (17/11: texto lido na URL oficial da administradora, publicado em 04/09/2026) | baixar PDF para `refs/pdfs/` — sustenta 4.2, 4.3 e §5 item 26 |
-| Besley-Coate-Loury *allocative performance* | candidata | confirmar versão publicada |
-| Calomiris e Rajaraman (1998) | candidata | confirmar periódico e páginas |
-| Anderson e Baland (2002) | candidata | confirmar |
-| Gouriéroux, Monfort e Renault (1993) | candidata | **confirmar — sustenta o cap. 6.3** |
-| McFadden (1989) | candidata | **confirmar — sustenta o cap. 6.3** |
-| Duffie e Singleton (1993) | candidata | **confirmar — sustenta o cap. 6.3** |
-| Klonner e Rai | candidata | confirmar |
-| Guerre, Perrigne e Vuong (2009) | candidata | confirmar |
-| *Literatura brasileira* | **vazio** | esgotar BDTD, Teses USP, CAPES, SciELO, SPELL, WPs do BCB |
+| abac2026anuario | verificada, **sem PDF**: o download (materiais.abac.org.br/anuario-do-sistema-de-consorcios-2026) exige formulário com nome e e-mail | Pedro preencher e baixar |
+| portoseguro2025regulamento, itau2024condicoes, sicredi2026regulamento, santander2026regulamento | pdf baixado (22/11) | conferir as cláusulas citadas e trocar os [CITAR] (4.2, 4.3) |
+| santander2025regulamento | verificada, **PDF indisponível** (404) | substituir no texto por `santander2026regulamento` |
+| ademicon2024contrato | verificada, **PDF indisponível**: o arquivo de mesmo nome em Downloads (63 KB) é uma página HTML de erro, não o contrato | localizar a versão vigente no site da Ademicon |
+| **ROSCAs** | | |
+| besley1993economics | pdf baixado (22/11, AER via JSTOR; o WP MIT-CEPR 90-014 sai) | ler primeiro |
+| besley1994rotating | pdf baixado (22/11, REStud 61(4), 701–719) — nova. Não é a candidata *Allocative Performance* (WP de 1992), que segue candidata | — |
+| anderson2002economics | pdf baixado (22/11, QJE 117(3), 963–995) | — |
+| klonner2003rotating | pdf baixado (22/11, IER via JSTOR) | — |
+| klonner2008private | pdf baixado (renomeado em 22/11) | ler primeiro |
+| vandenbrink1997microeconomics | pdf baixado (22/11, EDCC via JSTOR) | — |
+| kovsted1999rotating, handa1999economics | verificada, **sem PDF**: ScienceDirect bloqueia o navegador do Claude | Pedro baixar no Chrome (JDE 60(1)) |
+| kuo1993loans | verificada, sem PDF | não bloqueante |
+| **Econometria de leilões** | | |
+| guerre2000optimal | pdf baixado (renomeado em 22/11) | — |
+| athey2002identification | pdf baixado (22/11); DOI corrigido para 10.1111/j.1468-0262.2002.00435.x | ler primeiro |
+| campo2011semiparametric, aradillas2013identification | pdf baixado (22/11, JSTOR) | — |
+| athey2007nonparametric | verificada, **sem PDF** (Elsevier bloqueia) | Pedro baixar no Chrome |
+| vickrey1961counterspeculation | pdf baixado | — |
+| krishna2010auction | verificada, **sem PDF** (Elsevier bloqueia) | Pedro baixar caps. 2 e parte II no Chrome |
+| **Calibração e crítica de Lucas** | | |
+| mcfadden1989method | pdf baixado (22/11; Econometrica 57(5), 995–1026) — promovida de candidata | sustenta 6.3 |
+| duffie1993simulated | pdf baixado (22/11; Econometrica 61(4), 929–952) — promovida | sustenta 6.3 |
+| gourieroux1993indirect | pdf baixado (22/11; JAE 8(S1), S85–S118) — promovida | sustenta 6.3 |
+| lucas1976econometric | pdf baixado — **o PDF é a reimpressão** em Brunner e Meltzer (Ed.), *Theory, Policy, Institutions*, North-Holland, 1983, p. 257–284, que confirma o original (CRCS v. 1, 1976, p. 19–46); nota no `.bib` | sustenta 4.5 e H4 |
+| **Aprendizado por reforço em mercados** | | |
+| calvano2020artificial | pdf baixado (22/11, AER via JSTOR; o WP de dez./2019 sai) | — |
+| calvano2021imperfect | pdf baixado (23/11) — **versão aceita** (jan. 2021) do repositório Cadmus/EUI; ScienceDirect recusa o PDF mesmo no Chrome de Pedro. Nota no `.bib` | ao citar página/numeração de seção, conferir com o publicado |
+| banchio2022artificial | pdf baixado — **é a versão arXiv; o `.bib` cita o EC'22** | decidir: trocar a entrada para o arXiv ou baixar a versão ACM |
+| khezr2025use | **verificação posta em dúvida (22/11)**: não achei o artigo no JoES; existe arXiv 2404.15633, "Artificial Intelligence for Multi-Unit Auction design", de Peyman Khezr e **Kendall** Taylor (o `.bib` diz "Kelvin") | reconferir na fonte; até lá, não citar |
+| canese2021multiagent | pdf baixado (22/11, MDPI) | — |
+| erev1998predicting | pdf baixado (22/11; AER 88(4), 848–881) — nova | sustenta H1 (RL como modelo de comportamento) |
+| dutting2019optimal | pdf baixado (22/11; ICML, PMLR 97, 1706–1715) — nova | desenho com aprendizado ($M_3$, cap. 8) |
+| **RL e sistemas multiagente: fundamentos** | | |
+| watkins1992qlearning | pdf baixado (22/11; Machine Learning 8, 279–292) — nova | sustenta 6.2, H1, H4 |
+| sutton2018reinforcement | pdf baixado (22/11, PDF dos autores, 2. ed., ©2018/2020) — nova. **Ficou em Downloads** (73 MB, acima do limite de cópia): mover à mão | sustenta 6.2 |
+| busoniu2008comprehensive | pdf baixado (22/11, IEEE via USP) — nova | não estacionariedade; critério de convergência |
+| hernandezleal2019survey | pdf baixado (22/11; JAAMAS 33, 750–797) — nova | limitação em 8.3 |
+| **Simulação baseada em agentes** | | |
+| axtell1996aligning | pdf baixado (22/11; CMOT 1(2), 123–141) — nova | **sustenta o docking (6.5)** |
+| **Consórcio brasileiro** | | |
+| vandoornik2024savings | pdf baixado (22/11; BCB WP 610, dez./2024; também BIS WP 1236) — nova | modelo teórico do desenho do consórcio; 3.6 e cap. 1 |
+| vandoornik2024housing | pdf baixado (22/11; BCB WP 612, dez./2024) — nova | usa o sorteio como experimento natural; 3.6 |
+| van Doornik, Gomes, Schoenherr e Skrastins (2024), AER 114(6), 1854–1881, DOI 10.1257/aer.20230585 | **verificada na página da AEA, sem PDF** (Cloudflare bloqueia o PDF; o WP 547 do BCB foi baixado, mas não sustenta a citação) | Pedro baixar no Chrome → `vandoornik2024financial.pdf` |
+| Freoa (2014), dissertação, FD-USP, *Do contrato de participação em grupo de consórcio...* | candidata (teses.usp.br não abriu no navegador do Claude) | baixar; natureza jurídica do contrato (cap. 2) |
+| **Bloqueadas no navegador do Claude, a baixar por Pedro** | | |
+| sargent2015introductory | pdf baixado (23/11; WSC 2015, p. 1729–1740, informs-sim.org). Substitui Sargent (2013, J. Simulation), bloqueado pela T&F e sem cópia aberta | V&V do simulador (6.4) |
+| zheng2022ai | pdf baixado (23/11; Sci. Adv. 8(18), eabk2607, via PMC no Chrome de Pedro) | desenho de política com RL multiagente |
+| Asker, Fershtman e Pakes (2024), J. Economics & Management Strategy 33(2), 276–304 | candidata (Wiley bloqueia; DOI não conferido) | desenho do algoritmo muda o resultado (H4) |
 
 ---
 
@@ -235,6 +253,8 @@ nesta sessão, e a regra do projeto é que isso significa que elas não entram.
 ---
 
 ## Sobre a literatura brasileira: um resultado negativo relevante
+
+**Atualização de 22/11:** a busca achou uma linha de pesquisa sobre consórcio, em inglês, de van Doornik (BCB/BIS), Gomes, Schoenherr e Skrastins: AER 2024 (efeito do acesso ao crédito, com o sorteio como experimento natural), BCB WP 610 (*Savings-and-Credit Contracts*, modelo teórico do contrato) e BCB WP 612 (habitação e fecundidade). Nenhum desses trabalhos avalia regras alternativas de contemplação: eles usam o sorteio como fonte de variação aleatória ou modelam o contrato como mecanismo de seleção. Isso sustenta o ineditismo do 3.6 com mais força do que a busca vazia sustentava. O parágrafo abaixo é de 12/09.
 
 Busquei literatura acadêmica brasileira sobre o mecanismo de contemplação — desenho,
 comportamento de lance, eficiência alocativa — e **não localizei nada**. O que aparece

@@ -2,12 +2,12 @@
 
 Problema: a tabela começa no valor otimista Q0 = 1,0; ações que nenhuma cota de um estado pode
 dar (lance acima de λ + teto do embutido) nunca são atualizadas e ficam em 1,0. O argmax bruto
-da tabela (Agente.gulosa, usado em h1, h1_detalhe e no critério de convergência) devolve essas
-células como "ação aprendida". Na avaliação dos desenhos (h4, h5) o agente só escolhe entre ações
+da tabela (Agente.gulosa, usado em estatica, estatica_detalhe e no critério de convergência) devolve essas
+células como "ação aprendida". Na avaliação dos desenhos (h3, h4) o agente só escolhe entre ações
 viáveis, e o problema não aparece.
 
 Comandos (da raiz):
-  python -m src.analysis.leitura_q h1          # refaz h1_teste.csv e h1_detalhe.csv com a ação tentada
+  python -m src.analysis.leitura_q estatica          # refaz estatica_teste.csv e estatica_detalhe.csv com a ação tentada
                                                # (as versões antigas ficam em *_argmax_bruto.csv)
   python -m src.analysis.leitura_q repeticao   # repete o treino de M0, semente 0, tentativa 2, gravando
                                                # também a estabilidade corrigida (sufixo _reprod)
@@ -70,10 +70,10 @@ def _base_e_desenho():
         return sup.base, sup
 
 
-def h1(_):
-    """H1 com a ação tentada (mesma conta de agentes_rl.h1 e h1_detalhe, só a leitura da ação muda)."""
+def estatica(_):
+    """Comparação com a teoria estática, com a ação tentada (mesma conta de agentes_rl.estatica e estatica_detalhe, só a leitura da ação muda)."""
     from src.sim.grupo import sorteia_theta
-    for f in ("h1_teste", "h1_detalhe"):
+    for f in ("estatica_teste", "estatica_detalhe"):
         if not (OUT / f"{f}_argmax_bruto.csv").exists():
             shutil.copy(OUT / f"{f}.csv", OUT / f"{f}_argmax_bruto.csv")
     base = base_calibrada()
@@ -97,7 +97,7 @@ def h1(_):
         mad = float(np.average(d["abs_dif"], weights=d["massa"]))
         L.append(dict(semente=s, dif_abs_media=mad, lance_aprendido_medio=float(np.average(d["lance_aprendido"], weights=d["massa"])),
                       lance_estatico_medio=float(np.average(d["lance_estatico"], weights=d["massa"])), limiar=0.05, H1_aceita=bool(mad > 0.05)))
-    pd.DataFrame(L).round(4).to_csv(OUT / "h1_teste.csv", index=False)
+    pd.DataFrame(L).round(4).to_csv(OUT / "estatica_teste.csv", index=False)
     # detalhe por quintil de urgência e faixa de prazo, semente 0
     ag = A.Agente(base, seed=0, Q=np.load(OUT / f"Q_M0_s0{A.SUF}.npy"), visitas=np.load(OUT / f"visitas_M0_s0{A.SUF}.npy"), treino=False, eps=0)
     rng = np.random.default_rng(99); n = 200_000
@@ -110,7 +110,7 @@ def h1(_):
     df = pd.DataFrame(dict(tq=np.searchsorted(ag.c_th, th), rb=np.searchsorted([0.25, 0.5, 0.75], rest), bst=bst, aprendido=g_med[sid // 4]))
     t = df.groupby(["tq", "rb"]).agg(lance_estatico=("bst", "mean"), lance_aprendido=("aprendido", "mean")).reset_index()
     t["diferenca"] = t["lance_aprendido"] - t["lance_estatico"]
-    t.round(4).to_csv(OUT / "h1_detalhe.csv", index=False)
+    t.round(4).to_csv(OUT / "estatica_detalhe.csv", index=False)
 
 
 def repeticao(_):
@@ -170,9 +170,9 @@ def compara(_):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("comando", choices=["h1", "repeticao", "compara"])
+    ap.add_argument("comando", choices=["estatica", "repeticao", "compara"])
     a = ap.parse_args(argv)
-    {"h1": h1, "repeticao": repeticao, "compara": compara}[a.comando](a)
+    {"estatica": estatica, "repeticao": repeticao, "compara": compara}[a.comando](a)
 
 
 if __name__ == "__main__":

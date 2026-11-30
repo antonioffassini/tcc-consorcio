@@ -5,7 +5,7 @@ status: rascunho
 responsavel:
 insumos:
   - decisões do log
-  - ESTADO.md §4, 2026-11-19 (critérios e regra de decisão de H3, escritos antes da comparação)
+  - ESTADO.md §4, 2026-11-19 (critérios e regra de decisão de H2, escritos antes da comparação)
   - src/analysis/comparacao.py
 fontes:
 excecoes:
@@ -14,7 +14,7 @@ paginas_alvo: 3
 
 # Critérios de avaliação
 
-Comparar mecanismos de contemplação exige dizer, antes de olhar os resultados, o que conta como melhor. Um mecanismo pode antecipar o crédito de quem tem pressa e, ao mesmo tempo, tornar a espera dos demais mais incerta; pode também acelerar as contemplações à custa de deixar o fundo sem saldo para o sorteio do mês seguinte. Por isso a avaliação usa quatro critérios separados, e não um índice único. Esta seção define cada um, explica a escolha e fixa a regra pela qual a hipótese H3 é decidida. Critérios e regra foram registrados no log do projeto antes da primeira rodada de comparação.
+Comparar mecanismos de contemplação exige dizer, antes de olhar os resultados, o que conta como melhor. Um mecanismo pode antecipar o crédito de quem tem pressa e, ao mesmo tempo, tornar a espera dos demais mais incerta; pode também acelerar as contemplações à custa de deixar o fundo sem saldo para o sorteio do mês seguinte. Por isso a avaliação usa quatro critérios separados, e não um índice único. Esta seção define cada um, explica a escolha e fixa a regra pela qual a hipótese H2 é decidida. Critérios e regra foram registrados no log do projeto antes da primeira rodada de comparação.
 
 ## Bem-estar dos participantes
 
@@ -44,9 +44,9 @@ O terceiro critério, $\mathcal{S}(M)$, é a fração das assembleias em que o s
 
 O quarto critério, $\mathcal{R}(M)$, é o número médio de assembleias entre a exclusão de uma cota e a restituição do que ela pagou; a restituição no encerramento conta como ocorrida na última assembleia. O excluído é parte do grupo, tem direito à restituição por sorteio e, nos dados, recebe a maior parte das contemplações por sorteio (seção 5.3). Um mecanismo que melhore a situação de quem continua pagando à custa de quem saiu precisa aparecer na avaliação, e é esse o papel do critério.
 
-## Regra de decisão para H3
+## Regra de decisão para H2
 
-A hipótese H3 afirma que existe ao menos um desenho admissível que domina o vigente em pelo menos um critério sem deteriorar os demais, e que essa ordenação resiste à incerteza de calibração. A regra que a decide tem duas partes.
+A hipótese H2 afirma que existe ao menos um desenho admissível que domina o vigente em pelo menos um critério sem deteriorar os demais, e que essa ordenação resiste à incerteza de calibração. A regra que a decide tem duas partes.
 
 A primeira é a comparação no ponto calibrado. Cada grupo do desenho experimental é simulado da formação ao encerramento sob cada mecanismo, com as mesmas sementes, de modo que as diferenças entre mecanismos não incluam ruído de amostragem entre grupos. Para cada critério, calcula-se a diferença média em relação a $M_0$, ponderada pela composição do painel de dados, com intervalo de confiança de 95% obtido por reamostragem de administradoras. O mecanismo $M$ domina $M_0$ se ao menos um critério melhora com o intervalo inteiro do lado favorável e nenhum critério tem o intervalo inteiro do lado desfavorável.
 

@@ -1,16 +1,16 @@
 ---
 secao: 8.3
-titulo: Comparação com lance adaptado (H4)
+titulo: Comparação com lance adaptado (H3)
 status: rascunho
 responsavel:
 insumos:
   - results/agentes/
-  - ESTADO.md §4, 2026-11-22 (critério de H4, protocolo dos agentes), escrito antes de rodar
+  - ESTADO.md §4, 2026-11-22 (critério de H3, protocolo dos agentes), escrito antes de rodar
   - src/analysis/agentes_rl.py
 fontes:
   - results/agentes/tabela_q_resumo.csv
-  - results/agentes/h4_metricas.csv
-  - results/agentes/h4_relativas.csv
+  - results/agentes/h3_metricas.csv
+  - results/agentes/h3_relativas.csv
   - results/agentes/treino_M2_s0_t2.csv
   - results/agentes/treino_M3rs_p0.05_s0_t2.csv
   - results/m3_relativas_B.csv
@@ -25,9 +25,9 @@ excecoes:
 paginas_alvo: 3
 ---
 
-# Comparação com lance adaptado (H4)
+# Comparação com lance adaptado (H3)
 
-O Capítulo 7 comparou os desenhos mantendo a mesma política de lance em todos (seções 7.3 e 7.4). A hipótese H4 pergunta se a ordenação obtida assim sobrevive quando os participantes adaptam o lance a cada regra. É a resposta deste trabalho à objeção de que avaliar uma regra nova com o comportamento estimado sob a antiga confunde o efeito da regra com a falta de reação a ela [@lucas1976econometric].
+O Capítulo 7 comparou os desenhos mantendo a mesma política de lance em todos (seções 7.3 e 7.4). A hipótese H3 pergunta se a ordenação obtida assim sobrevive quando os participantes adaptam o lance a cada regra. É a resposta deste trabalho à objeção de que avaliar uma regra nova com o comportamento estimado sob a antiga confunde o efeito da regra com a falta de reação a ela [@lucas1976econometric].
 
 ## Desenho do experimento
 
@@ -35,7 +35,7 @@ Os agentes da seção 6.5, já convergidos sob $M_0$, foram treinados de novo so
 
 ## Níveis sob o mecanismo vigente
 
-Com o lance aprendido, o nível do bem-estar sob $M_0$ é 0,3489 crédito por cota, a espera média é de 36,95 meses e 0,7754 das contemplações ocorrem por lance (`results/agentes/h4_metricas.csv`). Os agentes ofertam mais do que a política calibrada: são contemplados mais cedo, pagam mais por isso e terminam com bem-estar menor. A fração de lance que produzem fica perto da observada nos dados, embora eles não tenham sido calibrados a ela.
+Com o lance aprendido, o nível do bem-estar sob $M_0$ é 0,3489 crédito por cota, a espera média é de 36,95 meses e 0,7754 das contemplações ocorrem por lance (`results/agentes/h3_metricas.csv`). Os agentes ofertam mais do que a política calibrada: são contemplados mais cedo, pagam mais por isso e terminam com bem-estar menor. A fração de lance que produzem fica perto da observada nos dados, embora eles não tenham sido calibrados a ela.
 
 ## Resultado
 
@@ -46,9 +46,9 @@ Com o lance aprendido, o nível do bem-estar sob $M_0$ é 0,3489 crédito por co
 | $M_2$ | 2,03 (1,88; 2,18) | 0,70 (0,54; 0,93) | −0,65 (−1,80; −0,15) | −0,07 (−0,11; −0,02) | não |
 | $M_3^{rs}(0{,}05)$ | 2,49 (2,28; 2,69) | 1,51 (1,39; 1,67) | −0,60 (−2,20; 0,49) | −0,06 (−0,14; 0,00) | não |
 
-Fonte: elaborado pelos autores (`results/agentes/h4_relativas.csv`).
+Fonte: elaborado pelos autores (`results/agentes/h3_relativas.csv`).
 
-Com o lance adaptado, nenhum dos dois desenhos domina o vigente. Os dois aumentam o bem-estar, com o intervalo inteiro do lado favorável, e os dois aumentam a dispersão da espera, também com o intervalo inteiro do lado desfavorável. Pela regra registrada, **H4 é rejeitada**: o desenho que domina $M_0$ com comportamento fixo deixa de dominá-lo quando o lance se adapta.
+Com o lance adaptado, nenhum dos dois desenhos domina o vigente. Os dois aumentam o bem-estar, com o intervalo inteiro do lado favorável, e os dois aumentam a dispersão da espera, também com o intervalo inteiro do lado desfavorável. Pela regra registrada, **H3 é rejeitada**: o desenho que domina $M_0$ com comportamento fixo deixa de dominá-lo quando o lance se adapta.
 
 ## O que muda e o que se mantém
 
@@ -62,4 +62,4 @@ O resultado separa duas afirmações. A primeira se sustenta nas duas formas de 
 
 Duas limitações qualificam o resultado. O treino sob $M_2$ e $M_3^{rs}(0{,}05)$ usou uma semente, enquanto sob $M_0$ foram duas; e os agentes não são calibrados aos dados (seção 6.5), de modo que o nível de bem-estar que produzem não é comparável ao da política calibrada, apenas as diferenças entre desenhos sob o mesmo comportamento.
 
-A rejeição de H4 deixa uma pergunta, tratada na seção seguinte: se existe um desenho admissível que domine o vigente mesmo quando o lance se adapta.
+A rejeição de H3 deixa uma pergunta, tratada na seção seguinte: se existe um desenho admissível que domine o vigente mesmo quando o lance se adapta.

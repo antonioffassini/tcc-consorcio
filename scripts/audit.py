@@ -65,6 +65,7 @@ def strip_code(body):
     body = re.sub(r"```.*?```", " ", body, flags=re.S)
     body = re.sub(r"`[^`]*`", " ", body)
     body = re.sub(r"<!--.*?-->", " ", body, flags=re.S)
+    body = re.sub(r"!\[[^\]]*\]\([^)]*\)(\{[^}]*\})?", " ", body)  # figuras: caminho e atributos de tamanho não são números do texto
     return XREF_RE.sub(" ", body)
 
 

@@ -27,7 +27,7 @@ paginas_alvo: 5
 
 # Regras de contemplação como mecanismo parametrizado
 
-A comparação entre desenhos de contemplação só faz sentido se os desenhos diferirem naquilo que se quer avaliar e em mais nada. Esta seção fixa essa condição. O mecanismo $M$ é decomposto em três partes: a restrição de recursos e a ordem das operações na assembleia, que são as mesmas para todos os desenhos; a regra de sorteio das cotas ativas; e a regra de lance. O mecanismo vigente $M_0$ e as duas alternativas avaliadas, $M_1$ e $M_2$, diferem apenas na segunda ou na terceira parte. Antes disso, define-se o que torna uma alternativa admissível, já que a hipótese H3 só se refere a desenhos admissíveis sob a regulação vigente.
+A comparação entre desenhos de contemplação só faz sentido se os desenhos diferirem naquilo que se quer avaliar e em mais nada. Esta seção fixa essa condição. O mecanismo $M$ é decomposto em três partes: a restrição de recursos e a ordem das operações na assembleia, que são as mesmas para todos os desenhos; a regra de sorteio das cotas ativas; e a regra de lance. O mecanismo vigente $M_0$ e as duas alternativas avaliadas, $M_1$ e $M_2$, diferem apenas na segunda ou na terceira parte. Antes disso, define-se o que torna uma alternativa admissível, já que a hipótese H2 só se refere a desenhos admissíveis sob a regulação vigente.
 
 ## A assembleia no modelo
 
@@ -43,7 +43,7 @@ Com base nisso, a assembleia simulada segue cinco etapas:
 4. lance sobre o saldo residual;
 5. se o contrato da administradora o prevê, novos sorteios entre as ativas enquanto o saldo cobrir um crédito; caso contrário, o saldo passa à assembleia seguinte.
 
-O teto $\bar r$ tem inspiração no limite por assembleia que um dos contratos impõe às devoluções a excluídos. O destino da sobra é tratado como cláusula da administradora: uma fração $\eta$ delas adota o sorteio da sobra. Os dois parâmetros, $\bar r$ e $\eta$, são calibrados (seção 6.2). A variante em que ativas e excluídas disputam o mesmo sorteio é mantida como análise de sensibilidade.
+O teto $\bar r$ tem inspiração no limite por assembleia que um dos contratos impõe às devoluções a excluídos. O teto é calibrado (seção 6.2). O destino da sobra é cláusula da administradora, lida no regulamento quando disponível e, nas demais, sorteada com probabilidade $\eta_0 = 0{,}75$ (seção 4.2). A variante em que ativas e excluídas disputam o mesmo sorteio é mantida como análise de sensibilidade.
 
 O lance vencedor é destinado à amortização de prestações vincendas (art. 12, parágrafo único, da Resolução) e, quando embutido, é deduzido do crédito a ser entregue (art. 13, parágrafo único) [@bcb2023res285]. O lance ofertado pela cota $i$, $b_{i,t}$, é um percentual do próprio crédito, composto por uma parte livre, paga com liquidez própria, e uma parte embutida, limitada a $\bar b^{e}$. Nos dois contratos que fixam esse teto no regulamento, ele corresponde a 30% do crédito [@itau2024condicoes, cl. 14.6; @santander2026regulamento, cl. 9.1.7.3]. Se o vencedor oferta $b$, da qual uma parte $e$ é embutida, o fundo recebe $b-e$ e entrega $1-e$; a saída líquida é $1-b$, e a contemplação por lance de uma cota é viável quando $R_t \ge 1-b$.
 
@@ -99,6 +99,8 @@ As onze variantes da família, a regra de escolha entre elas e a separação ent
 
 O Quadro 4.1 resume os desenhos. Em todos, a sequência da assembleia, o sorteio de excluídas e o destino da sobra são os da subseção sobre a assembleia no modelo.
 
+**Quadro 4.1 — Desenhos de contemplação avaliados**
+
 | | Sorteio entre ativas | Lance: quem vence | Lance: quanto paga |
 |---|---|---|---|
 | $M_0$ | uniforme | maiores ofertas, enquanto $R_t \ge 1-b$ | a própria oferta |
@@ -106,7 +108,7 @@ O Quadro 4.1 resume os desenhos. Em todos, a sequência da assembleia, o sorteio
 | $M_2$ | como $M_0$ | as $k$ maiores, com $R_t \ge k(1-p^{u}_t)$ | $p^{u}_t$, a maior oferta recusada |
 | $M_3^{rs}(p)$ | como $M_0$, mais sorteio obrigatório da sobra | as $k$ maiores ofertas de ao menos $p$ | $\max(p^{u}_t, p)$ |
 
-: Quadro 4.1 — Desenhos de contemplação avaliados. Fonte: elaboração própria.
+Fonte: elaborado pelos autores.
 
 Na implementação, cada desenho é um par de regras, uma de sorteio e uma de lance, passado ao mesmo simulador. A troca de desenho não altera nenhuma outra parte do código, e o desenho vigente executado por esse caminho reproduz exatamente o resultado do simulador original. Os testes que verificam cada regra isoladamente, incluindo os casos de leilão com uma única vaga, são descritos na seção 6.3.
 
