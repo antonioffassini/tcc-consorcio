@@ -1,0 +1,70 @@
+digraph "classes-dominio-2" {
+ rankdir=LR; newrank=true; compound=true; nodesep=0.35; ranksep=0.55;
+ node [fontname="DejaVu Sans" fontsize=10]; edge [fontname="DejaVu Sans" color="#444444"];
+ label="Diagrama de classes do núcleo (2/2) — estratégias (Strategy), eventos e aleatoriedade. Todas são usadas pelo Grupo (diagrama 1/2)"; labelloc=t; fontsize=14;
+subgraph "cluster_assembleia" { label="dominio.assembleia"; style="rounded,filled"; fillcolor="#F2F8F4"; color="#999999"; fontsize=11; fontname="DejaVu Sans";
+"RegraContemplacao" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E3F1EA"><B>RegraContemplacao</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- nome : String<BR ALIGN="LEFT"/>- sorteioDaSobraObrigatorio : boolean<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ descricaoTecnica() : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"RegraSorteio" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E3F1EA"><FONT POINT-SIZE="9">«interface»<BR/>«Strategy»<BR/></FONT><B>RegraSorteio</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ sortear(elegiveis, a, rng) : Cota<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"RegraLance" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E3F1EA"><FONT POINT-SIZE="9">«interface»<BR/>«Strategy»<BR/></FONT><B>RegraLance</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ apurar(saldo : Valor, ofertas) : List&lt;Vencedor&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"SorteioUniforme" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>SorteioUniforme</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+"SorteioPonderado" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>SorteioPonderado</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- pesoDaExcluida : double<BR ALIGN="LEFT"/>- beta : double<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ peso(c : Cota, a : int) : double<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"LancePayAsBid" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>LancePayAsBid</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- lanceMinimo : double<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"LancePrecoUniforme" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>LancePrecoUniforme</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- lanceMinimo : double<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"OfertaDeLance" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">«objeto de valor»<BR/></FONT><B>OfertaDeLance</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- cota : Cota<BR ALIGN="LEFT"/>- lance : Lance<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"Vencedor" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">«objeto de valor»<BR/></FONT><B>Vencedor</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- cota : Cota<BR ALIGN="LEFT"/>- ofertado : Lance<BR ALIGN="LEFT"/>- usado : Lance<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"CatalogoDeRegras" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">«Factory»<BR/></FONT><B>CatalogoDeRegras</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ m0() ... m4() : RegraContemplacao  {static}<BR ALIGN="LEFT"/>+ porNome(n) : RegraContemplacao  {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+}
+subgraph "cluster_comportamento" { label="dominio.comportamento e dominio.cobranca"; style="rounded,filled"; fillcolor="#F3F6FB"; color="#999999"; fontsize=11; fontname="DejaVu Sans";
+"PoliticaLance" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E4ECF7"><FONT POINT-SIZE="9">«interface»<BR/>«Strategy»<BR/></FONT><B>PoliticaLance</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ ofertar(c : Cota, a, prazo) : Lance<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"PoliticaParametrica" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>PoliticaParametrica</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- phi0, phi1, phi2 : double<BR ALIGN="LEFT"/>- tetoEmbutido : double<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"DecisaoJogador" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>DecisaoJogador</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- cotaDoJogador : NumeroCota<BR ALIGN="LEFT"/>- lanceDaVez : Lance<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ definirLance(l : Lance)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"PoliticaExclusao" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E4ECF7"><FONT POINT-SIZE="9">«interface»<BR/>«Strategy»<BR/></FONT><B>PoliticaExclusao</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ deixaDePagar(c, a, prazo, rng) : boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"RiscoConstante" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>RiscoConstante</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- h : double<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"RiscoPorIdade" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>RiscoPorIdade</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- cortes : double[]<BR ALIGN="LEFT"/>- taxas : double[]<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ risco(a, prazo) : double<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"ExclusaoProtegendoCota" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>ExclusaoProtegendoCota</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- protegida : NumeroCota<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+}
+subgraph "cluster_evento" { label="dominio.evento"; style="rounded,filled"; fillcolor="#FAF6F0"; color="#999999"; fontsize=11; fontname="DejaVu Sans";
+"EventoDominio" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">«interface»<BR/></FONT><B>EventoDominio</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ getAssembleia() : int<BR ALIGN="LEFT"/>+ descricao() : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"CotaContemplada" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>CotaContemplada</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- canal : Canal<BR ALIGN="LEFT"/>- finalidade : Finalidade<BR ALIGN="LEFT"/>- lance : Lance<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"CotaInadimplente" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>CotaInadimplente</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+"CotaExcluida" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>CotaExcluida</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+"CotaRestituida" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>CotaRestituida</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+"VagaRecolocada" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>VagaRecolocada</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+"AssembleiaRealizada" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>AssembleiaRealizada</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+"GrupoEncerrado" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>GrupoEncerrado</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+"Canal" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">«enumeração»<BR/></FONT><B>Canal</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">SORTEIO<BR ALIGN="LEFT"/>LANCE<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"Finalidade" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">«enumeração»<BR/></FONT><B>Finalidade</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">CREDITO<BR ALIGN="LEFT"/>RESTITUICAO<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+}
+subgraph "cluster_aleatorio" { label="dominio.aleatorio"; style="rounded,filled"; fillcolor="#EEEEEE"; color="#999999"; fontsize=11; fontname="DejaVu Sans";
+"GeradorAleatorio" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">«interface»<BR/>«porta de saída»<BR/></FONT><B>GeradorAleatorio</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ proximoDouble() : double<BR ALIGN="LEFT"/>+ proximoInteiro(n) : int<BR ALIGN="LEFT"/>+ normalPadrao() : double<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"FabricaDeGeradores" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><FONT POINT-SIZE="9">«interface»<BR/></FONT><B>FabricaDeGeradores</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ criar(semente : long) : GeradorAleatorio<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"Distribuicoes" [shape=plain label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFFFFF"><B>Distribuicoes</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ lognormal(rng, mu, sigma)  {static}<BR ALIGN="LEFT"/>+ beta(rng, a, b)  {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+}
+"RegraContemplacao" -> "RegraSorteio" [dir=back arrowtail=odiamond label="1" fontsize=9];
+"RegraContemplacao" -> "RegraLance" [dir=back arrowtail=odiamond label="1" fontsize=9];
+"SorteioUniforme" -> "RegraSorteio" [arrowhead=empty style=dashed fontsize=9];
+"SorteioPonderado" -> "RegraSorteio" [arrowhead=empty style=dashed fontsize=9];
+"LancePayAsBid" -> "RegraLance" [arrowhead=empty style=dashed fontsize=9];
+"LancePrecoUniforme" -> "RegraLance" [arrowhead=empty style=dashed fontsize=9];
+"RegraLance" -> "OfertaDeLance" [arrowhead=vee style=dashed fontsize=9];
+"RegraLance" -> "Vencedor" [arrowhead=vee style=dashed fontsize=9];
+"CatalogoDeRegras" -> "RegraContemplacao" [arrowhead=vee style=dashed label="cria" fontsize=9];
+"PoliticaParametrica" -> "PoliticaLance" [arrowhead=empty style=dashed fontsize=9];
+"DecisaoJogador" -> "PoliticaLance" [arrowhead=empty style=dashed fontsize=9];
+"DecisaoJogador" -> "PoliticaLance" [dir=back arrowtail=odiamond label="demaisCotas" fontsize=9];
+"RiscoConstante" -> "PoliticaExclusao" [arrowhead=empty style=dashed fontsize=9];
+"RiscoPorIdade" -> "PoliticaExclusao" [arrowhead=empty style=dashed fontsize=9];
+"ExclusaoProtegendoCota" -> "PoliticaExclusao" [arrowhead=empty style=dashed fontsize=9];
+"ExclusaoProtegendoCota" -> "PoliticaExclusao" [dir=back arrowtail=odiamond label="demais" fontsize=9];
+"CotaContemplada" -> "Canal" [arrowhead=vee fontsize=9];
+"CotaContemplada" -> "Finalidade" [arrowhead=vee fontsize=9];
+"FabricaDeGeradores" -> "GeradorAleatorio" [arrowhead=vee style=dashed label="cria" fontsize=9];
+"Distribuicoes" -> "GeradorAleatorio" [arrowhead=vee style=dashed label="usa" fontsize=9];
+"CotaContemplada" -> "EventoDominio" [arrowhead=empty style=dashed fontsize=9];
+"CotaInadimplente" -> "EventoDominio" [arrowhead=empty style=dashed fontsize=9];
+"CotaExcluida" -> "EventoDominio" [arrowhead=empty style=dashed fontsize=9];
+"CotaRestituida" -> "EventoDominio" [arrowhead=empty style=dashed fontsize=9];
+"VagaRecolocada" -> "EventoDominio" [arrowhead=empty style=dashed fontsize=9];
+"AssembleiaRealizada" -> "EventoDominio" [arrowhead=empty style=dashed fontsize=9];
+"GrupoEncerrado" -> "EventoDominio" [arrowhead=empty style=dashed fontsize=9];
+}

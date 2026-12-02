@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consórcio: espera ou lance?</title>
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header>
+  <h1>Consórcio: <em>espera ou lance?</em></h1>
+  <nav>
+    <button class="aba ativa" data-tela="inicio">Jogar</button>
+    <button class="aba" data-tela="regulador">Modo regulador</button>
+    <button class="aba" data-tela="sobre">Como funciona</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ======================================================= início -->
+  <section id="inicio" class="tela">
+    <p class="chamada">Você entra num grupo de consórcio de imóvel com 239 outros consorciados.
+      Todo mês há uma assembleia: primeiro um sorteio, depois os lances. Você decide: espera
+      a sorte ou antecipa parcelas para furar a fila?</p>
+    <h2>1. Escolha quem você é</h2>
+    <div id="cenarios" class="cartoes"></div>
+    <h2>2. Escolha a regra do grupo</h2>
+    <div id="regras" class="lista-regras"></div>
+    <button id="comecar" class="principal" disabled>Começar</button>
+  </section>
+
+  <!-- ======================================================= jogo -->
+  <section id="jogo" class="tela escondida">
+    <div class="grade">
+      <aside class="painel">
+        <h2 id="j-personagem"></h2>
+        <p class="assembleia">Assembleia <strong id="j-assembleia"></strong> de <span id="j-prazo"></span></p>
+        <p class="urgencia">Você precisa do imóvel até a assembleia <strong id="j-urgencia"></strong></p>
+        <dl>
+          <dt>Seu caixa</dt><dd id="j-caixa"></dd>
+          <dt>Lance livre possível</dt><dd id="j-max"></dd>
+          <dt>Seu saldo devedor</dt><dd id="j-devedor"></dd>
+          <dt>Parcela (paga com a renda)</dt><dd id="j-parcela"></dd>
+          <dt>Aluguel pago até agora</dt><dd id="j-aluguel"></dd>
+          <dt>Último menor lance vencedor</dt><dd id="j-corte"></dd>
+        </dl>
+        <p class="regra-atual">Regra: <strong id="j-regra"></strong>
+          <button id="trocar-regra" class="discreto">trocar</button></p>
+        <p class="explicacao" id="j-explicacao"></p>
+        <h3>Menor lance vencedor, mês a mês</h3>
+        <svg id="grafico" viewBox="0 0 300 80" preserveAspectRatio="none"></svg>
+      </aside>
+
+      <div class="centro">
+        <div class="decisao">
+          <h2>Sua decisão nesta assembleia</h2>
+          <label>Lance livre (seu dinheiro), em % da carta
+            <input type="number" id="lance-livre" min="0" step="0.5" value="0">
+          </label>
+          <label>Lance embutido (sai da própria carta), em % da carta
+            <input type="number" id="lance-embutido" min="0" step="0.5" value="0">
+          </label>
+          <p class="aviso" id="equivale"></p>
+          <div class="botoes">
+            <button id="dar-lance" class="principal">Dar lance</button>
+            <button id="esperar">Só esperar o sorteio</button>
+            <button id="esperar-6">Esperar 6 meses</button>
+          </div>
+          <p class="erro" id="erro"></p>
+        </div>
+
+        <div class="relato" id="relato">
+          <h2>O que aconteceu</h2>
+          <p id="r-resumo">Ainda não houve assembleia.</p>
+          <ul id="r-dicas" class="dicas"></ul>
+          <details>
+            <summary>Contemplações da assembleia</summary>
+            <ul id="r-contemplacoes"></ul>
+          </details>
+        </div>
+
+        <div class="placar escondida" id="placar">
+          <h2>Fim de jogo</h2>
+          <p class="pontos"><span id="p-pontos"></span> pontos</p>
+          <p id="p-veredito"></p>
+          <dl>
+            <dt>Recebeu o imóvel na assembleia</dt><dd id="p-assembleia"></dd>
+            <dt>Aluguel pago</dt><dd id="p-aluguel"></dd>
+            <dt>Lances pagos</dt><dd id="p-lances"></dd>
+            <dt>Crédito recebido</dt><dd id="p-credito"></dd>
+            <dt>Caixa no fim</dt><dd id="p-caixa"></dd>
+          </dl>
+          <p class="explicacao">Pontos = 1000 − 8 por assembleia até o bem + 400 se dentro do prazo
+            + caixa guardado (proporcional à carta) − embutido usado.</p>
+          <button id="de-novo" class="principal">Jogar de novo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= regulador -->
+  <section id="regulador" class="tela escondida">
+    <h2>Modo regulador: e se a regra fosse outra?</h2>
+    <p>Simulamos o mesmo grupo (mesmos consorciados, mesma sorte) sob cada regra e medimos quanto
+      cada tipo de consorciado espera pelo crédito. É uma versão simplificada do experimento do TCC
+      que compara a regra vigente (M0) com alternativas.</p>
+    <div class="linha">
+      <label>Grupo do personagem
+        <select id="reg-cenario"></select>
+      </label>
+      <label>Réplicas
+        <input type="number" id="reg-replicas" value="20" min="1" max="100">
+      </label>
+      <button id="reg-simular" class="principal">Simular</button>
+    </div>
+    <p class="aviso" id="reg-status"></p>
+    <table id="reg-tabela" class="escondida">
+      <thead>
+      <tr>
+        <th>Regra</th><th>Como funciona</th><th>Espera média</th>
+        <th>Mais urgentes</th><th>Menos urgentes</th>
+        <th>Mais líquidos</th><th>Menos líquidos</th>
+        <th>% por lance</th><th>Lance vencedor médio</th>
+      </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="explicacao">Espera em assembleias, média entre os consorciados contemplados que
+      entraram na formação do grupo. "Mais/menos urgentes" e "mais/menos líquidos" são o terço
+      de cima e o de baixo de cada característica.</p>
+  </section>
+
+  <!-- ======================================================= sobre -->
+  <section id="sobre" class="tela escondida">
+    <h2>Como funciona uma assembleia</h2>
+    <ol class="passos">
+      <li><strong>Arrecadação.</strong> Cada consorciado em dia paga a parcela, que vai para o fundo comum.</li>
+      <li><strong>Sorteio.</strong> Vem sempre antes do lance (Res. BCB 285/2023, art. 12, I). Só há contemplação se o fundo tiver dinheiro para uma carta (Lei 11.795/2008, art. 23).</li>
+      <li><strong>Lance.</strong> Com o que sobrou, vencem os maiores lances. Lance é antecipar parcelas: seu saldo devedor cai, você termina de pagar antes. Não é pagar a mais.</li>
+      <li><strong>Embutido.</strong> Parte do lance pode sair da própria carta (art. 13): você recebe um crédito menor.</li>
+      <li><strong>Inadimplência.</strong> Quem deixa de pagar três vezes é excluído. A cota excluída concorre a sorteio só para receber de volta o que pagou, sem o bem.</li>
+    </ol>
+    <h2>O que o jogo simplifica</h2>
+    <ul>
+      <li>Sem taxa de administração, fundo de reserva nem correção do valor do bem.</li>
+      <li>Os outros consorciados seguem o comportamento calibrado no TCC com dados do Banco Central.</li>
+      <li>Os valores em reais e a pontuação são escolhas do jogo.</li>
+    </ul>
+  </section>
+</main>
+
+<div id="dialogo-regra" class="dialogo escondida">
+  <div class="caixa-dialogo">
+    <h2>Trocar a regra do grupo</h2>
+    <p>Vale a partir da próxima assembleia.</p>
+    <div id="dialogo-regras" class="lista-regras"></div>
+    <div class="botoes">
+      <button id="dialogo-ok" class="principal">Trocar</button>
+      <button id="dialogo-cancelar">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

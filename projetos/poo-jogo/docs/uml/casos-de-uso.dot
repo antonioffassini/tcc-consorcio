@@ -1,0 +1,31 @@
+digraph "casos-de-uso" {
+ rankdir=LR; newrank=true; compound=true; nodesep=0.35; ranksep=0.55;
+ node [fontname="DejaVu Sans" fontsize=10]; edge [fontname="DejaVu Sans" color="#444444"];
+ label="Diagrama de casos de uso"; labelloc=t; fontsize=14;
+"Jogador" [shape=plain label=<<TABLE BORDER="0"><TR><TD><FONT POINT-SIZE="26">&#9786;</FONT></TD></TR><TR><TD>Jogador (estuda ou vai entrar num consórcio)</TD></TR></TABLE>>];
+"Regulador" [shape=plain label=<<TABLE BORDER="0"><TR><TD><FONT POINT-SIZE="26">&#9786;</FONT></TD></TR><TR><TD>Educador / regulador</TD></TR></TABLE>>];
+"Pesquisador" [shape=plain label=<<TABLE BORDER="0"><TR><TD><FONT POINT-SIZE="26">&#9786;</FONT></TD></TR><TR><TD>Pesquisador (motor do TCC)</TD></TR></TABLE>>];
+subgraph cluster_sistema { label="Consórcio: espera ou lance?"; style=rounded; color="#555555"; fontname="DejaVu Sans"; fontsize=13;
+"UC1" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Iniciar partida\n(escolher personagem e regra)"];
+"UC2" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Jogar assembleia"];
+"UC2a" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Dar lance\n(livre e/ou embutido)"];
+"UC2b" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Esperar o sorteio"];
+"UC3" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Receber dicas da rodada"];
+"UC4" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Ver placar final"];
+"UC5" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Consultar a partida"];
+"UC6" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Trocar a regra do grupo"];
+"UC7" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Comparar regras M0 a M4\n(modo regulador)"];
+"UC8" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Simular grupo para docking\n(JSON docking-1)"];
+}
+"Jogador" -> "UC1" [arrowhead=none];
+"Jogador" -> "UC2" [arrowhead=none];
+"Jogador" -> "UC5" [arrowhead=none];
+"Jogador" -> "UC6" [arrowhead=none];
+"Regulador" -> "UC7" [arrowhead=none];
+"Regulador" -> "UC6" [arrowhead=none];
+"Pesquisador" -> "UC8" [arrowhead=none];
+"UC2a" -> "UC2" [arrowhead=empty];
+"UC2b" -> "UC2" [arrowhead=empty];
+"UC2" -> "UC3" [style=dashed arrowhead=vee label="«include»" fontsize=9];
+"UC4" -> "UC2" [style=dashed arrowhead=vee label="«extend»\n(quando contemplado)" fontsize=9];
+}
