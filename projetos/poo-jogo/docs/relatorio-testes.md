@@ -86,7 +86,15 @@ A evidência principal é o log da construção da aplicação no serviço Rende
 
 Fonte: log de deploy do serviço Render, 3 dez. 2026.
 
-A execução local produz as mesmas evidências e, adicionalmente, o relatório de cobertura. O script `scripts/gerar-evidencias.ps1` (ou `.sh`) executa `mvn clean test` e copia para `docs/evidencias/` o log completo, os relatórios do Surefire por classe de teste e o relatório do JaCoCo, que apresenta a cobertura de instruções e de ramos por pacote e por classe. Os percentuais de cobertura não são reproduzidos neste relatório porque a medição local não foi realizada até a data da entrega; o relatório é obtido executando o script.
+A cobertura foi medida pelo JaCoCo na mesma construção, e o resumo é impresso no log ao final do `mvn package`, como mostra a Figura 2. No conjunto do código, os testes executam 70,2% das instruções e 62,9% dos ramos; no pacote `dominio`, 83,6% das instruções e 75,4% dos ramos. A diferença é coerente com a estratégia da seção 2: o esforço de teste está concentrado no domínio, enquanto os adaptadores de entrada (servidor web, terminal), que não têm testes automatizados pelas razões da seção 7, reduzem a cobertura total.
+
+**Figura 2 — Resumo da cobertura de testes na construção publicada**
+
+![](evidencias/render-cobertura-2026-12-03.png)
+
+Fonte: log de deploy do serviço Render, 3 dez. 2026.
+
+O relatório completo do JaCoCo, por pacote e por classe, é obtido localmente com o script `scripts/gerar-evidencias.ps1` (ou `.sh`), que executa `mvn clean test` e copia para `docs/evidencias/` o log, os relatórios do Surefire e o relatório do JaCoCo.
 
 Registra-se ainda que, durante o desenvolvimento, o repositório Maven Central não estava acessível no ambiente de trabalho. Nesse período, os testes foram executados com uma implementação mínima da API do JUnit escrita apenas para esse fim, fora do projeto; o registro dessa execução está em `docs/evidencias/execucao-preliminar-2026-12-01.txt`. Ele não substitui as evidências acima.
 
