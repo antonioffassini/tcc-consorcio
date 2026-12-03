@@ -22,10 +22,15 @@ public final class ResultadoAssembleia {
     private final boolean sorteioNaoRealizado;
     private final Valor menorLanceVencedor;
     private final List<EventoDominio> eventos;
+    private final List<OfertaApurada> ofertas;
+    private final Valor saldoAntesDoLance;
 
     ResultadoAssembleia(int assembleia, int contemplacoesPorSorteio, int contemplacoesPorLance,
                         int restituicoes, int ativas, Valor saldo, boolean sorteioNaoRealizado,
-                        Valor menorLanceVencedor, List<EventoDominio> eventos) {
+                        Valor menorLanceVencedor, List<EventoDominio> eventos,
+                        List<OfertaApurada> ofertas, Valor saldoAntesDoLance) {
+        this.ofertas = Collections.unmodifiableList(new ArrayList<>(ofertas));
+        this.saldoAntesDoLance = saldoAntesDoLance;
         this.assembleia = assembleia;
         this.contemplacoesPorSorteio = contemplacoesPorSorteio;
         this.contemplacoesPorLance = contemplacoesPorLance;
@@ -82,5 +87,25 @@ public final class ResultadoAssembleia {
 
     public List<EventoDominio> getEventos() {
         return eventos;
+    }
+
+    /** Todas as ofertas de lance da assembleia, da maior para a menor, com o resultado de cada uma. */
+    public List<OfertaApurada> getOfertas() {
+        return ofertas;
+    }
+
+    /** Quanto havia no fundo quando os lances foram apurados (depois do sorteio). */
+    public Valor getSaldoAntesDoLance() {
+        return saldoAntesDoLance;
+    }
+
+    /** Maior lance que perdeu (o primeiro recusado); zero se ninguém perdeu. */
+    public Valor getMaiorLancePerdedor() {
+        for (OfertaApurada oferta : ofertas) {
+            if (!oferta.isVenceu() && oferta.total() > 0) {
+                return Valor.de(oferta.total());
+            }
+        }
+        return Valor.ZERO;
     }
 }

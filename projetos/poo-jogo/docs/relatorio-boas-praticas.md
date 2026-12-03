@@ -1,108 +1,77 @@
 ---
-title: "Relatório de boas práticas de programação e de POO"
-subtitle: "Consórcio: espera ou lance? — Laboratório de POO, EPUSP"
+title: "Relatório de boas práticas de programação e de orientação a objetos"
+subtitle: "Consórcio: espera ou lance? — Laboratório de Programação Orientada a Objetos, Escola Politécnica da USP"
 author: "Pedro Freitas Fassini e Antônio Freitas Fassini"
-date: "01/12/2026"
+date: "Dezembro de 2026"
 ---
 
-Cada prática abaixo aponta a classe ou o trecho em que foi aplicada. No fim, o que **não** seguimos e por quê. Caminhos relativos a `src/main/java/br/usp/poli/consorcio/`.
+# 1 Introdução
 
-# 1. Princípios SOLID
+Este relatório descreve as práticas de programação adotadas no projeto e indica, para cada uma, as classes e os trechos de código em que foi aplicada. A maior parte das decisões decorre da modelagem segundo o *Domain-Driven Design* (EVANS, 2003), que já impõe critérios de nomenclatura, de divisão de responsabilidades e de isolamento do modelo de domínio. Por essa razão, as práticas são apresentadas a partir das ideias do DDD que as motivaram, e os princípios SOLID aparecem como consequência. Ao final, registram-se os pontos em que o código se afasta dessas práticas e o motivo de cada afastamento.
 
-## S — Responsabilidade única
+Os caminhos citados são relativos a `src/main/java/br/usp/poli/consorcio/`.
 
-Cada classe tem um motivo para mudar.
+# 2 Linguagem ubíqua e nomenclatura
 
-| Classe | Única responsabilidade | O que ela deliberadamente não faz |
-|---|---|---|
-| `dominio/grupo/Fundo` | guardar o dinheiro e garantir saldo ≥ 0 e entradas − saídas = saldo | não decide quem é contemplado |
-| `dominio/grupo/Cota` | ciclo de vida de uma posição no grupo (pagar, ser contemplada, ser excluída) | não sabe se há dinheiro no fundo |
-| `dominio/assembleia/LancePrecoUniforme` | calcular vencedores e preço de um leilão de preço uniforme | não mexe no fundo nem nas cotas: devolve uma lista de `Vencedor` |
-| `partida/Professor` | escrever as dicas de uma rodada | não altera a partida |
-| `adaptador/web/VisaoDaPartida` | transformar o modelo em mapas que viram JSON | o modelo não sabe que JSON existe |
-| `aplicacao/ServicoPartida` | roteiro do caso de uso: carregar, pedir a ação, publicar eventos, salvar | nenhuma regra de negócio |
-
-Exemplo: a apuração do lance só calcula; quem aplica o resultado é o `Grupo` (`Grupo.apurarLances`):
+Evans (2003) propõe que o código use a mesma linguagem empregada pelos especialistas do domínio, de modo que o modelo e a implementação não se distanciem. No projeto, essa linguagem vem da Lei 11.795/2008 e da Resolução BCB 285/2023. As classes centrais se chamam `Grupo`, `Cota` e `Fundo`; os métodos que alteram uma cota se chamam `contemplarPorSorteio`, `contemplarPorLance`, `deixarDePagar`, `excluir` e `restituirPorSorteio`; os eventos se chamam `CotaContemplada`, `CotaExcluida` e `AssembleiaRealizada`. O método `Grupo.realizarAssembleia` executa seis passos privados cujos nomes correspondem às etapas da assembleia descritas na norma:
 
 ```java
-List<Vencedor> vencedores = regra.getRegraLance().apurar(fundo.getSaldo(), ofertas);
-for (Vencedor v : vencedores) {
-    Lance usado = v.getUsado();
-    Valor saida = Valor.CREDITO.menos(usado.getEmbutido());
-    fundo.creditar(usado.getLivre());   // o lance livre entra no fundo...
-    fundo.debitar(saida);               // ...e o crédito (menos o embutido) sai
-    v.getCota().contemplarPorLance(a, usado);
+int ativas = arrecadar();
+boolean sorteioNaoRealizado = sortear(a, rng);
+saldoAntesDoLance = fundo.getSaldo();
+Valor menorLance = apurarLances(a, politica);
+sortearSobra(a, rng);
+cobrarEExcluir(a, rng);
+renderFundo();
 ```
 
-## O — Aberto para extensão, fechado para modificação
+Termos que não existem na norma e foram introduzidos pelo modelo do TCC, como a urgência e a liquidez de um consorciado, estão documentados como tais na classe `dominio/valor/Perfil`.
 
-As regras de contemplação M2, M3 e M4 entraram como **classes novas** (`LancePrecoUniforme`, `SorteioPonderado`) e **combinações novas** em `CatalogoDeRegras`, sem mudar uma linha de `Grupo`. Para criar uma regra M5, basta implementar `RegraSorteio` ou `RegraLance` e registrá-la no catálogo.
+Além do vocabulário, o código segue convenções de forma. Métodos que alteram estado usam verbo no infinitivo (`debitar`, `trocarRegra`); métodos que respondem a uma pergunta começam por `pode`, `concorre`, `foi` ou `fez` (`podeDarLance`, `concorreAoSorteio`, `foiContemplada`, `fezTodasAsAssembleias`); fábricas estáticas usam `de`, `constituir` ou `comecar` (`Valor.de`, `Grupo.constituir`, `Partida.comecar`); eventos são nomeados como fatos no particípio. Todo o código está em português, por coerência com a linguagem do domínio.
 
-O mesmo vale para os adaptadores: o jogo ganhou a versão de terminal (`adaptador/terminal/JogoNoTerminal`) sem mudar os casos de uso.
+# 3 Separação de responsabilidades, coesão e acoplamento
 
-## L — Substituição de Liskov
+A separação de responsabilidades ocorre em dois níveis. No nível da arquitetura, o código está dividido em camadas segundo o padrão de portas e adaptadores (COCKBURN, 2005): o núcleo do domínio (`dominio`), dois contextos que o utilizam (`partida`, para o jogo, e `pesquisa`, para a comparação com o TCC), a aplicação (`aplicacao`), que coordena os casos de uso, e os adaptadores (`adaptador`), que tratam de HTTP, terminal, linha de comando, memória e geração de números aleatórios. As dependências apontam apenas para dentro, de modo que o núcleo não conhece a web, o JSON ou o terminal. Essa regra não depende de disciplina: o teste `arquitetura/DependenciasTest` lê as declarações `import` de cada pacote e falha se o domínio importar uma camada externa ou uma biblioteca, ou se a aplicação importar um adaptador.
 
-Qualquer implementação de uma interface do domínio pode entrar no lugar de outra sem quebrar o `Grupo`. O teste `GrupoTest.conservacaoERestricoesEmTodasAsRegras` roda o mesmo grupo com as cinco regras e verifica as mesmas invariantes em todas: o contrato de `RegraSorteio` e `RegraLance` é o mesmo para todas as implementações.
+No nível das classes, cada uma tem um único motivo para mudar, o que corresponde ao princípio da responsabilidade única. O `Fundo` guarda o saldo e garante as invariantes do dinheiro, mas não decide quem é contemplado. A `Cota` controla o próprio ciclo de vida, mas não sabe se há recursos no fundo. As regras de lance, como `assembleia/LancePrecoUniforme`, apenas calculam os vencedores e devolvem uma lista; quem altera o fundo e as cotas é o `Grupo`. A classe `partida/Professor` só redige as dicas de cada rodada, e `adaptador/web/VisaoDaPartida` só converte o modelo nos mapas que viram JSON. A coesão resultante é visível na organização dos pacotes: tudo o que trata de dinheiro e cotas está em `dominio/grupo`, tudo o que trata das regras de contemplação está em `dominio/assembleia`.
 
-Nos estados da cota, a classe base `SituacaoCota` responde "não" a tudo e cada estado só **acrescenta** permissões; nenhum estado lança exceção onde a base não lançaria, exceto `custoDeContemplacao`, cuja exceção na base é justamente o contrato ("quem não concorre ao sorteio não tem custo").
+# 4 Agregado, invariantes e encapsulamento
 
-## I — Segregação de interfaces
+O agregado é o padrão do DDD que define uma fronteira de consistência: um conjunto de objetos alterados em conjunto, sob as mesmas regras, por meio de uma única raiz (EVANS, 2003; VERNON, 2013). No projeto, o `Grupo` é a raiz e contém as cotas e o fundo. A contemplação altera os dois ao mesmo tempo, já que a cota passa a contemplada e o fundo paga o crédito, e por isso ambos ficam dentro da mesma fronteira.
 
-As portas de entrada são **uma interface por caso de uso** (`aplicacao/porta/entrada`): `IniciarPartida`, `JogarAssembleia`, `TrocarRegra`, `ConsultarPartida`, `CompararRegras`, `SimularGrupo`. Cada adaptador recebe só o que usa:
+Essa decisão se traduz em encapsulamento. Os métodos que alteram uma cota ou o fundo não são públicos, mas visíveis apenas no pacote `dominio/grupo`, de modo que somente o `Grupo` pode chamá-los:
 
 ```java
-public JogoNoTerminal(IniciarPartida iniciarPartida, JogarAssembleia jogarAssembleia)   // 2 portas
-public CliDocking(SimularGrupo simularGrupo)                                            // 1 porta
+void debitar(Valor valor) {
+    if (!cobre(valor)) {
+        throw new RegraDeNegocioViolada("I1: o fundo não cobre " + valor + " (saldo " + saldo + ")");
+    }
+    saldo = saldo.menos(valor);
+    saidas = saidas.mais(valor);
+}
 ```
 
-O `ServicoPartida` implementa quatro dessas interfaces, mas o terminal não enxerga `TrocarRegra`.
+O método `Grupo.getCotas()` devolve uma cópia somente para leitura, e não há método que exponha o fundo. As invariantes listadas no modelo de domínio do seminário estão, cada uma, no objeto que pode garanti-la: o saldo não negativo (I1) e a conservação do dinheiro (I2) no `Fundo`; a ordem sorteio-lance (I4) na sequência de `Grupo.realizarAssembleia`; as restrições sobre quem concorre, quem dá lance e quem é contemplado (I5 a I8) nos estados da cota e nas verificações da `Cota` antes de cada transição.
 
-## D — Inversão de dependência
+# 5 Objetos de valor e imutabilidade
 
-O domínio define as interfaces de que precisa e não depende de quem as implementa:
+O DDD distingue entidades, que têm identidade e mudam ao longo do tempo, de objetos de valor, definidos apenas por seus atributos (EVANS, 2003). A `Cota` é uma entidade, identificada pelo `NumeroCota`. São objetos de valor `Valor`, `Lance`, `Perfil`, `NumeroCota`, `ResultadoAssembleia`, `OfertaApurada`, `Cenario`, `Imprevisto`, `ReguaDeLances` e `Placar`, além de todos os eventos. Essas classes têm campos `private final`, não oferecem métodos que alterem o estado e sobrescrevem `equals` e `hashCode` quando a igualdade é usada. Operações devolvem novos objetos: `Valor.mais` devolve outro `Valor`, e `Placar.comMedalhas` devolve um novo placar em vez de alterar o existente. Coleções e vetores recebidos ou devolvidos são copiados, como em `RiscoPorIdade`, que clona os vetores de cortes e taxas, e em `ResultadoAssembleia`, que guarda listas não modificáveis.
 
-- `dominio/aleatorio/GeradorAleatorio` é implementada por `adaptador/aleatorio/GeradorSplittable` (produção) e por `GeradorRoteirizado` (teste).
-- `aplicacao/porta/saida/RepositorioPartida` é implementada por `adaptador/memoria/RepositorioPartidaEmMemoria`.
-- `aplicacao/porta/saida/PublicadorEventos` é implementada por `adaptador/log/PublicadorNoLog` e, nos testes, por uma lista (`publicados::add`).
+# 6 Princípios SOLID
 
-Quem decide qual implementação usar é um único lugar, a raiz de composição `Aplicacao.main`. Nenhuma outra classe faz `new` de adaptador.
+Além da responsabilidade única, discutida na seção 3, os demais princípios aparecem da seguinte forma.
 
-# 2. Separação de responsabilidades em camadas, baixo acoplamento e alta coesão
+O princípio aberto-fechado se observa nas regras de contemplação. As alternativas M2, M3 e M4 foram incluídas como novas classes (`LancePrecoUniforme`, `SorteioPonderado`) e novas combinações em `CatalogoDeRegras`, sem modificação do `Grupo`. Da mesma forma, a versão de terminal do jogo foi escrita sem alteração dos casos de uso.
 
-```
-adaptador → aplicacao → (partida, pesquisa) → dominio
-```
+A substituição de Liskov é verificada por teste. `GrupoTest.conservacaoERestricoesEmTodasAsRegras` executa o mesmo grupo com as cinco regras e confere as mesmas invariantes em todas, o que só é possível porque qualquer implementação de `RegraSorteio` ou de `RegraLance` pode substituir outra. Nos estados da cota, a classe base responde negativamente a todas as perguntas e cada subclasse apenas acrescenta permissões, sem restringir o contrato da base.
 
-- **Coesão por pacote.** Tudo o que é dinheiro e cota está em `dominio/grupo`; tudo o que é regra de contemplação, em `dominio/assembleia`; tudo o que é jogo, em `partida`.
-- **Acoplamento só para dentro**, verificado automaticamente: `arquitetura/DependenciasTest` lê os `import` de cada pacote e falha se o domínio importar algo de fora (inclusive bibliotecas como Jackson) ou se a aplicação importar um adaptador.
-- **O domínio é Java puro.** Jackson só aparece em `adaptador/cli` e `adaptador/web`; `com.sun.net.httpserver`, só em `adaptador/web`.
+A segregação de interfaces se manifesta nas portas de entrada, uma por caso de uso. O adaptador de terminal recebe apenas `IniciarPartida` e `JogarAssembleia`; o de linha de comando recebe apenas `SimularGrupo`. O serviço `ServicoPartida` implementa quatro dessas interfaces, mas cada cliente vê somente as que usa.
 
-# 3. Nomenclatura consistente (linguagem ubíqua)
+A inversão de dependência é a base da arquitetura de portas e adaptadores. O domínio define a interface `GeradorAleatorio`, implementada por `adaptador/aleatorio/GeradorSplittable` em produção e por `GeradorRoteirizado` nos testes. A aplicação define `RepositorioPartida` e `PublicadorEventos`, implementadas na camada de adaptadores. A escolha das implementações concretas é feita em um único ponto, o método `main` de `Aplicacao`.
 
-Os nomes vêm da lei e da resolução, não de jargão técnico: `Grupo`, `Cota`, `Fundo`, `contemplarPorSorteio`, `restituirPorSorteio`, `CotaExcluida`, `assembleia`. Um especialista em consórcio lê `Grupo.realizarAssembleia` e reconhece os passos.
+# 7 Tratamento de erros nas bordas
 
-Convenções seguidas em todo o código:
-
-| Tipo de nome | Convenção | Exemplos |
-|---|---|---|
-| Ação que muda estado | verbo no infinitivo | `contemplarPorLance`, `debitar`, `trocarRegra` |
-| Pergunta | `pode...`, `concorre...`, `foi...`, `fez...` | `podeDarLance()`, `concorreAoSorteio()`, `foiContemplada()`, `fezTodasAsAssembleias()` |
-| Fábrica estática | `de`, `constituir`, `comecar`, `criar...` | `Valor.de(0.3)`, `Grupo.constituir(...)`, `Partida.comecar(...)` |
-| Evento | fato no particípio | `CotaContemplada`, `AssembleiaRealizada`, `GrupoEncerrado` |
-| Porta de entrada | caso de uso no infinitivo | `JogarAssembleia`, `CompararRegras` |
-
-Termos do modelo que não existem na lei (`urgencia`, `liquidez`) estão documentados como tais em `dominio/valor/Perfil`.
-
-# 4. Tratamento de erros nas bordas do sistema
-
-Há dois tipos de erro, tratados de forma diferente:
-
-| Erro | Exceção | Quem lança | Quem trata |
-|---|---|---|---|
-| **Erro de programação** (violar uma invariante) | `dominio/grupo/RegraDeNegocioViolada` | `Fundo.debitar` (I1), `Cota.contemplarPorSorteio` (I7), `Grupo.realizarAssembleia` (passar do prazo) | ninguém: se aparecer, há um defeito no chamador, e o teste pega |
-| **Erro do usuário** (jogada que as regras do jogo não permitem) | `partida/JogadaInvalida`, com mensagem escrita para o jogador | `Partida.jogar` (lance maior que o caixa, embutido acima do teto) | as bordas: `ServidorWeb.tratarApi` devolve HTTP 400 com a mensagem; `JogoNoTerminal.jogar` mostra a mensagem e pergunta de novo |
-
-Na borda web (`ServidorWeb.tratarApi`):
+O projeto distingue dois tipos de erro. A violação de uma invariante do domínio indica defeito no código chamador e lança `dominio/grupo/RegraDeNegocioViolada`, como ao tentar debitar do fundo um valor maior que o saldo ou contemplar duas vezes a mesma cota. Esse erro não é tratado: os testes o detectam. A jogada que as regras do jogo não permitem, como um lance maior que o caixa ou um embutido acima do teto, lança `partida/JogadaInvalida`, com mensagem redigida para o jogador. Esse erro é tratado nas bordas. O adaptador web o converte em resposta HTTP 400 com a mensagem; o adaptador de terminal exibe a mensagem e repete a pergunta:
 
 ```java
 } catch (JogadaInvalida | IllegalArgumentException e) {
@@ -113,47 +82,27 @@ Na borda web (`ServidorWeb.tratarApi`):
 }
 ```
 
-**Validação na construção:** objeto inválido não chega a existir. `ConfiguracaoGrupo` valida no construtor os parâmetros que têm faixa válida (cotas, prazo, probabilidades, teto do embutido); `Valor` recusa `NaN` e infinito; `NumeroCota` recusa número menor que 1; `Cenario` recusa urgência fora do prazo. A borda de entrada do docking (`pesquisa/EsquemaDocking.configuracaoDe`) recusa parâmetro desconhecido em vez de ignorá-lo, como o lado Python.
+A validação ocorre na construção dos objetos, de modo que um objeto inválido não chega a existir. `ConfiguracaoGrupo` rejeita parâmetros fora da faixa válida, `Valor` rejeita números não finitos, `NumeroCota` rejeita números menores que um e `Cenario` rejeita um prazo de urgência posterior ao fim do grupo. Na entrada do formato de comparação com o TCC, `pesquisa/EsquemaDocking` rejeita parâmetros desconhecidos, como faz a implementação em Python.
 
-# 5. Imutabilidade dos objetos de valor
+# 8 Constantes, comentários e reprodutibilidade
 
-`Valor`, `Lance`, `Perfil`, `NumeroCota`, `ConfiguracaoGrupo`, `ResultadoAssembleia`, `Cenario`, `Placar` e todos os eventos têm campos `private final` e nenhum método que os altere. Operações devolvem objetos novos (`Valor.mais` devolve outro `Valor`). Coleções e vetores são copiados na entrada e na saída para que ninguém de fora altere o estado (`RiscoPorIdade` faz `cortes.clone()`; `ResultadoAssembleia` guarda `Collections.unmodifiableList(new ArrayList<>(eventos))`).
-
-# 6. Encapsulamento das mudanças de estado
-
-Os métodos que mudam uma cota ou o fundo não são públicos: têm visibilidade de pacote (`void contemplarPorSorteio(int assembleia)`, `void debitar(Valor valor)`). Só o `Grupo`, que está no mesmo pacote, chama esses métodos. Assim, a ordem da assembleia e as invariantes ficam num lugar só. Os testes que precisam exercitar a `Cota` diretamente (`FundoECotaTest`) estão no mesmo pacote de teste.
-
-`Grupo.getCotas()` devolve uma cópia somente leitura; não existe `getFundo()`.
-
-# 7. Constantes nomeadas e rastreáveis
-
-- `Valor.EPS` (tolerância numérica), igual à constante `EPS` do motor Python, com comentário dizendo de onde vem.
-- `pesquisa/ParametrosDoTcc`: cada parâmetro calibrado é uma constante, com o arquivo de origem citado no Javadoc (`results/parametros_modelo.csv`).
-- `Professor.MAXIMO_DE_DICAS`, `Partida.COTA_DO_JOGADOR`.
-
-# 8. Comentários que explicam o porquê
-
-Comentário só onde o código não diz sozinho, em geral para ligar a regra à norma:
+Valores fixos têm nome e origem declarada. `Valor.EPS`, a tolerância numérica, é a mesma constante do simulador do TCC. Em `pesquisa/ParametrosDoTcc`, cada parâmetro calibrado é uma constante, e o comentário da classe indica o arquivo de resultados de onde foi copiado. Os comentários são usados para explicar a razão de uma decisão, em geral relacionando o código à norma, e não para repetir o que o código já diz:
 
 ```java
 /** Excluída sorteada recebe o que pagou (Lei 11.795, art. 30). Invariante I8: uma vez só. */
 void restituirPorSorteio(int assembleia) {
 ```
 
-```java
-break; // como o motor: na primeira falha, acabam os sorteios do mês
-```
+Toda aleatoriedade passa pela porta `GeradorAleatorio` e é inicializada com uma semente. A mesma semente produz o mesmo grupo, o que é verificado por `GrupoTest.mesmaSementeMesmoGrupo` e permite tanto testes determinísticos quanto a comparação entre regras com as mesmas sementes no modo regulador. As cartas de imprevisto usam um gerador separado, para que a presença das cartas não altere a sequência do grupo.
 
-# 9. Reprodutibilidade e testabilidade
+# 9 Afastamentos das boas práticas
 
-Toda aleatoriedade passa por `GeradorAleatorio` com semente. Mesma semente, mesmo jogo (testado em `GrupoTest.mesmaSementeMesmoGrupo`). Isso permite testes determinísticos e a comparação justa entre regras no modo regulador (`ServicoSimulacao.comparar` usa as mesmas sementes em todas as regras).
+Alguns pontos do código se afastam deliberadamente das práticas descritas. O roteamento de `adaptador/web/ServidorWeb` é uma sequência de condicionais, e não uma tabela de rotas ou um framework, porque são sete rotas e um framework acrescentaria configuração desproporcional ao problema. Os valores monetários usam `double` em vez de `BigDecimal`, porque o simulador de referência do TCC usa ponto flutuante e as mesmas operações nos dois lados produzem os mesmos resultados dentro da tolerância; valores em reais só existem na interface. O `Grupo` mantém em campos privados os contadores da assembleia em andamento, o que simplifica a passagem de dados entre os passos e é aceitável porque esses campos são reiniciados a cada assembleia e nunca são expostos. As classes `Professor`, `Distribuicoes` e `Momentos` têm apenas métodos estáticos, por serem cálculos sem estado. Por fim, as partidas são mantidas em memória e se perdem se o servidor reiniciar, limitação aceitável para um jogo de uma sessão.
 
-# 10. O que não seguimos, e por quê
+# Referências
 
-| Ponto | Situação | Motivo |
-|---|---|---|
-| `ServidorWeb.rotear` é uma sequência de `if` | poderia ser uma tabela de rotas ou um framework | são sete rotas; um framework (Spring) traria muito mais código e configuração do que o problema pede |
-| `double` para dinheiro, e não `BigDecimal` | erro de arredondamento possível | o simulador de referência (Python/numpy) usa ponto flutuante; com as mesmas contas os dois lados fecham com a mesma tolerância. Valores em reais só existem na tela |
-| Contadores do mês como campos de `Grupo` (`sorteiosDoMes`...) | estado temporário dentro da entidade | simplifica a passagem de dados entre os passos privados da assembleia; são zerados no início de cada assembleia e nunca expostos |
-| `Professor`, `Distribuicoes` e `Momentos` com métodos estáticos | não são objetos | são cálculos sem estado; um objeto só serviria para ser instanciado e descartado |
-| Persistência em memória | as partidas somem se o servidor reiniciar | para um jogo de uma sessão basta; trocar por banco é escrever outro adaptador da porta `RepositorioPartida` |
+COCKBURN, Alistair. *Hexagonal architecture*. 2005. Disponível em: https://alistair.cockburn.us/hexagonal-architecture/. Acesso em: 2 dez. 2026.
+
+EVANS, Eric. *Domain-Driven Design*: tackling complexity in the heart of software. Boston: Addison-Wesley, 2003.
+
+VERNON, Vaughn. *Implementing Domain-Driven Design*. [*S. l.*]: Addison-Wesley, 2013.

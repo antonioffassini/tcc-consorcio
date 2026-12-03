@@ -112,7 +112,10 @@ def diagrama_dominio():
         classe("ResultadoAssembleia", "objeto de valor", [
             "- assembleia : int", "- contemplacoesPorSorteio : int", "- contemplacoesPorLance : int",
             "- restituicoes : int", "- saldo : Valor", "- menorLanceVencedor : Valor",
-            "- eventos : List<EventoDominio>"]),
+            "- saldoAntesDoLance : Valor", "- eventos : List<EventoDominio>", "- ofertas : List<OfertaApurada>"],
+            ["+ getMaiorLancePerdedor() : Valor"]),
+        classe("OfertaApurada", "objeto de valor", ["- cota : NumeroCota", "- ofertado : Lance", "- venceu : boolean"],
+               ["+ total() : double"]),
     ])
     valor = pacote("valor", "dominio.valor", [
         classe("Valor", "objeto de valor", ["- fracao : double", "+ EPS, ZERO, CREDITO  {static}"],
@@ -178,6 +181,8 @@ def diagrama_dominio():
         aresta("Cota", "NumeroCota", ASSOCIACAO), aresta("Cota", "Perfil", ASSOCIACAO),
         aresta("Cota", "Valor", ASSOCIACAO), aresta("Cota", "Lance", ASSOCIACAO, "lanceVencedor"),
         aresta("Fundo", "Valor", ASSOCIACAO),
+        aresta("ResultadoAssembleia", "OfertaApurada", COMPOSICAO, "0..*"),
+        aresta("OfertaApurada", "Lance", ASSOCIACAO),
     ]
     for estado in ["NaoContemplada", "Inadimplente", "Contemplada", "Excluida", "Restituida"]:
         arestas.append(aresta(estado, "SituacaoCota", HERANCA))
@@ -211,7 +216,7 @@ def diagrama_dominio():
         return [a for a in arestas if a.split('"')[1] in nomes and a.split('"')[3] in nomes]
 
     parte1 = ["Grupo", "Cota", "Fundo", "SituacaoCota", "NaoContemplada", "Inadimplente", "Contemplada",
-              "Excluida", "Restituida", "ConfiguracaoGrupo", "ConstrutorDeConfiguracao", "ResultadoAssembleia",
+              "Excluida", "Restituida", "ConfiguracaoGrupo", "ConstrutorDeConfiguracao", "ResultadoAssembleia", "OfertaApurada",
               "Valor", "NumeroCota", "Perfil", "Lance",
               "RegraContemplacao", "PoliticaExclusao", "PoliticaLance", "EventoDominio", "GeradorAleatorio"]
     fronteira1 = pacote("fronteira1", "de outros pacotes do domínio", [
@@ -258,18 +263,29 @@ def diagrama_camadas():
     ], cor="#F3F6FB")
     partida = pacote("partida", "partida (contexto do jogo)", [
         classe("Partida", "raiz do agregado", [
-            "- caixa : double", "- aluguelPago : double", "- lancesPagos : double",
-            "- creditoRecebido : double", "- estado : EstadoPartida"], [
-            "+ comecar(id, cenario, cfg, regra, rng, semente) : Partida  {static}",
+            "- caixa : double", "- aluguelMensal : double", "- aluguelPago : double",
+            "- lancesPagos : double", "- creditoRecebido : double", "- estado : EstadoPartida"], [
+            "+ comecar(id, cenario, cfg, regra, rng, rngImprevistos, baralho, semente)  {static}",
             "+ jogar(livre, embutido) : RodadaJogada", "+ esperar() : RodadaJogada",
-            "+ trocarRegra(r)", "+ placar() : Placar", "+ lanceLivreMaximo() : double"], cor=AMARELO),
+            "+ trocarRegra(r)", "+ placar() : Placar", "+ reguaDeLances() : ReguaDeLances",
+            "+ lanceLivreMaximo() : double", "- aplicar(i : Imprevisto)"], cor=AMARELO),
+        classe("BaralhoDeImprevistos", "", ["+ CHANCE_POR_ASSEMBLEIA = 0,18  {static}"],
+               ["+ padrao() : BaralhoDeImprevistos  {static}", "+ talvezSortear(rng) : Imprevisto"]),
+        classe("Imprevisto", "objeto de valor", ["- titulo : String", "- licao : String", "- tipo : TipoDeImprevisto",
+                                                  "- mesesDeSobra : double", "- reajusteDoAluguel : double"],
+               ["+ efeitoNoCaixa(sobraMensal) : double"]),
+        classe("TipoDeImprevisto", "enumeração", ["BOM", "RUIM", "ALERTA"]),
+        classe("ReguaDeLances", "objeto de valor", ["- mediana : double", "- maximo : double", "- amostras : int"],
+               ["+ avaliar(lanceTotal) : ChanceDeVencer"]),
+        classe("ChanceDeVencer", "enumeração", ["SEM_DADOS", "BAIXA", "MEDIA", "ALTA"]),
+        classe("Medalha", "enumeração", ["PACIENTE, CIRURGICO, NO_PRAZO,", "CARTA_CHEIA, RESILIENTE, POUPADOR"]),
         classe("Cenario", "objeto de valor", ["- personagem : String", "- valorDaCarta : double",
                                                "- caixaInicial : double", "- sobraMensal : double",
                                                "- aluguelMensal : double", "- prazoDeUrgencia : int"],
                ["+ catalogo() : List<Cenario>  {static}"]),
         classe("RodadaJogada", "objeto de valor", ["- lanceOfertado : Lance", "- contemplado : boolean",
-                                                    "- dicas : List<String>"]),
-        classe("Placar", "objeto de valor", ["- pontos : int", "- veredito : String"]),
+                                                    "- dicas : List<String>", "- imprevisto : Imprevisto"]),
+        classe("Placar", "objeto de valor", ["- pontos : int", "- veredito : String", "- medalhas : List<Medalha>"]),
         classe("Professor", "", [], ["~ comentar(...) : List<String>  {static}"]),
         classe("EstadoPartida", "enumeração", ["EM_ANDAMENTO", "CONTEMPLADO", "GRUPO_ENCERRADO"]),
     ], cor="#FFFBEF")
@@ -313,6 +329,13 @@ def diagrama_camadas():
         aresta("Partida", "Cenario", ASSOCIACAO), aresta("Partida", "RodadaJogada", COMPOSICAO, "0..*"),
         aresta("Partida", "EstadoPartida", ASSOCIACAO), aresta("Partida", "Placar", DEPENDE, "calcula"),
         aresta("Partida", "Professor", DEPENDE, "dicas"),
+        aresta("Partida", "BaralhoDeImprevistos", ASSOCIACAO),
+        aresta("BaralhoDeImprevistos", "Imprevisto", AGREGACAO, "11"),
+        aresta("Imprevisto", "TipoDeImprevisto", ASSOCIACAO),
+        aresta("RodadaJogada", "Imprevisto", ASSOCIACAO, "0..1"),
+        aresta("Partida", "ReguaDeLances", DEPENDE, "calcula"),
+        aresta("ReguaDeLances", "ChanceDeVencer", DEPENDE),
+        aresta("Placar", "Medalha", ASSOCIACAO, "0..*"),
         aresta("PublicadorEventos", "EventoDominio", DEPENDE),
         aresta("Simulacao", "Grupo", DEPENDE, "roda"), aresta("Simulacao", "ResultadoSimulacao", DEPENDE, "cria"),
         aresta("ServicoSimulacao", "Simulacao", DEPENDE), aresta("ServicoSimulacao", "Momentos", DEPENDE),
@@ -339,6 +362,9 @@ def diagrama_casos_de_uso():
         caso("UC2a", "Dar lance\\n(livre e/ou embutido)"),
         caso("UC2b", "Esperar o sorteio"),
         caso("UC3", "Receber dicas da rodada"),
+        caso("UC3b", "Ver o ranking dos lances"),
+        caso("UC3c", "Receber carta de imprevisto"),
+        caso("UC2c", "Consultar o termômetro do lance"),
         caso("UC4", "Ver placar final"),
         caso("UC5", "Consultar a partida"),
         caso("UC6", "Trocar a regra do grupo"),
@@ -359,6 +385,9 @@ def diagrama_casos_de_uso():
         '"Pesquisador" -> "UC8" [arrowhead=none];',
         '"UC2a" -> "UC2" [arrowhead=empty];', '"UC2b" -> "UC2" [arrowhead=empty];',
         '"UC2" -> "UC3" [style=dashed arrowhead=vee label="«include»" fontsize=9];',
+        '"UC2" -> "UC3b" [style=dashed arrowhead=vee label="«include»" fontsize=9];',
+        '"UC3c" -> "UC2" [style=dashed arrowhead=vee label="«extend»\\n(sorteio de 18%)" fontsize=9];',
+        '"UC2c" -> "UC2a" [style=dashed arrowhead=vee label="«extend»" fontsize=9];',
         '"UC4" -> "UC2" [style=dashed arrowhead=vee label="«extend»\\n(quando contemplado)" fontsize=9];',
     ]
     return grafo("casos-de-uso", atores + [sistema] + linhas, direcao="LR",

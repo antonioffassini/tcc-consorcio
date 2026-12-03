@@ -11,7 +11,7 @@ Os diagramas refletem as classes implementadas em `src/main/java` e são gerados
 
 | Diagrama | Conteúdo |
 |---|---|
-| Casos de uso | atores (jogador, educador/regulador, pesquisador) e os 10 casos de uso |
+| Casos de uso | atores (jogador, educador/regulador, pesquisador) e os 13 casos de uso |
 | Classes do núcleo (1/2) | agregado `Grupo`, `Cota`, `Fundo`, os 5 estados da cota, configuração e objetos de valor |
 | Classes do núcleo (2/2) | estratégias de sorteio, lance, comportamento e inadimplência; eventos de domínio; aleatoriedade |
 | Classes das camadas | casos de uso e portas, contextos Partida e Pesquisa, adaptadores e raiz de composição |

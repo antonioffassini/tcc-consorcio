@@ -17,11 +17,12 @@ class PartidaTest {
     private Partida nova(String cenario, String regra, long semente) {
         Cenario c = Cenario.porId(cenario);
         return Partida.comecar("t", c, ParametrosDoTcc.configuracao(c.getCotas(), c.getPrazo()),
-                CatalogoDeRegras.porNome(regra), new GeradorSplittable(semente), semente);
+                CatalogoDeRegras.porNome(regra), new GeradorSplittable(semente), new GeradorSplittable(semente + 99),
+                BaralhoDeImprevistos.padrao(), semente);
     }
 
     @Test
-    void partidaSoEsperandoTerminaEOCaixaSoCresce() {
+    void partidaSoEsperandoTerminaEOCaixaFecha() {
         Partida p = nova("ana", "M0", 7);
         int meses = 0;
         while (!p.terminou()) {
@@ -33,8 +34,12 @@ class PartidaTest {
         }
         Cenario c = p.getCenario();
         int naoContemplado = p.getEstado() == EstadoPartida.CONTEMPLADO ? meses - 1 : meses;
-        assertEquals(c.getCaixaInicial() + naoContemplado * c.getSobraMensal(), p.getCaixa(), 1e-6);
-        assertEquals(naoContemplado * c.getAluguelMensal(), p.getAluguelPago(), 1e-6);
+        // caixa = inicial + sobras + efeito das cartas de imprevisto (sem lance, nada sai por lance)
+        assertEquals(c.getCaixaInicial() + naoContemplado * c.getSobraMensal() + p.getSaldoDosImprevistos(),
+                p.getCaixa(), 1e-6);
+        assertTrue(p.getCaixa() >= 0, "caixa nunca fica negativo");
+        // o aluguel só sobe (carta de reajuste), nunca desce
+        assertTrue(p.getAluguelPago() >= naoContemplado * c.getAluguelMensal() - 1e-6);
         assertNotNull(p.placar());
     }
 
@@ -49,7 +54,8 @@ class PartidaTest {
             }
             Cenario c = p.getCenario();
             int naoContemplado = p.getEstado() == EstadoPartida.CONTEMPLADO ? meses - 1 : meses;
-            double esperado = c.getCaixaInicial() + naoContemplado * c.getSobraMensal() - p.getLancesPagos();
+            double esperado = c.getCaixaInicial() + naoContemplado * c.getSobraMensal()
+                    + p.getSaldoDosImprevistos() - p.getLancesPagos();
             assertEquals(esperado, p.getCaixa(), 1e-6);
             assertTrue(p.getCaixa() >= -1e-6, "caixa nunca fica negativo");
             if (p.foiContempladoPorLance()) {
@@ -90,6 +96,106 @@ class PartidaTest {
             p.esperar();
         }
         assertThrows(JogadaInvalida.class, p::esperar);
+    }
+
+    @Test
+    void contempladoPorSorteioGanhaAMedalhaPaciente() {
+        for (long semente = 0; semente < 20; semente++) {
+            Partida p = nova("ana", "M0", semente);
+            while (!p.terminou()) {
+                p.esperar();
+            }
+            if (p.getEstado() == EstadoPartida.CONTEMPLADO) {
+                assertTrue(p.placar().getMedalhas().contains(Medalha.PACIENTE));
+                assertTrue(p.placar().getMedalhas().contains(Medalha.CARTA_CHEIA)); // sorteio não usa embutido
+                assertFalse(p.placar().getMedalhas().contains(Medalha.CIRURGICO));
+            }
+        }
+    }
+
+    @Test
+    void imprevistosSaemEAfetamOCaixaSemDeixarNegativo() {
+        int cartas = 0;
+        for (long semente = 0; semente < 10; semente++) {
+            Partida p = nova("ana", "M0", semente);
+            double caixaAntes = p.getCaixa();
+            while (!p.terminou()) {
+                RodadaJogada r = p.esperar();
+                if (r.getImprevisto() != null) {
+                    cartas++;
+                    if (!r.isContemplado()) {
+                        double esperado = Math.max(0, caixaAntes + p.getCenario().getSobraMensal()
+                                + r.getImprevisto().efeitoNoCaixa(p.getCenario().getSobraMensal()));
+                        assertEquals(esperado, p.getCaixa(), 1e-6);
+                    }
+                }
+                caixaAntes = p.getCaixa();
+                assertTrue(p.getCaixa() >= 0);
+            }
+        }
+        assertTrue(cartas > 0, "em 10 partidas inteiras sai pelo menos uma carta");
+    }
+
+    @Test
+    void todasAsCartasSaemComChanceParecida() {
+        // defeito encontrado em 01/12: com dois sorteios seguidos, quase só saíam 2 das 11 cartas
+        BaralhoDeImprevistos baralho = BaralhoDeImprevistos.padrao();
+        int n = baralho.getCartas().size();
+        int[] vezes = new int[n];
+        int total = 0;
+        for (long semente = 0; semente < 300; semente++) {
+            GeradorSplittable rng = new GeradorSplittable(semente + 1_000_003L);
+            for (int i = 0; i < 40; i++) {
+                Imprevisto carta = baralho.talvezSortear(rng);
+                if (carta != null) {
+                    vezes[baralho.getCartas().indexOf(carta)]++;
+                    total++;
+                }
+            }
+        }
+        assertEquals(BaralhoDeImprevistos.CHANCE_POR_ASSEMBLEIA, total / (300.0 * 40), 0.02);
+        for (int v : vezes) {
+            assertEquals(1.0 / n, v / (double) total, 0.03);
+        }
+    }
+
+    @Test
+    void cartasNaoMudamOGrupo() {
+        // mesma semente do grupo, sementes diferentes para as cartas: a 1ª assembleia é igual
+        Cenario c = Cenario.porId("carla");
+        Partida a = Partida.comecar("a", c, ParametrosDoTcc.configuracao(c.getCotas(), c.getPrazo()),
+                CatalogoDeRegras.m0(), new GeradorSplittable(5), new GeradorSplittable(1), BaralhoDeImprevistos.padrao(), 5);
+        Partida b = Partida.comecar("b", c, ParametrosDoTcc.configuracao(c.getCotas(), c.getPrazo()),
+                CatalogoDeRegras.m0(), new GeradorSplittable(5), new GeradorSplittable(2), BaralhoDeImprevistos.padrao(), 5);
+        RodadaJogada ra = a.esperar();
+        RodadaJogada rb = b.esperar();
+        assertEquals(ra.getResultado().getSaldo(), rb.getResultado().getSaldo());
+        assertEquals(ra.getResultado().getContemplacoesPorLance(), rb.getResultado().getContemplacoesPorLance());
+    }
+
+    @Test
+    void termometroDoLance() {
+        Partida p = nova("carla", "M0", 8);
+        assertEquals(ChanceDeVencer.SEM_DADOS, p.reguaDeLances().avaliar(0.10));
+        for (int i = 0; i < 6 && !p.terminou(); i++) {
+            p.esperar();
+        }
+        ReguaDeLances regua = p.reguaDeLances();
+        if (regua.getAmostras() > 0) {
+            assertTrue(regua.getMediana() <= regua.getMaximo());
+            assertEquals(ChanceDeVencer.ALTA, regua.avaliar(regua.getMaximo()));
+            assertEquals(ChanceDeVencer.BAIXA, regua.avaliar(0.0));
+        }
+    }
+
+    @Test
+    void reguaComValoresConhecidos() {
+        ReguaDeLances r = ReguaDeLances.dos(java.util.Arrays.asList(0.10, 0.20, 0.12));
+        assertEquals(0.12, r.getMediana(), 1e-12);
+        assertEquals(0.20, r.getMaximo(), 1e-12);
+        assertEquals(ChanceDeVencer.BAIXA, r.avaliar(0.11));
+        assertEquals(ChanceDeVencer.MEDIA, r.avaliar(0.15));
+        assertEquals(ChanceDeVencer.ALTA, r.avaliar(0.20));
     }
 
     @Test

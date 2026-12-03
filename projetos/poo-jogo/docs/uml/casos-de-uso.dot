@@ -11,6 +11,9 @@ subgraph cluster_sistema { label="Consórcio: espera ou lance?"; style=rounded; 
 "UC2a" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Dar lance\n(livre e/ou embutido)"];
 "UC2b" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Esperar o sorteio"];
 "UC3" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Receber dicas da rodada"];
+"UC3b" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Ver o ranking dos lances"];
+"UC3c" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Receber carta de imprevisto"];
+"UC2c" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Consultar o termômetro do lance"];
 "UC4" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Ver placar final"];
 "UC5" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Consultar a partida"];
 "UC6" [shape=ellipse style=filled fillcolor="#E3F1EA" label="Trocar a regra do grupo"];
@@ -27,5 +30,8 @@ subgraph cluster_sistema { label="Consórcio: espera ou lance?"; style=rounded; 
 "UC2a" -> "UC2" [arrowhead=empty];
 "UC2b" -> "UC2" [arrowhead=empty];
 "UC2" -> "UC3" [style=dashed arrowhead=vee label="«include»" fontsize=9];
+"UC2" -> "UC3b" [style=dashed arrowhead=vee label="«include»" fontsize=9];
+"UC3c" -> "UC2" [style=dashed arrowhead=vee label="«extend»\n(sorteio de 18%)" fontsize=9];
+"UC2c" -> "UC2a" [style=dashed arrowhead=vee label="«extend»" fontsize=9];
 "UC4" -> "UC2" [style=dashed arrowhead=vee label="«extend»\n(quando contemplado)" fontsize=9];
 }

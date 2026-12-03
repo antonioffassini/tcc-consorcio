@@ -1,53 +1,53 @@
 ---
 title: "Relatório de testes de software"
-subtitle: "Consórcio: espera ou lance? — Laboratório de POO, EPUSP"
+subtitle: "Consórcio: espera ou lance? — Laboratório de Programação Orientada a Objetos, Escola Politécnica da USP"
 author: "Pedro Freitas Fassini e Antônio Freitas Fassini"
-date: "01/12/2026"
+date: "Dezembro de 2026"
 ---
 
-# 1. Estratégia
+# 1 Introdução
 
-O jogo é a "roupagem" de um simulador, e o que mais importa é o simulador estar certo: se a regra da assembleia estiver errada, o jogo ensina errado. Por isso a maior parte do esforço de teste está no núcleo do domínio, em três níveis:
+O jogo é construído sobre um simulador do mecanismo de contemplação, e o valor pedagógico do jogo depende de esse simulador estar correto: uma regra de assembleia implementada de forma errada ensinaria o jogador de forma errada. Por isso, a estratégia de testes concentrou o esforço no núcleo do domínio e nas regras que a Lei 11.795/2008 e a Resolução BCB 285/2023 impõem ao grupo de consórcio. Este relatório descreve a estratégia adotada, as ferramentas, o que foi coberto e o que ficou fora dos testes automatizados, e apresenta as evidências de execução.
 
-| Nível | O que testa | Classes de teste |
-|---|---|---|
-| **Unitário** | um objeto isolado: objetos de valor, `Fundo`, `Cota`, cada regra de lance e de sorteio | `ObjetosDeValorTest`, `FundoECotaTest`, `RegrasDeLanceTest`, `SorteioTest` |
-| **Integração** | o agregado `Grupo` rodando assembleias com todas as peças; a `Partida` inteira; os casos de uso com os adaptadores em memória; o formato de docking | `GrupoTest`, `PartidaTest`, `CasosDeUsoTest` |
-| **Aceitação (resposta conhecida)** | casos em que o resultado certo se sabe de antemão, vindos do TCC: espera média (T + 1)/2, sorteio uniforme, sorteio antes do lance | `GrupoTest`, `SorteioTest` |
-| **Arquitetura** | a regra de dependência entre camadas | `DependenciasTest` |
+# 2 Estratégia
 
-Dois princípios guiaram os testes:
+A modelagem segundo o *Domain-Driven Design* orientou a estratégia de duas maneiras. A primeira é que o modelo de domínio do seminário enumera as invariantes do agregado `Grupo`, numeradas de I1 a I8: o saldo do fundo nunca é negativo (I1), as entradas menos as saídas igualam o saldo (I2), o número de vagas ocupadas não ultrapassa o número de cotas (I3), o sorteio precede o lance (I4), só concorre ao sorteio a cota não contemplada ou excluída (I5), só dá lance a cota não contemplada (I6), nenhuma cota é contemplada duas vezes (I7) e a cota excluída é restituída no máximo uma vez, com valor não superior ao que pagou (I8). Essas invariantes funcionaram como especificação dos testes, e cada uma tem ao menos um teste que a verifica. Vernon (2013) recomenda que o agregado seja desenhado em torno das invariantes do negócio, e testá-las diretamente é a forma mais objetiva de confirmar que o desenho as protege.
 
-1. **Invariantes, não só exemplos.** As invariantes do agregado (MODELO-DOMINIO.md, I1 a I8) são verificadas a cada assembleia em grupos completos, nas cinco regras de contemplação e em várias sementes (`GrupoTest.conservacaoERestricoesEmTodasAsRegras`).
-2. **Se o teste falha, corrige-se o código, nunca o teste** (regra do projeto).
+A segunda é que a arquitetura de portas e adaptadores permite testar o domínio sem servidor, sem banco de dados e sem aleatoriedade descontrolada. Cockburn (2005) apresenta essa possibilidade como um dos objetivos do padrão. Como o gerador de números aleatórios é uma porta (`GeradorAleatorio`), os testes podem usar uma semente fixa ou um gerador que devolve números escolhidos pelo teste, e o resultado de cada teste é reprodutível.
 
-# 2. Ferramentas
+Os testes estão organizados em quatro níveis. Os testes unitários verificam objetos isolados: os objetos de valor, o `Fundo`, a `Cota` e cada regra de sorteio e de lance. Os testes de integração verificam o agregado `Grupo` executando assembleias completas com todas as suas partes, a `Partida` do contexto do jogo, os serviços de aplicação com os adaptadores em memória e o formato de troca com o TCC. Os testes de aceitação verificam casos cujo resultado é conhecido de antemão a partir do próprio domínio, como a espera média de (T + 1)/2 em um grupo sem lances nem inadimplência. Um teste de arquitetura verifica a regra de dependência entre as camadas.
 
-| Ferramenta | Uso |
-|---|---|
-| JUnit 5 (Jupiter) 5.10 | escrita e execução dos testes |
-| Maven Surefire 3.2 | execução no `mvn test` e no build do Docker (o deploy não sobe se um teste falhar) |
-| JaCoCo 0.8.12 | cobertura de linhas e ramos (`target/site/jacoco/index.html`) |
-| Dublê de teste `apoio/GeradorRoteirizado` | gerador aleatório que devolve números escolhidos pelo teste: permite testar o sorteio de forma determinística. Só é possível porque o domínio recebe o gerador por uma porta |
-| Sementes fixas (`GeradorSplittable`) | testes estatísticos reprodutíveis |
-| Simulador Python do TCC (`src/sim/docking.py`) | oráculo externo para o teste de equivalência (seção 5) |
+Durante todo o desenvolvimento seguiu-se a regra de que, quando um teste falha, corrige-se o código e não o teste.
 
-# 3. Casos de teste
+# 3 Ferramentas
 
-**45 testes em 8 classes.**
+Os testes foram escritos com JUnit 5 (Jupiter) e são executados pelo Maven Surefire, tanto localmente, com `mvn test`, quanto na construção da imagem publicada: o `Dockerfile` executa `mvn package`, que roda todos os testes antes de gerar o arquivo executável, de modo que uma versão com teste falho não é publicada. A cobertura é medida pelo JaCoCo, que gera o relatório em `target/site/jacoco/index.html`.
 
-| Classe | Testes | O que verifica |
-|---|---|---|
-| `dominio/valor/ObjetosDeValorTest` | 7 | igualdade por valor, imutabilidade, recusa de `NaN` e de negativos, tolerância numérica |
-| `dominio/grupo/FundoECotaTest` | 7 | I1 (fundo recusa débito acima do saldo), I2 (conservação), parcela limitada ao saldo, I7 (não contempla duas vezes), lance como antecipação (devedor cai, embutido não conta como pago), ciclo inadimplente → excluída → restituída e I8 |
-| `dominio/grupo/GrupoTest` | 6 | **(T + 1)/2**: sem lance e sem inadimplência, com N = T, sai exatamente uma carta por mês e a espera média é (T + 1)/2; **I4**: todos ofertam 50%, a arrecadação é exatamente uma carta, e o sorteio leva o dinheiro antes do lance; **invariantes nas 5 regras × 5 sementes** com o modelo calibrado; mesma semente, mesmo grupo; não passa do prazo nem encerra antes; configuração inválida não existe |
-| `dominio/assembleia/RegrasDeLanceTest` | 8 | pay-as-bid (maior vence enquanto o saldo cobre, desempate pelo menor número, sem saldo ninguém vence, lance mínimo); preço uniforme (todos pagam o primeiro lance recusado, vários vencedores, lance mínimo, dinheiro próprio antes do embutido). Valores calculados à mão nos comentários |
-| `dominio/assembleia/SorteioTest` | 4 | sorteio uniforme: 100 mil sorteios entre 5 cotas, frequência de cada uma em 20% ± 1 ponto; peso do sorteio ponderado; escolha pelo acumulado com `GeradorRoteirizado`; faixas do risco por idade |
-| `partida/PartidaTest` | 6 | partida inteira só esperando (caixa = inicial + sobras; aluguel = meses × aluguel; a cota do jogador nunca é excluída); com lance em M0, M2 e M3 (caixa = inicial + sobras − lances; nunca negativo); embutido reduz o crédito recebido; jogadas inválidas (lance maior que o caixa, embutido acima de 30%, negativo, placar antes do fim); não se joga depois do fim; troca de regra |
-| `aplicacao/CasosDeUsoTest` | 4 | `ServicoPartida` com repositório em memória publica os eventos; `docking-1` devolve as chaves do Python e fecha entradas = saídas + saldo; recusa parâmetro desconhecido e forma de urgência não portada; modo regulador traz as 5 regras |
-| `arquitetura/DependenciasTest` | 3 | o domínio não importa nada de fora (nem bibliotecas); os contextos não importam aplicação nem adaptadores; a aplicação não importa adaptadores |
+Para a aleatoriedade, os testes usam o adaptador de produção (`GeradorSplittable`) com sementes fixas, nos testes estatísticos, e o dublê `GeradorRoteirizado`, que devolve em sequência os números indicados pelo teste, nos testes que precisam controlar um sorteio específico. Para a verificação da equivalência com o simulador do TCC, usou-se o próprio simulador em Python como oráculo externo.
 
-Exemplo de teste de resposta conhecida (`GrupoTest`):
+# 4 Casos de teste
+
+O projeto tem 52 testes distribuídos em oito classes. A seguir, descreve-se o que cada classe verifica.
+
+`dominio/valor/ObjetosDeValorTest` (7 testes) verifica a igualdade por valor, a imutabilidade, a rejeição de números não finitos e negativos e o uso da tolerância numérica nos objetos de valor.
+
+`dominio/grupo/FundoECotaTest` (7 testes) verifica que o fundo recusa um débito maior que o saldo (I1) e conserva o dinheiro (I2), que a parcela é limitada ao saldo devedor, que uma cota não é contemplada duas vezes (I7), que o lance reduz o saldo devedor sem que o embutido conte como valor pago, e o ciclo completo de uma cota inadimplente que é excluída e depois restituída uma única vez (I8).
+
+`dominio/grupo/GrupoTest` (7 testes) contém os testes de maior valor. O primeiro é um caso de resposta conhecida: em um grupo com N = T, sem lances e sem inadimplência, a arrecadação de cada mês é exatamente uma carta, de modo que ocorre exatamente uma contemplação por assembleia e a espera média é (T + 1)/2. O segundo verifica a invariante I4: com todos os participantes ofertando 50% e a arrecadação mensal igual a uma carta, o sorteio consome o recurso antes do lance, e nenhum lance vence. O terceiro executa grupos completos com os parâmetros calibrados do TCC, nas cinco regras de contemplação e em cinco sementes, e verifica a cada assembleia as invariantes I1, I3 e I8, e ao fim a I2. Os demais verificam que o ranking dos lances de cada assembleia é decrescente e coerente com o número de contemplações por lance, que a mesma semente produz o mesmo grupo, que o grupo não realiza assembleias além do prazo nem é encerrado antes dele, e que uma configuração inválida não pode ser construída.
+
+`dominio/assembleia/RegrasDeLanceTest` (8 testes) verifica as regras de lance com valores calculados à mão, registrados nos comentários de cada teste. Na regra vigente, em que cada vencedor paga o próprio lance, verifica-se que vencem os maiores lances enquanto o saldo cobre, o desempate pelo menor número de cota, a ausência de vencedores sem saldo e o efeito do lance mínimo. Na regra de preço uniforme, verifica-se que todos os vencedores pagam o maior lance recusado, o caso com vários vencedores, o lance mínimo e o uso do dinheiro próprio antes do embutido.
+
+`dominio/assembleia/SorteioTest` (4 testes) verifica que o sorteio uniforme, em cem mil sorteios entre cinco cotas, atribui a cada uma frequência de 20% com tolerância de um ponto percentual, além do cálculo dos pesos do sorteio ponderado, da escolha pelo peso acumulado, com o gerador roteirizado, e da escolha da faixa de risco pela idade do grupo.
+
+`partida/PartidaTest` (12 testes) verifica o contexto do jogo. Em partidas completas, verifica que o caixa final é igual ao inicial somado às sobras mensais e ao efeito das cartas de imprevisto e subtraído dos lances pagos, que o caixa nunca fica negativo e que a cota do jogador nunca é excluída. Verifica também que o embutido reduz o crédito recebido, que jogadas inválidas são rejeitadas, que a contemplação por sorteio concede as medalhas correspondentes, que as cartas de imprevisto não alteram a sequência aleatória do grupo, que todas as cartas aparecem com frequência semelhante, e o termômetro de lances com valores conhecidos.
+
+`aplicacao/CasosDeUsoTest` (4 testes) verifica os serviços de aplicação com os adaptadores em memória: a publicação dos eventos ao jogar uma assembleia, o formato `docking-1` com as mesmas chaves da implementação em Python e o fechamento entre entradas, saídas e saldo, a rejeição de parâmetros desconhecidos, e a comparação das cinco regras no modo regulador.
+
+`arquitetura/DependenciasTest` (3 testes) lê as declarações `import` do código-fonte e verifica que o domínio não importa nenhuma outra camada nem biblioteca externa, que os contextos do jogo e da pesquisa não importam a aplicação nem os adaptadores, e que a aplicação não importa os adaptadores.
+
+A Listagem 1 mostra o teste de resposta conhecida da espera média.
+
+**Listagem 1 — Teste da espera média em grupo sem lance e sem inadimplência**
 
 ```java
 @Test
@@ -64,29 +64,32 @@ void esperaMediaEhTMaisUmSobreDois() {
 }
 ```
 
-# 4. O que ficou fora do escopo dos testes automáticos
+# 5 Defeito encontrado durante o desenvolvimento
 
-| Parte | Como foi verificada | Por que não automatizamos |
-|---|---|---|
-| `adaptador/web/ServidorWeb` e `VisaoDaPartida` (API HTTP) | manualmente: todas as rotas chamadas com `curl` (criar partida, jogar com lance válido e inválido, trocar regra, comparar regras), conferindo códigos 200 e 400 e o JSON | o adaptador só traduz; a lógica está nos casos de uso, que têm teste. Um teste de API exigiria subir o servidor no teste |
-| Página (`index.html`, `app.js`) | manualmente, no navegador: partida completa, dicas, gráfico, placar, modo regulador | não há framework de teste de interface no projeto |
-| `adaptador/terminal/JogoNoTerminal` | manualmente | entrada e saída de console |
-| Desempenho e concorrência | não verificados | uma partida roda em milissegundos; o repositório em memória é `synchronized`, mas não há teste de carga |
+Um defeito foi encontrado na execução manual do jogo e merece registro. Na primeira versão das cartas de imprevisto, o baralho sorteava um número para decidir se sairia uma carta e, em seguida, outro número para escolher qual. Em uma partida de teste, sete cartas sorteadas pertenciam a apenas dois dos onze tipos. A investigação mostrou que, com sementes pequenas e próximas, os primeiros números produzidos pelo gerador `SplittableRandom` do Java apresentavam correlação entre si, de modo que o primeiro sorteio influenciava o segundo. A correção passou a usar um único número para as duas decisões. Em seguida, escreveu-se o teste `PartidaTest.todasAsCartasSaemComChanceParecida`, que sorteia cartas em trezentas partidas e verifica que a chance de sair carta e a frequência de cada uma estão dentro da tolerância, para impedir que o defeito retorne.
 
-# 5. Teste de equivalência com o simulador do TCC
+# 6 Equivalência com o simulador do TCC
 
-O núcleo é um porte do simulador Python do TCC. Para verificar o porte, a mesma entrada no formato `docking-1` (exemplo em `exemplos/docking-entrada.json`) foi rodada nos dois lados, com 30 sementes por caso, em quatro configurações: a base do protótipo (N = 600, T = 200, risco mensal 0,5%, regra M0) e o modelo calibrado (N = 300, T = 150) sob M0, M1 e M2. Para cada indicador (contemplações por sorteio e por lance, restituições, fração por lance, espera média e desvio, lances livres e embutidos, entradas, saídas, saldo final, total de cotas), comparou-se a média das 30 réplicas Java com a das 30 Python.
+O núcleo do domínio é uma reimplementação, em Java, do simulador em Python do TCC. Para verificar a reimplementação, a mesma entrada no formato `docking-1` foi executada nos dois simuladores, com trinta sementes por caso, em quatro configurações: o protótipo, com N = 600, T = 200, risco mensal de 0,5% e regra vigente, e o modelo calibrado, com N = 300 e T = 150, sob as regras M0, M1 e M2. Para cada indicador produzido pelo simulador em Python (contemplações por sorteio e por lance, restituições, fração das contemplações por lance, média e desvio da espera, lances livres e embutidos, entradas, saídas, saldo final e número de cotas), compararam-se as médias das trinta réplicas de cada implementação. Nenhuma diferença ultrapassou dois erros-padrão, e a maior foi de 1,88. Como os geradores aleatórios das duas linguagens são diferentes, a comparação é entre distribuições, e não entre valores idênticos. Essa verificação foi feita manualmente durante o desenvolvimento e não integra o `mvn test`, porque depende do interpretador Python e da biblioteca NumPy.
 
-**Resultado:** nenhuma diferença passou de 2 erros-padrão (a maior foi 1,88). Os geradores aleatórios são diferentes (PCG64 no numpy, `SplittableRandom` no Java), por isso a comparação é das distribuições, não número a número. Esse teste foi rodado à mão durante o desenvolvimento (30/11) e não faz parte do `mvn test`, porque depende do Python e do numpy.
+# 7 O que ficou fora dos testes automatizados
 
-# 6. Evidências de execução
+O adaptador web (`ServidorWeb` e `VisaoDaPartida`) não tem teste automatizado. Ele foi verificado manualmente, chamando todas as rotas da API e conferindo os códigos de resposta e o conteúdo, e a interface foi verificada no navegador com partidas completas. A justificativa é que o adaptador apenas traduz requisições em chamadas aos casos de uso, que têm teste; um teste de API exigiria iniciar o servidor durante o teste. Pela mesma razão, o adaptador de terminal e a página em JavaScript não têm testes automatizados. Desempenho e concorrência não foram testados: uma partida é processada em milissegundos, e o repositório em memória é sincronizado, mas não houve teste de carga.
 
-**Evidência oficial (Maven):** gerada por `scripts/gerar-evidencias.ps1` (ou `.sh`), que roda `mvn clean test` e copia para `docs/evidencias/`:
+# 8 Evidências de execução
 
-- `mvn-test.log` — log completo do Maven, com o resumo `Tests run: 45, Failures: 0, Errors: 0, Skipped: 0`;
-- `surefire/` — um relatório por classe de teste;
-- `jacoco/index.html` — cobertura por pacote e por classe.
+A evidência principal é o log da construção da aplicação no serviço Render, que executa `mvn package` e, portanto, todos os testes antes de publicar. O trecho do log com o resumo da execução é reproduzido na Figura 1.
 
-**Cobertura (JaCoCo):** [PREENCHER com os números de `docs/evidencias/jacoco/index.html` depois de rodar o script: cobertura de instruções e de ramos do total e do pacote `dominio`]
+**Figura 1 — Resumo da execução dos testes na construção publicada**
 
-**Evidência preliminar:** `docs/evidencias/execucao-preliminar-2026-12-01.txt` — os mesmos 45 testes executados no ambiente de desenvolvimento, onde o repositório Maven Central estava inacessível. Ali as classes de teste foram compiladas contra uma implementação mínima da API do JUnit escrita só para isso, fora do projeto; resultado: 45 passaram, 0 falharam. Serve de registro, mas não substitui o log do Maven.
+[INSERIR captura do log do Render com a linha `Tests run: 52, Failures: 0, Errors: 0, Skipped: 0`]
+
+A execução local produz as mesmas evidências e o relatório de cobertura. O script `scripts/gerar-evidencias.ps1` (ou `.sh`) executa `mvn clean test` e copia para `docs/evidencias/` o log completo, os relatórios do Surefire por classe de teste e o relatório do JaCoCo. A cobertura medida foi de **[PREENCHER: cobertura de instruções e de ramos, total e do pacote `dominio`, a partir de `docs/evidencias/jacoco/index.html`]**.
+
+Registra-se ainda que, durante o desenvolvimento, o repositório Maven Central não estava acessível no ambiente de trabalho. Nesse período, os testes foram executados com uma implementação mínima da API do JUnit escrita apenas para esse fim, fora do projeto; o registro dessa execução está em `docs/evidencias/execucao-preliminar-2026-12-01.txt`. Ele não substitui as evidências acima.
+
+# Referências
+
+COCKBURN, Alistair. *Hexagonal architecture*. 2005. Disponível em: https://alistair.cockburn.us/hexagonal-architecture/. Acesso em: 2 dez. 2026.
+
+VERNON, Vaughn. *Implementing Domain-Driven Design*. [*S. l.*]: Addison-Wesley, 2013.

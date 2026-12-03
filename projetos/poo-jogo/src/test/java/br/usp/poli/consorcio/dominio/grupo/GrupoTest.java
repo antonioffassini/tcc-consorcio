@@ -87,6 +87,29 @@ class GrupoTest {
     }
 
     @Test
+    void rankingDosLancesBateComAApuracao() {
+        ConfiguracaoGrupo cfg = ParametrosDoTcc.configuracao(120, 60);
+        GeradorAleatorio rng = new GeradorSplittable(4);
+        Grupo grupo = Grupo.constituir("G", cfg, CatalogoDeRegras.m0(), rng);
+        PoliticaLance politica = cfg.criarPoliticaDeLanceDosBots();
+        for (int i = 0; i < 20; i++) {
+            ResultadoAssembleia r = grupo.realizarAssembleia(politica, rng);
+            int vencedores = 0;
+            double anterior = Double.POSITIVE_INFINITY;
+            for (OfertaApurada o : r.getOfertas()) {
+                assertTrue(o.total() <= anterior, "ranking em ordem decrescente");
+                anterior = o.total();
+                if (o.isVenceu()) {
+                    vencedores++;
+                    assertTrue(o.total() >= r.getMaiorLancePerdedor().emFracao() - Valor.EPS,
+                            "no pay-as-bid, quem vence ofertou pelo menos o maior perdedor");
+                }
+            }
+            assertEquals(r.getContemplacoesPorLance(), vencedores);
+        }
+    }
+
+    @Test
     void mesmaSementeMesmoGrupo() {
         ConfiguracaoGrupo cfg = ParametrosDoTcc.configuracao(100, 50);
         double[] saldos = new double[2];

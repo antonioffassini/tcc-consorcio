@@ -24,7 +24,7 @@ Os PDFs são gerados dos `.md` por `python scripts/gerar_pdfs.py`; os diagramas,
 Precisa de Java 21 e Maven.
 
 ```bash
-mvn test                                   # 45 testes + relatório de cobertura em target/site/jacoco/index.html
+mvn test                                   # 52 testes + relatório de cobertura em target/site/jacoco/index.html
 mvn package                                # gera target/consorcio-jogo.jar
 java -jar target/consorcio-jogo.jar        # jogo web em http://localhost:8080
 java -jar target/consorcio-jogo.jar terminal
@@ -46,6 +46,9 @@ O jogador é a cota 1 de um grupo de 240 cotas e 120 assembleias (carta de R$ 24
 | Exclusão tem consequência | dica quando um excluído é sorteado e só recebe o que pagou |
 | Lance embutido reduz o crédito | dica e placar (`creditoRecebido`) |
 | Outra regra, outros vencedores | modo regulador: M0 a M4 com as mesmas sementes |
+| Por quanto se perde um lance | ranking dos 5 maiores lances e linha de corte do fundo (`ResultadoAssembleia.getOfertas`) |
+| Liquidez é frágil | cartas de imprevisto (`BaralhoDeImprevistos`, 18% por assembleia) |
+| Lance é aposta com informação | termômetro do lance (`ReguaDeLances`) e medalhas (`Medalha`) |
 
 Três personagens (`Cenario`): Ana (5% da carta em caixa, precisa em 36 meses), Bruno (37,5%, 12 meses), Carla (15%, 24 meses).
 
@@ -55,7 +58,7 @@ Três personagens (`Cenario`): Ana (5% da carta em caixa, precisa em 36 meses), 
 br.usp.poli.consorcio
 ├── dominio                 núcleo (contexto Contemplação). Java puro: não importa nada de fora
 │   ├── valor               objetos de valor: Valor, NumeroCota, Perfil, Lance
-│   ├── grupo               Grupo (raiz do agregado), Cota, Fundo, SituacaoCota + 5 estados,
+│   ├── grupo               Grupo (raiz do agregado), Cota, Fundo, SituacaoCota + 5 estados, OfertaApurada,
 │   │                       ConfiguracaoGrupo + ConstrutorDeConfiguracao, ResultadoAssembleia
 │   ├── assembleia          RegraContemplacao = RegraSorteio + RegraLance; CatalogoDeRegras (M0–M4)
 │   ├── comportamento       PoliticaLance: PoliticaParametrica (consorciados simulados), DecisaoJogador
@@ -63,7 +66,8 @@ br.usp.poli.consorcio
 │   ├── evento              CotaContemplada, CotaInadimplente, CotaExcluida, CotaRestituida,
 │   │                       VagaRecolocada, AssembleiaRealizada, GrupoEncerrado
 │   └── aleatorio           porta GeradorAleatorio, FabricaDeGeradores, Distribuicoes
-├── partida                 contexto Partida (o jogo): Partida, Cenario, Placar, Professor (dicas)
+├── partida                 contexto Partida (o jogo): Partida, Cenario, Placar, Professor (dicas),
+│                           BaralhoDeImprevistos, Imprevisto, ReguaDeLances, Medalha
 ├── pesquisa                contexto Pesquisa (TCC): Simulacao, Momentos, EsquemaDocking, ParametrosDoTcc
 ├── aplicacao               casos de uso
 │   ├── porta.entrada       IniciarPartida, JogarAssembleia, TrocarRegra, ConsultarPartida,
@@ -137,11 +141,11 @@ Fora do porte: a família M4f (lance fixo), as formas gama e mistura da urgênci
 
 | Classe | O que verifica |
 |---|---|
-| `GrupoTest` | espera média (T + 1)/2 sem lance nem inadimplência; sorteio antes do lance (I4); conservação (I2), saldo ≥ 0 (I1), vagas ≤ N e restituição ≤ pago (I8) nas cinco regras; mesma semente, mesmo grupo |
+| `GrupoTest` | espera média (T + 1)/2 sem lance nem inadimplência; sorteio antes do lance (I4); conservação (I2), saldo ≥ 0 (I1), vagas ≤ N e restituição ≤ pago (I8) nas cinco regras; ranking dos lances coerente com a apuração; mesma semente, mesmo grupo |
 | `FundoECotaTest` | I1, I2 e o ciclo de vida da cota (I5–I8) |
 | `RegrasDeLanceTest` | pay-as-bid, preço uniforme, lance mínimo, desempate, uso do embutido |
 | `SorteioTest` | sorteio uniforme (100 mil sorteios), pesos do ponderado, faixas de risco |
-| `PartidaTest` | partida inteira; caixa = inicial + sobras − lances; embutido reduz o crédito; jogadas inválidas; cota do jogador nunca excluída |
+| `PartidaTest` | partida inteira; caixa = inicial + sobras + imprevistos − lances; embutido reduz o crédito; jogadas inválidas; cota do jogador nunca excluída; medalhas; cartas uniformes e independentes do grupo; termômetro |
 | `CasosDeUsoTest` | serviços com adaptadores de memória; formato `docking-1`; modo regulador |
 | `DependenciasTest` | regra de dependência entre camadas |
 | `ObjetosDeValorTest` | igualdade por valor, imutabilidade, validação |

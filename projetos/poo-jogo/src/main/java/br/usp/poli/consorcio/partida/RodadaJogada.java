@@ -15,9 +15,11 @@ public final class RodadaJogada {
     private final boolean contemplado;
     private final double caixaDepois;
     private final List<String> dicas;
+    private final Imprevisto imprevisto;
 
     public RodadaJogada(ResultadoAssembleia resultado, Lance lanceOfertado, boolean contemplado,
-                        double caixaDepois, List<String> dicas) {
+                        double caixaDepois, List<String> dicas, Imprevisto imprevisto) {
+        this.imprevisto = imprevisto;
         this.resultado = resultado;
         this.lanceOfertado = lanceOfertado;
         this.contemplado = contemplado;
@@ -47,5 +49,10 @@ public final class RodadaJogada {
 
     public List<String> getDicas() {
         return dicas;
+    }
+
+    /** Carta de imprevisto que saiu nesta rodada, ou {@code null}. */
+    public Imprevisto getImprevisto() {
+        return imprevisto;
     }
 }

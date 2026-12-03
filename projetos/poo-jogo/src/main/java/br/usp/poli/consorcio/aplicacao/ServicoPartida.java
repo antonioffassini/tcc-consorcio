@@ -11,6 +11,7 @@ import br.usp.poli.consorcio.dominio.assembleia.CatalogoDeRegras;
 import br.usp.poli.consorcio.dominio.assembleia.RegraContemplacao;
 import br.usp.poli.consorcio.dominio.evento.EventoDominio;
 import br.usp.poli.consorcio.dominio.grupo.ConfiguracaoGrupo;
+import br.usp.poli.consorcio.partida.BaralhoDeImprevistos;
 import br.usp.poli.consorcio.partida.Cenario;
 import br.usp.poli.consorcio.partida.Partida;
 import br.usp.poli.consorcio.partida.RodadaJogada;
@@ -24,6 +25,9 @@ import java.util.UUID;
  * aqui; mora no domínio.
  */
 public class ServicoPartida implements IniciarPartida, JogarAssembleia, TrocarRegra, ConsultarPartida {
+
+    /** Semente das cartas = semente do grupo + este número (as duas sequências ficam independentes). */
+    private static final long DESLOCAMENTO_DOS_IMPREVISTOS = 1_000_003L;
 
     private final RepositorioPartida repositorio;
     private final PublicadorEventos publicador;
@@ -42,7 +46,9 @@ public class ServicoPartida implements IniciarPartida, JogarAssembleia, TrocarRe
         long s = semente != null ? semente : Math.abs(UUID.randomUUID().getMostSignificantBits() % 1_000_000);
         ConfiguracaoGrupo configuracao = ParametrosDoTcc.configuracao(cenario.getCotas(), cenario.getPrazo());
         String id = UUID.randomUUID().toString().substring(0, 8);
-        Partida partida = Partida.comecar(id, cenario, configuracao, regra, geradores.criar(s), s);
+        // dois geradores: um para o grupo e outro para as cartas de imprevisto
+        Partida partida = Partida.comecar(id, cenario, configuracao, regra, geradores.criar(s),
+                geradores.criar(s + DESLOCAMENTO_DOS_IMPREVISTOS), BaralhoDeImprevistos.padrao(), s);
         repositorio.salvar(partida);
         return partida;
     }

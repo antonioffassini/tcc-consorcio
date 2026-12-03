@@ -72,6 +72,8 @@ public class Grupo {
     private int lancesDoMes;
     private int restituicoesDoMes;
     private List<EventoDominio> eventosDoMes;
+    private List<OfertaApurada> ofertasDoMes;
+    private Valor saldoAntesDoLance;
 
     private Grupo(String codigo, ConfiguracaoGrupo configuracao, RegraContemplacao regra,
                   PoliticaExclusao politicaExclusao) {
@@ -139,9 +141,11 @@ public class Grupo {
         lancesDoMes = 0;
         restituicoesDoMes = 0;
         eventosDoMes = new ArrayList<>();
+        ofertasDoMes = new ArrayList<>();
 
         int ativas = arrecadar();
         boolean sorteioNaoRealizado = sortear(a, rng);
+        saldoAntesDoLance = fundo.getSaldo();
         Valor menorLance = apurarLances(a, politica);
         sortearSobra(a, rng);
         cobrarEExcluir(a, rng);
@@ -150,7 +154,7 @@ public class Grupo {
         assembleiasRealizadas = a;
         eventosDoMes.add(new AssembleiaRealizada(a, sorteiosDoMes, lancesDoMes, restituicoesDoMes, fundo.getSaldo()));
         return new ResultadoAssembleia(a, sorteiosDoMes, lancesDoMes, restituicoesDoMes, ativas,
-                fundo.getSaldo(), sorteioNaoRealizado, menorLance, eventosDoMes);
+                fundo.getSaldo(), sorteioNaoRealizado, menorLance, eventosDoMes, ofertasDoMes, saldoAntesDoLance);
     }
 
     /** Passo 1. Cada cota que paga entrega a parcela ao fundo. Devolve o número de ativas (critério Bacen). */
@@ -293,7 +297,23 @@ public class Grupo {
             menor = Math.min(menor, v.getOfertado().total());
             eventosDoMes.add(new CotaContemplada(v.getCota().getNumero(), a, Canal.LANCE, Finalidade.CREDITO, usado, saida));
         }
+        registrarOfertas(ofertas, vencedores);
         return vencedores.isEmpty() ? Valor.ZERO : Valor.de(menor);
+    }
+
+    /** Guarda todas as ofertas, da maior para a menor, marcando as vencedoras (só leitura; não muda a apuração). */
+    private void registrarOfertas(List<OfertaDeLance> ofertas, List<Vencedor> vencedores) {
+        List<OfertaDeLance> ordenadas = new ArrayList<>(ofertas);
+        ordenadas.sort((x, y) -> Double.compare(y.total(), x.total()));
+        for (OfertaDeLance oferta : ordenadas) {
+            boolean venceu = false;
+            for (Vencedor v : vencedores) {
+                if (v.getCota() == oferta.getCota()) {
+                    venceu = true;
+                }
+            }
+            ofertasDoMes.add(new OfertaApurada(oferta.getCota().getNumero(), oferta.getLance(), venceu));
+        }
     }
 
     /** Passo 4. Se a regra ou o contrato mandarem, o que sobrou para cartas inteiras vai a sorteio. */

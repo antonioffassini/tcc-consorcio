@@ -66,7 +66,8 @@ final class Professor {
         if (!contemplado) {
             double corte = r.getMenorLanceVencedor().emFracao();
             if (ofertado.total() > 0 && corte > 0) {
-                dicas.add(String.format("Seu lance de %.1f%% não bastou: o menor lance vencedor foi %.1f%%.",
+                dicas.add(String.format("Seu lance de %.1f%% não bastou: o menor lance vencedor foi %.1f%%. "
+                        + "Nada saiu do seu caixa: o lance só é cobrado de quem vence.",
                         ofertado.total() * 100, corte * 100));
             } else if (ofertado.total() > 0) {
                 dicas.add(String.format("Ninguém venceu por lance: depois do sorteio, o fundo tinha só %.0f%% de "
@@ -89,7 +90,7 @@ final class Professor {
                     + "Só se contempla havendo recursos (Lei 11.795, art. 23).");
         }
 
-        if (r.getRestituicoes() > 0) {
+        if (r.getRestituicoes() > 0 && primeiraRestituicao(partida)) {
             dicas.add("Uma cota excluída foi sorteada e recebeu de volta só o que tinha pago, sem o bem "
                     + "(Lei 11.795, art. 30). Quem sai do grupo perde o bem e ainda espera a vez de ser restituído.");
         }
@@ -103,5 +104,15 @@ final class Professor {
             return new ArrayList<>(dicas.subList(0, MAXIMO_DE_DICAS));
         }
         return dicas;
+    }
+
+    /** A dica da restituição só aparece na primeira vez, para não se repetir toda rodada. */
+    private static boolean primeiraRestituicao(Partida partida) {
+        for (RodadaJogada anterior : partida.getRodadas()) {
+            if (anterior.getResultado().getRestituicoes() > 0) {
+                return false;
+            }
+        }
+        return true;
     }
 }

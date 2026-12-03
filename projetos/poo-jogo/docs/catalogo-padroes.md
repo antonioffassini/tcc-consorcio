@@ -1,97 +1,77 @@
 ---
-title: "Catálogo de padrões de projeto e trade-offs"
-subtitle: "Consórcio: espera ou lance? — Laboratório de POO, EPUSP"
+title: "Catálogo de padrões de projeto e análise de trade-offs"
+subtitle: "Consórcio: espera ou lance? — Laboratório de Programação Orientada a Objetos, Escola Politécnica da USP"
 author: "Pedro Freitas Fassini e Antônio Freitas Fassini"
-date: "01/12/2026"
+date: "Dezembro de 2026"
 ---
 
-Para cada padrão usado: o problema que ele resolveu no projeto, a alternativa considerada e descartada, o trade-off da escolha e um trecho do código. Caminhos relativos a `src/main/java/br/usp/poli/consorcio/`. No fim, os padrões considerados e **não** usados.
+# 1 Introdução
 
-# Resumo
+Este relatório apresenta os padrões de projeto empregados no jogo, o problema que cada um resolveu, as alternativas consideradas e o compromisso assumido na escolha. Os padrões vêm de três fontes. Os padrões táticos do *Domain-Driven Design* (agregado, entidade, objeto de valor, evento de domínio, repositório e fábrica) organizam o modelo de domínio (EVANS, 2003; VERNON, 2013). Os padrões de projeto clássicos (Strategy, State, Builder, Decorator e Observer) resolvem problemas pontuais dentro desse modelo (GAMMA et al., 1994). A arquitetura de portas e adaptadores organiza o sistema como um todo (COCKBURN, 2005).
+
+A relação entre as fontes é de complementaridade. Evans (2003) observa que vários padrões de projeto clássicos, em particular Strategy, são úteis para expressar conceitos do domínio, e no projeto eles foram usados com esse fim: a regra de contemplação é uma estratégia porque o próprio domínio admite regras diferentes. A Tabela 1 resume a análise, no formato pedido pelo enunciado, e as seções seguintes detalham cada padrão com trechos do código. Os caminhos são relativos a `src/main/java/br/usp/poli/consorcio/`.
+
+**Tabela 1 — Padrões utilizados, problema, alternativa e compromisso**
 
 | Padrão | Problema no projeto | Alternativa considerada | Trade-off da escolha |
 |---|---|---|---|
-| Strategy (por composição) | cinco regras de contemplação que trocam peças diferentes (só o sorteio, só o lance, os dois) | uma subclasse de `Grupo` por regra (herança) | mais classes pequenas e uma indireção a mais, em troca de combinar sorteio e lance livremente e manter a ordem da assembleia num lugar só |
-| State | a cota tem 5 situações, e cada uma permite coisas diferentes (pagar, concorrer, dar lance) | um `enum` de situação e `if`/`switch` no `Grupo` | 6 classes em vez de um `enum`, em troca de cada regra da situação ficar no próprio estado e o `Grupo` não ter `switch` |
-| Builder | a configuração do grupo tem 22 parâmetros, quase todos com valor padrão | construtor com 22 argumentos, ou setters numa configuração mutável | uma classe a mais (`ConstrutorDeConfiguracao`), em troca de legibilidade e de uma configuração imutável e validada |
-| Factory (método e classe) | montar regras (M0–M4), políticas e geradores sem que o chamador conheça as classes concretas | `new` espalhado pelo código | um nível de indireção; em troca, as definições de M0–M4 ficam num lugar só |
-| Decorator | a cota do jogador precisa de comportamento diferente das outras (lance escolhido na tela, sem sorteio de inadimplência) | um `if (cota == jogador)` dentro do `Grupo` | uma classe envoltória por caso; em troca, o `Grupo` não sabe que existe jogador |
-| Repository | guardar e recuperar partidas sem amarrar a aplicação a um meio de armazenamento | a aplicação guardar as partidas num `Map` próprio | uma interface a mais; em troca, trocar por banco de dados não mexe na aplicação |
-| Observer (publicação de eventos) | avisar o log (e, no futuro, outros ouvintes) do que aconteceu na assembleia | o `Grupo` imprimir no console | o domínio só devolve eventos e a aplicação publica: mais uma porta, em troca de um domínio sem efeitos colaterais |
-| Portas e adaptadores (hexagonal) + raiz de composição | o mesmo jogo precisa rodar na web, no terminal e numa linha de comando para o TCC | código da web chamando o domínio direto, ou um framework de injeção de dependência | mais interfaces e pacotes; em troca, três interfaces de usuário sobre os mesmos casos de uso e o domínio testável sem servidor |
+| Agregado (DDD) | A contemplação altera a cota e o fundo ao mesmo tempo, sob regras que dependem dos dois | Cotas e fundo como objetos independentes, alterados por um serviço | Toda alteração passa pelo `Grupo`, que concentra a lógica da assembleia; em troca, nenhuma regra da norma pode ser contornada |
+| Objeto de valor (DDD) | Valores monetários, lances e perfis circulam por todo o modelo e não podem ser alterados por engano | Tipos primitivos (`double`) e classes mutáveis | Mais classes e criação de objetos a cada operação; em troca, validação na construção e ausência de efeitos colaterais |
+| Evento de domínio (DDD) com Observer | O jogo, o registro e a pesquisa precisam saber o que ocorreu na assembleia | O `Grupo` escrever no console ou chamar os interessados | Os eventos chegam ao fim da assembleia, e não durante; em troca, o domínio não tem efeitos colaterais nem conhece os interessados |
+| Repositório (DDD) | A aplicação precisa recuperar a partida a cada requisição | JPA com banco de dados, previsto no plano inicial | As partidas se perdem quando o servidor reinicia; em troca, nenhuma infraestrutura adicional, com a possibilidade de trocar a implementação sem alterar a aplicação |
+| Fábrica (DDD e GoF) | Criar regras, políticas e geradores sem que o chamador conheça as classes concretas | Instanciação direta espalhada pelo código | Um nível de indireção; em troca, a definição de cada regra fica em um único lugar |
+| Strategy | Cinco regras de contemplação que alteram partes diferentes da assembleia | Uma subclasse de `Grupo` por regra | Mais classes e uma chamada indireta por passo; em troca, combinação livre das partes e ordem da assembleia protegida |
+| State | A cota tem cinco situações, cada uma com permissões diferentes | Enumeração e condicionais no `Grupo` | Seis classes em vez de uma enumeração; em troca, cada regra fica no próprio estado e um estado novo não altera o `Grupo` |
+| Builder | A configuração do grupo tem 22 parâmetros, quase todos com valor padrão | Construtor com 22 argumentos ou configuração mutável | Os campos aparecem em duas classes; em troca, legibilidade e configuração imutável e validada |
+| Decorator | A cota do jogador precisa de comportamento diferente das demais | Condicional específica para o jogador dentro do `Grupo` | Uma classe envoltória por caso; em troca, o núcleo não sabe que existe um jogador |
+| Portas e adaptadores | O mesmo jogo é usado pela web, pelo terminal e pela linha de comando do TCC | Interface web chamando o domínio diretamente, ou framework de injeção de dependência | Mais interfaces e pacotes; em troca, três interfaces sobre os mesmos casos de uso e domínio testável sem servidor |
 
-# 1. Strategy (por composição)
+# 2 Padrões táticos do Domain-Driven Design
 
-**Problema.** O TCC compara cinco regras de contemplação. M1 só muda o sorteio; M2 só muda o lance; M3 muda o lance e o destino da sobra; M4 muda os dois. A ordem da assembleia (sorteio antes do lance, Res. BCB 285, art. 12, I) não pode mudar em nenhuma delas.
+## 2.1 Agregado
 
-**Solução.** Duas interfaces independentes, `dominio/assembleia/RegraSorteio` e `RegraLance`, e uma classe `RegraContemplacao` que guarda uma de cada. O `Grupo` chama as duas na ordem certa; a estratégia só calcula.
+O problema central da modelagem foi decidir onde ficam as regras que envolvem mais de um objeto. A Lei 11.795/2008, art. 23, só permite contemplar quando há recursos no fundo, e a contemplação altera simultaneamente a situação da cota e o saldo do fundo. Evans (2003) define o agregado como um conjunto de objetos tratado como unidade para fins de alteração, acessado por uma única raiz, que garante as invariantes do conjunto. Vernon (2013) recomenda que a fronteira do agregado seja traçada em torno das invariantes verdadeiras do negócio.
+
+No projeto, `dominio/grupo/Grupo` é a raiz e contém as cotas e o fundo. Os métodos que alteram `Cota` e `Fundo` têm visibilidade de pacote, e a única forma de contemplar uma cota é pedir uma assembleia ao grupo. A alternativa considerada foi manter cotas e fundo como objetos independentes, coordenados por um serviço de aplicação. Essa solução deixaria as regras distribuídas e permitiria, por exemplo, que um teste ou um adaptador contemplasse uma cota sem debitar o fundo. O compromisso aceito é a concentração da lógica da assembleia no `Grupo`, que é a maior classe do projeto, em troca da garantia de que nenhuma regra da norma pode ser contornada.
+
+## 2.2 Entidade e objeto de valor
+
+A `Cota` é uma entidade: tem identidade (`NumeroCota`) e muda de situação ao longo da vida do grupo. Duas cotas com o mesmo saldo e o mesmo perfil continuam diferentes. Os demais conceitos que só importam pelo que valem foram modelados como objetos de valor imutáveis (EVANS, 2003): `Valor`, que representa uma quantia em fração do crédito; `Lance`, com as partes livre e embutida; `Perfil`, com a urgência e a liquidez do consorciado; e `ResultadoAssembleia`, `OfertaApurada`, `Imprevisto` e `Placar`.
 
 ```java
-public interface RegraLance {
-    List<Vencedor> apurar(Valor saldo, List<OfertaDeLance> ofertas);
-}
+public final class Lance {
+    private final Valor livre;
+    private final Valor embutido;
+    public Lance(Valor livre, Valor embutido) {
+        if (livre.emFracao() < 0 || embutido.emFracao() < 0) {
+            throw new IllegalArgumentException("Lance não pode ser negativo");
+        }
+        ...
+```
 
-public static RegraContemplacao m4() {                       // CatalogoDeRegras
-    return new RegraContemplacao("M4", "...",
-            new SorteioPonderado(1.0, 0.25), new LancePrecoUniforme(0.05), true);
+A alternativa seria representar essas grandezas por `double` e classes mutáveis. O custo da escolha é um número maior de classes e a criação de um objeto novo em cada operação aritmética; o ganho é a validação no momento da construção e a impossibilidade de um valor ser alterado por quem o recebeu.
+
+## 2.3 Evento de domínio e Observer
+
+O que ocorre na assembleia interessa a quem está fora do núcleo: a interface do jogo, o registro do servidor e a pesquisa. Vernon (2013) descreve os eventos de domínio como registros imutáveis de fatos relevantes para o negócio. No projeto, o `Grupo` cria eventos (`CotaContemplada`, `CotaInadimplente`, `CotaExcluida`, `VagaRecolocada`, `AssembleiaRealizada`, entre outros) e os devolve no `ResultadoAssembleia`, sem publicá-los. A camada de aplicação os entrega à porta `PublicadorEventos`, segundo o padrão Observer (GAMMA et al., 1994):
+
+```java
+for (EventoDominio evento : rodada.getResultado().getEventos()) {
+    publicador.publicar(evento);
 }
 ```
 
-O mesmo padrão aparece em `dominio/comportamento/PoliticaLance` (como cada cota oferta lance) e em `dominio/cobranca/PoliticaExclusao` (quem deixa de pagar).
+Os ouvintes atuais são `PublicadorNoLog`, no servidor web, um publicador vazio no terminal e uma lista nos testes. O contexto de pesquisa também consome os eventos: `ResultadoSimulacao.registrar` soma os valores de lance a partir dos eventos `CotaContemplada`. A alternativa de o `Grupo` escrever no console ou manter uma lista de ouvintes foi descartada por introduzir efeitos colaterais no domínio. O compromisso é que os eventos só ficam disponíveis ao fim da assembleia, o que basta para todos os usos atuais.
 
-**Alternativa descartada.** Herança: `GrupoM1 extends Grupo` sobrescrevendo `sortear`, `GrupoM2` sobrescrevendo `apurarLances`. Com cinco regras, o M4 precisaria combinar M1 e M3, e Java não tem herança múltipla; a ordem dos passos também ficaria exposta à sobrescrita.
+## 2.4 Repositório
 
-**Trade-off.** Mais classes pequenas e uma chamada indireta por passo. Em troca: combinações livres, regra nova sem mudar o `Grupo`, e as estratégias não conseguem furar invariantes, porque não têm acesso ao fundo.
+A interface web recupera a partida pelo identificador a cada requisição. Evans (2003) propõe o repositório como abstração de uma coleção de agregados, que esconde o meio de armazenamento. A porta `aplicacao/porta/saida/RepositorioPartida` oferece `salvar` e `buscar` e guarda a `Partida` inteira, que é a raiz do agregado do contexto do jogo e contém o grupo. A implementação atual, `adaptador/memoria/RepositorioPartidaEmMemoria`, usa um mapa sincronizado.
 
-# 2. State
+O plano inicial previa JPA com PostgreSQL. Essa alternativa foi descartada porque, para um jogo jogado em uma sessão, a persistência entre reinícios não compensa o banco de dados, o mapeamento objeto-relacional e a configuração do servidor. O compromisso aceito é a perda das partidas em andamento quando o servidor reinicia. Como a aplicação depende apenas da porta, um repositório com banco de dados pode ser acrescentado sem alteração do restante do código.
 
-**Problema.** A cota passa por `NaoContemplada → Contemplada`, `NaoContemplada → Inadimplente → Excluida → Restituida`. Cada situação permite coisas diferentes: só a não contemplada dá lance (I6), só a excluída concorre à restituição, a contemplada continua pagando. Essas perguntas aparecem em vários passos da assembleia.
+## 2.5 Fábrica
 
-**Solução.** `dominio/grupo/SituacaoCota` (abstrata) e uma subclasse por estado. A base responde "não" a tudo; cada estado só sobrescreve o que permite. O `Grupo` pergunta à situação, sem saber qual é:
-
-```java
-public class Excluida extends SituacaoCota {
-    public boolean concorreComoExcluida() { return true; }
-    public boolean restituiNoEncerramento() { return true; }
-    public Valor custoDeContemplacao(Cota cota) { return cota.getPago(); }   // Lei 11.795, art. 30
-}
-
-// em Grupo.sortearUma:
-Valor custo = sorteada.getSituacao().custoDeContemplacao(sorteada);
-```
-
-As transições ficam na `Cota`, que confere a permissão antes (`exigir(situacao.podeDarLance(), ...)`).
-
-**Alternativa descartada.** Um `enum Situacao` com `switch` no `Grupo` e na `Cota`. Funciona, mas cada regra nova ("inadimplente conta como ativa nos dados do Bacen, mas não paga") viraria mais um `case` em vários lugares.
-
-**Trade-off.** Seis classes em vez de um `enum`, e um objeto novo a cada transição. Em troca, quando entrou o estado `Inadimplente` (o motor do TCC passou a modelar três vencimentos antes da exclusão), bastou uma classe nova: o `Grupo` não ganhou nenhum `if`.
-
-# 3. Builder
-
-**Problema.** `ConfiguracaoGrupo` tem 22 parâmetros (cotas, prazo, risco por idade, recolocação, política de lance, teto do embutido...). Quase todos têm valor padrão, e cada teste muda dois ou três.
-
-**Solução.** `dominio/grupo/ConstrutorDeConfiguracao`, com um método por parâmetro e `construir()`, que valida tudo e devolve uma configuração imutável.
-
-```java
-ConfiguracaoGrupo cfg = new ConstrutorDeConfiguracao()
-        .cotas(10).prazo(10)
-        .liquidez(2, 5, 1.0).politicaDeLance(0.5, 0, 0)
-        .construir();                                   // GrupoTest.sorteioVemAntesDoLance_I4
-```
-
-**Alternativa descartada.** Construtor com 22 argumentos (ilegível: `new ConfiguracaoGrupo(600, 200, 1.0, 0.0, null, ...)`) ou setters numa classe mutável (a configuração poderia mudar no meio de uma simulação).
-
-**Trade-off.** Os campos aparecem duas vezes (no construtor e na configuração). Em troca: chamadas legíveis, padrões num lugar só (iguais aos do motor Python) e um objeto que, depois de criado, não muda.
-
-# 4. Factory
-
-**Problema.** Vários pontos precisam criar objetos sem conhecer as classes concretas: o jogo e o modo regulador criam as regras M0–M4 pelo nome; o `Grupo` cria as políticas descritas na configuração; a aplicação cria um gerador aleatório por semente.
-
-**Solução.**
-
-- `dominio/assembleia/CatalogoDeRegras`: `m0()` a `m4()`, `todas()`, `porNome("M3")`.
-- `ConfiguracaoGrupo.criarPoliticaDeExclusao()` e `criarPoliticaDeLanceDosBots()` (métodos de fábrica).
-- `dominio/aleatorio/FabricaDeGeradores`: interface com `criar(long semente)`; a implementação vem de `GeradorSplittable.fabrica()`.
+Vários pontos do código precisam criar objetos sem conhecer as classes concretas. As regras M0 a M4 são montadas em `dominio/assembleia/CatalogoDeRegras`; as políticas de exclusão e de lance são criadas pela própria configuração, por métodos de fábrica; a aplicação obtém geradores aleatórios pela interface `FabricaDeGeradores`. O DDD usa a fábrica para encapsular a criação de objetos complexos (EVANS, 2003), e o método de fábrica é um dos padrões criacionais de Gamma et al. (1994).
 
 ```java
 public PoliticaExclusao criarPoliticaDeExclusao() {
@@ -102,68 +82,68 @@ public PoliticaExclusao criarPoliticaDeExclusao() {
 }
 ```
 
-**Alternativa descartada.** `new LancePrecoUniforme(0.05)` espalhado pela web, pelo terminal e pelos testes. A definição de "M3" ficaria repetida e sujeita a divergir.
+A alternativa seria instanciar as classes diretamente onde necessário. Nesse caso, a definição de cada regra se repetiria na interface web, no terminal e nos testes, com risco de divergência. O compromisso é um nível adicional de indireção.
 
-**Trade-off.** Um nível de indireção. Em troca, a definição de cada regra e de cada política está num lugar só, e a aplicação não depende de `SplittableRandom`.
+# 3 Padrões de projeto clássicos
 
-# 5. Decorator
+## 3.1 Strategy
 
-**Problema.** A cota do jogador é uma cota como as outras para o `Grupo`, mas (a) oferta o lance escolhido na tela, e não o da política calibrada, e (b) não pode ser sorteada para inadimplência, porque no jogo quem decide é o jogador.
-
-**Solução.** Duas classes que implementam a mesma interface do objeto que envolvem e repassam tudo, menos o caso especial:
+O TCC compara cinco regras de contemplação, e elas não diferem nas mesmas partes da assembleia: M1 altera apenas o sorteio, M2 apenas o lance, M3 o lance e o destino da sobra, M4 o sorteio e o lance. Em todas, a ordem da assembleia, com o sorteio antes do lance (BANCO CENTRAL DO BRASIL, 2023, art. 12, I), deve ser preservada. O padrão Strategy encapsula algoritmos intercambiáveis por trás de uma interface comum (GAMMA et al., 1994). No projeto, há duas interfaces independentes, `RegraSorteio` e `RegraLance`, e a classe `RegraContemplacao` guarda uma implementação de cada:
 
 ```java
-public class ExclusaoProtegendoCota implements PoliticaExclusao {     // dominio/cobranca
-    private final PoliticaExclusao demais;
-    private final NumeroCota protegida;
-    public boolean deixaDePagar(Cota cota, int assembleia, int prazo, GeradorAleatorio rng) {
-        if (cota.getNumero().equals(protegida)) {
-            return false;
-        }
-        return demais.deixaDePagar(cota, assembleia, prazo, rng);
+public static RegraContemplacao m4() {
+    return new RegraContemplacao("M4", "...",
+            new SorteioPonderado(1.0, 0.25), new LancePrecoUniforme(0.05), true);
+}
+```
+
+As estratégias apenas calculam: `RegraLance.apurar` recebe o saldo e as ofertas e devolve os vencedores, sem acesso ao fundo. O mesmo padrão é usado em `PoliticaLance`, que define como cada cota oferta, e em `PoliticaExclusao`, que define quem deixa de pagar. A alternativa considerada foi a herança, com uma subclasse de `Grupo` por regra. Ela foi descartada porque M4 combina partes de M1 e de M3, o que exigiria herança múltipla, e porque uma subclasse poderia sobrescrever a ordem da assembleia. O compromisso é o aumento do número de classes pequenas e uma chamada indireta em cada passo.
+
+## 3.2 State
+
+A cota passa pelas situações não contemplada, inadimplente, contemplada, excluída e restituída, e cada uma permite operações diferentes: só a não contemplada dá lance, só a excluída concorre à restituição, a contemplada continua pagando. O padrão State permite que um objeto altere seu comportamento quando seu estado interno muda, delegando as decisões a um objeto que representa o estado (GAMMA et al., 1994). No projeto, `dominio/grupo/SituacaoCota` é a classe abstrata, com uma subclasse para cada situação. A classe base responde negativamente a todas as perguntas, e cada estado redefine apenas o que permite:
+
+```java
+public class Excluida extends SituacaoCota {
+    public boolean concorreComoExcluida() { return true; }
+    public boolean restituiNoEncerramento() { return true; }
+    public Valor custoDeContemplacao(Cota cota) { return cota.getPago(); }
+}
+```
+
+O `Grupo` consulta a situação sem saber qual é (`sorteada.getSituacao().custoDeContemplacao(sorteada)`), e a `Cota` confere a permissão antes de cada transição. A alternativa era uma enumeração com condicionais no `Grupo` e na `Cota`. O compromisso é a existência de seis classes em vez de uma enumeração. O ganho ficou evidente durante o desenvolvimento: quando o modelo do TCC passou a representar o atraso de três vencimentos antes da exclusão, bastou acrescentar a classe `Inadimplente`, sem nenhuma alteração no `Grupo`.
+
+## 3.3 Builder
+
+A configuração de um grupo (`ConfiguracaoGrupo`) tem 22 parâmetros, quase todos com valor padrão, e cada teste altera poucos deles. O padrão Builder separa a construção de um objeto complexo de sua representação (GAMMA et al., 1994). A classe `ConstrutorDeConfiguracao` oferece um método por parâmetro e o método `construir`, que valida os valores e devolve uma configuração imutável:
+
+```java
+ConfiguracaoGrupo cfg = new ConstrutorDeConfiguracao()
+        .cotas(10).prazo(10)
+        .liquidez(2, 5, 1.0).politicaDeLance(0.5, 0, 0)
+        .construir();
+```
+
+Um construtor com 22 argumentos seria ilegível, e uma configuração com métodos de alteração poderia mudar durante uma simulação. O compromisso é a repetição dos campos nas duas classes.
+
+## 3.4 Decorator
+
+A cota do jogador participa do grupo como qualquer outra, mas oferta o lance escolhido na tela e não pode ser sorteada para inadimplência. O padrão Decorator acrescenta responsabilidades a um objeto envolvendo-o em outro que implementa a mesma interface (GAMMA et al., 1994). A classe `dominio/cobranca/ExclusaoProtegendoCota` implementa `PoliticaExclusao`, envolve a política original e repassa todas as decisões, exceto a da cota protegida:
+
+```java
+public boolean deixaDePagar(Cota cota, int assembleia, int prazo, GeradorAleatorio rng) {
+    if (cota.getNumero().equals(protegida)) {
+        return false;
     }
+    return demais.deixaDePagar(cota, assembleia, prazo, rng);
 }
 ```
 
-`dominio/comportamento/DecisaoJogador` faz o mesmo com `PoliticaLance`.
+`dominio/comportamento/DecisaoJogador` faz o mesmo com `PoliticaLance`. A alternativa seria uma condicional específica para a cota do jogador dentro do `Grupo`, o que faria o núcleo depender do jogo. Com o padrão, o mesmo `Grupo` é usado no jogo e na simulação comparada com o TCC.
 
-**Alternativa descartada.** `if (cota.getNumero() == 1)` dentro de `Grupo.cobrarEExcluir` e de `Grupo.apurarLances`. O núcleo passaria a saber que existe um jogo.
+# 4 Padrão arquitetural: portas e adaptadores
 
-**Trade-off.** Duas classes envoltórias. Em troca, o `Grupo` é o mesmo no jogo e na simulação do TCC, o que permite comparar o Java com o Python.
-
-# 6. Repository
-
-**Problema.** A web precisa recuperar a partida pelo identificador a cada requisição.
-
-**Solução.** A porta `aplicacao/porta/saida/RepositorioPartida` (`salvar`, `buscar`), um repositório por agregado (a `Partida` inteira, com o grupo dentro). Implementação atual: `adaptador/memoria/RepositorioPartidaEmMemoria` (um `HashMap` sincronizado).
-
-**Alternativa descartada.** JPA com PostgreSQL, previsto no plano inicial. Para um jogo de uma sessão, a persistência entre reinícios não traz ganho que justifique o banco, o mapeamento objeto-relacional e a configuração do servidor.
-
-**Trade-off.** As partidas somem se o servidor reiniciar. Em troca: nenhuma infraestrutura extra no deploy. Para ter banco, basta escrever outro adaptador da mesma porta; nada mais muda.
-
-# 7. Observer (publicação de eventos de domínio)
-
-**Problema.** O que acontece na assembleia (contemplação, exclusão, restituição) interessa a quem está fora do domínio: o log do servidor, a tela, a pesquisa. O domínio não deve saber quem são esses interessados.
-
-**Solução.** O `Grupo` não publica nada: coleta eventos imutáveis (`dominio/evento/*`) e os devolve em `ResultadoAssembleia.getEventos()`. A aplicação os entrega à porta `PublicadorEventos`:
-
-```java
-for (EventoDominio evento : rodada.getResultado().getEventos()) {     // ServicoPartida.jogar
-    publicador.publicar(evento);
-}
-```
-
-Ouvintes atuais: `PublicadorNoLog` (servidor web), um publicador vazio (terminal) e uma lista (testes). A pesquisa também consome os eventos: `ResultadoSimulacao.registrar` soma os lances a partir dos `CotaContemplada`.
-
-**Alternativa descartada.** O `Grupo` chamar `System.out.println`, ou guardar uma lista de ouvintes e notificá-los diretamente. A primeira prende o domínio ao console; a segunda daria ao domínio efeitos colaterais durante a assembleia.
-
-**Trade-off.** Os eventos chegam depois da assembleia, não durante. Para o jogo e para a pesquisa isso basta, e o domínio continua sem efeitos colaterais.
-
-# 8. Portas e adaptadores (arquitetura hexagonal) com raiz de composição
-
-**Problema.** O mesmo jogo roda em três interfaces: web, terminal e uma linha de comando que o TCC usa para comparar o simulador Java com o Python.
-
-**Solução.** Casos de uso como interfaces (`aplicacao/porta/entrada`), dependências externas como interfaces (`aplicacao/porta/saida`, `GeradorAleatorio`), e um único lugar que liga tudo, `Aplicacao.main`:
+O mesmo jogo precisava funcionar em três interfaces: a web, o terminal e a linha de comando usada para comparar o simulador Java com o do TCC. Cockburn (2005) propõe isolar o núcleo da aplicação atrás de portas, de modo que ele possa ser conduzido igualmente por usuários, programas e testes automatizados, e desenvolvido sem os dispositivos e bancos de dados com que será usado. No projeto, os casos de uso são interfaces em `aplicacao/porta/entrada`, as dependências externas são interfaces em `aplicacao/porta/saida` e em `dominio/aleatorio`, e um único ponto, o método `main` de `Aplicacao`, conecta as implementações:
 
 ```java
 ServicoPartida partidas = new ServicoPartida(new RepositorioPartidaEmMemoria(),
@@ -171,15 +151,22 @@ ServicoPartida partidas = new ServicoPartida(new RepositorioPartidaEmMemoria(),
 new ServidorWeb(partidas, partidas, partidas, partidas, simulacao).iniciar(porta);
 ```
 
-**Alternativa descartada.** Spring Boot com injeção automática de dependências. Daria a mesma separação, mas com anotações, inicialização mais lenta e uma camada de configuração que o projeto não precisa; a injeção manual cabe no `main` de `Aplicacao`, com cerca de 30 linhas de código.
+A alternativa considerada foi o framework Spring Boot, com injeção automática de dependências. Ele produziria a mesma separação, mas com anotações, inicialização mais lenta e configuração adicional; a injeção manual ocupa poucas linhas. O compromisso é um número de interfaces maior que o mínimo necessário para uma única interface de usuário. O ganho é que a versão de terminal foi escrita sem alterar os casos de uso, e que o domínio é testado sem servidor.
 
-**Trade-off.** Mais interfaces do que o mínimo. Em troca: o terminal foi escrito sem tocar nos casos de uso, e o domínio é testado sem servidor (a regra de dependência é verificada por `DependenciasTest`).
+# 5 Padrões considerados e não utilizados
 
-# 9. Padrões considerados e não usados
+O padrão Template Method foi considerado para a assembleia, com o método `realizarAssembleia` definindo o esqueleto e subclasses redefinindo os passos. Foi descartado porque permitiria a uma subclasse alterar a ordem da assembleia, que é regra da norma. O Singleton foi considerado para os estados da cota, que não têm atributos; foi descartado porque criar um objeto novo a cada transição tem custo desprezível e o Singleton dificultaria os testes. O Abstract Factory não se mostrou necessário, porque as regras são compostas por duas partes independentes e o catálogo com métodos de fábrica é suficiente. O Command, que permitiria desfazer jogadas, não se aplica: a assembleia é irreversível no jogo, como no consórcio real.
 
-| Padrão | Onde poderia entrar | Por que não |
-|---|---|---|
-| **Template Method** | `Grupo.realizarAssembleia` como método-modelo, com passos sobrescritos por subclasses de regra | permitiria a uma subclasse alterar a ordem da assembleia, que é invariante (I4); a composição de estratégias resolve sem expor a ordem |
-| **Singleton** | uma instância única de cada estado da cota | os estados não têm campos, e criar um objeto novo a cada transição é barato; o Singleton só traria inicialização estática e dificultaria testes |
-| **Abstract Factory** | famílias de objetos por regra | as regras são compostas de duas peças independentes; o `CatalogoDeRegras` com métodos de fábrica já basta |
-| **Command** | cada jogada como objeto (para desfazer) | o jogo não tem "desfazer"; a assembleia é irreversível, como na vida real |
+# Referências
+
+BANCO CENTRAL DO BRASIL. Resolução BCB nº 285, de 2023. Dispõe sobre a constituição e o funcionamento de grupos de consórcio. Brasília, DF: BCB, 2023.
+
+BRASIL. Lei nº 11.795, de 8 de outubro de 2008. Dispõe sobre o Sistema de Consórcio. *Diário Oficial da União*, Brasília, DF, 9 out. 2008.
+
+COCKBURN, Alistair. *Hexagonal architecture*. 2005. Disponível em: https://alistair.cockburn.us/hexagonal-architecture/. Acesso em: 2 dez. 2026.
+
+EVANS, Eric. *Domain-Driven Design*: tackling complexity in the heart of software. Boston: Addison-Wesley, 2003.
+
+GAMMA, Erich; HELM, Richard; JOHNSON, Ralph; VLISSIDES, John. *Design patterns*: elements of reusable object-oriented software. [*S. l.*]: Addison-Wesley, 1994.
+
+VERNON, Vaughn. *Implementing Domain-Driven Design*. [*S. l.*]: Addison-Wesley, 2013.
