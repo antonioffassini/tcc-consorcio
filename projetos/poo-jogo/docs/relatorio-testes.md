@@ -82,7 +82,7 @@ A evidência principal é o log da construção da aplicação no serviço Rende
 
 **Figura 1 — Resumo da execução dos testes na construção publicada**
 
-![Log do Render com o resultado de cada classe de teste e a linha final Tests run: 52, Failures: 0, Errors: 0, Skipped: 0](evidencias/render-tests-run-2026-12-03.png)
+![](evidencias/render-tests-run-2026-12-03.png)
 
 Fonte: log de deploy do serviço Render, 3 dez. 2026.
 

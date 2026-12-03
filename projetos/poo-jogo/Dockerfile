@@ -6,6 +6,10 @@ COPY pom.xml .
 RUN mvn -B -q dependency:go-offline
 COPY src ./src
 RUN mvn -B package
+# Resumo da cobertura (JaCoCo) no log da construção: total e só o pacote dominio.
+RUN awk -F, 'NR>1 {mi+=$4; ci+=$5; mb+=$6; cb+=$7} NR>1 && $2 ~ /dominio/ {dmi+=$4; dci+=$5; dmb+=$6; dcb+=$7} \
+    END {printf "COBERTURA total: instrucoes %.1f%%, ramos %.1f%% | dominio: instrucoes %.1f%%, ramos %.1f%%\n", \
+    100*ci/(mi+ci), 100*cb/(mb+cb), 100*dci/(dmi+dci), 100*dcb/(dmb+dcb)}' target/site/jacoco/jacoco.csv || true
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
