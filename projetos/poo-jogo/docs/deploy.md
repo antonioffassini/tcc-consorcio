@@ -20,7 +20,7 @@ O jogo é um único processo Java que serve a página e a API na porta informada
    | Instance Type | **Free** |
 
    Não é preciso variável de ambiente: o Render define `PORT` e o programa lê.
-5. **Create Web Service.** O primeiro build leva de 5 a 10 minutos (baixa o Maven, as dependências e roda os 45 testes). No fim, o log mostra `Jogo no ar: http://localhost:10000` e o Render publica a URL `https://consorcio-espera-ou-lance.onrender.com`.
+5. **Create Web Service.** O primeiro build leva de 5 a 10 minutos (baixa o Maven, as dependências e roda os 52 testes). No fim, o log mostra `Jogo no ar: http://localhost:10000` e o Render publica a URL `https://consorcio-espera-ou-lance.onrender.com`.
 6. **Conferir** que a página abre, que dá para começar uma partida e que o modo regulador responde. Copie a URL para a seção 6 de `docs/documentacao.md`.
 
 # Cuidados

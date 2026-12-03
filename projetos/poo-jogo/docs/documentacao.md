@@ -11,7 +11,7 @@ Este documento apresenta o jogo educacional *Consórcio: espera ou lance?*, dese
 
 Das duas frentes previstas no enunciado, optou-se pelo jogo educacional. A aplicação é executada em um servidor web, com o código de negócio em Java e a interface em HTML, CSS e JavaScript, e pode também ser jogada no terminal. O grupo é formado por dois integrantes, situação autorizada pelo professor como exceção ao número mínimo de quatro.
 
-O endereço da aplicação em execução é **[PREENCHER com a URL do Render]**. O código-fonte está no diretório `projetos/poo-jogo/` do repositório do grupo, e os demais itens da entrega (diagramas UML e os quatro relatórios analíticos) estão em `docs/`.
+O endereço da aplicação em execução é https://mac0413-simulador-de-consorcio.onrender.com/. O código-fonte está no diretório `projetos/poo-jogo/` do repositório do grupo, e os demais itens da entrega (diagramas UML e os quatro relatórios analíticos) estão em `docs/`.
 
 # 2 O problema socioeconômico
 

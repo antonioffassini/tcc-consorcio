@@ -78,13 +78,15 @@ O adaptador web (`ServidorWeb` e `VisaoDaPartida`) não tem teste automatizado. 
 
 # 8 Evidências de execução
 
-A evidência principal é o log da construção da aplicação no serviço Render, que executa `mvn package` e, portanto, todos os testes antes de publicar. O trecho do log com o resumo da execução é reproduzido na Figura 1.
+A evidência principal é o log da construção da aplicação no serviço Render, que executa `mvn package` e, portanto, todos os testes antes de publicar. A Figura 1 reproduz o trecho do log da construção publicada em 3 de dezembro de 2026 (versão `7adca06` do repositório): as oito classes de teste foram executadas, com 52 testes, nenhuma falha e nenhum erro.
 
 **Figura 1 — Resumo da execução dos testes na construção publicada**
 
-[INSERIR captura do log do Render com a linha `Tests run: 52, Failures: 0, Errors: 0, Skipped: 0`]
+![Log do Render com o resultado de cada classe de teste e a linha final Tests run: 52, Failures: 0, Errors: 0, Skipped: 0](evidencias/render-tests-run-2026-12-03.png)
 
-A execução local produz as mesmas evidências e o relatório de cobertura. O script `scripts/gerar-evidencias.ps1` (ou `.sh`) executa `mvn clean test` e copia para `docs/evidencias/` o log completo, os relatórios do Surefire por classe de teste e o relatório do JaCoCo. A cobertura medida foi de **[PREENCHER: cobertura de instruções e de ramos, total e do pacote `dominio`, a partir de `docs/evidencias/jacoco/index.html`]**.
+Fonte: log de deploy do serviço Render, 3 dez. 2026.
+
+A execução local produz as mesmas evidências e, adicionalmente, o relatório de cobertura. O script `scripts/gerar-evidencias.ps1` (ou `.sh`) executa `mvn clean test` e copia para `docs/evidencias/` o log completo, os relatórios do Surefire por classe de teste e o relatório do JaCoCo, que apresenta a cobertura de instruções e de ramos por pacote e por classe. Os percentuais de cobertura não são reproduzidos neste relatório porque a medição local não foi realizada até a data da entrega; o relatório é obtido executando o script.
 
 Registra-se ainda que, durante o desenvolvimento, o repositório Maven Central não estava acessível no ambiente de trabalho. Nesse período, os testes foram executados com uma implementação mínima da API do JUnit escrita apenas para esse fim, fora do projeto; o registro dessa execução está em `docs/evidencias/execucao-preliminar-2026-12-01.txt`. Ele não substitui as evidências acima.
 

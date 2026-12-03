@@ -9,7 +9,7 @@ Laboratório de POO, EPUSP. Pedro F. Fassini e Antônio F. Fassini.
 | Item do enunciado | Arquivo |
 |---|---|
 | Código-fonte | este diretório (`src/`, `pom.xml`) |
-| Aplicação no servidor | URL em `docs/documentacao.md`, seção 6; passo a passo em `docs/deploy.md` |
+| Aplicação no servidor | https://mac0413-simulador-de-consorcio.onrender.com/ (o plano gratuito do Render hiberna após 15 min sem acesso; o primeiro acesso leva ~1 min); passo a passo em `docs/deploy.md` |
 | Documentação (visão geral, execução, problema socioeconômico) | `docs/documentacao.md` · `docs/pdf/01-documentacao.pdf` |
 | Diagramas de classes e de casos de uso | `docs/uml/` · `docs/pdf/02-diagramas-uml.pdf` |
 | Relatório de boas práticas | `docs/relatorio-boas-praticas.md` · `docs/pdf/03-...pdf` |
