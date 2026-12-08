@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avaliação computacional do mecanismo de contemplação do Sistema de Consórcios brasileiro — Projeto de Formatura 2026, Grupo C24</title>
+<meta name="description" content="Projeto de Formatura 2026 (PCS/EPUSP), Grupo C24: simulação multiagente calibrada nos dados do Banco Central para comparar a regra vigente de sorteio e lance do consórcio com desenhos alternativos.">
+<style>
+  :root{
+    --tinta:#1b2430; --suave:#55606e; --linha:#d9dee5; --fundo:#fbfaf7; --papel:#ffffff;
+    --azul:#1f3b63; --azul-claro:#e8eef6; --destaque:#b5562b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fundo);color:var(--tinta);
+       font:17px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+  a{color:var(--azul)}
+  .sans{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header.topo{border-bottom:1px solid var(--linha);background:var(--papel)}
+  header.topo .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;font-size:14px;color:var(--suave)}
+  header.topo strong{color:var(--tinta)}
+  nav a{margin-left:18px;text-decoration:none;color:var(--suave)}
+  nav a:hover{color:var(--azul)}
+  .capa{background:var(--azul);color:#fff;padding:64px 0 56px}
+  .capa .rotulo{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+  .capa h1{font-weight:normal;font-size:40px;line-height:1.2;margin:14px 0 18px;max-width:22ch}
+  .capa p.sub{font-size:19px;max-width:60ch;opacity:.92;margin:0 0 28px}
+  .botoes{display:flex;flex-wrap:wrap;gap:10px}
+  .botao{display:inline-block;padding:10px 16px;border-radius:4px;text-decoration:none;font-size:15px;border:1px solid rgba(255,255,255,.5);color:#fff}
+  .botao.cheio{background:#fff;color:var(--azul);border-color:#fff}
+  .botao:hover{background:rgba(255,255,255,.12)}
+  .botao.cheio:hover{background:var(--azul-claro)}
+  section{padding:56px 0;border-bottom:1px solid var(--linha)}
+  h2{font-weight:normal;font-size:28px;margin:0 0 20px;color:var(--azul)}
+  h3{font-size:18px;margin:0 0 6px}
+  .colunas{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .passos li{background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:18px 18px 16px;font-size:15.5px;line-height:1.55}
+  .passos li::before{counter-increment:p;content:counter(p);display:block;font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;font-weight:600;color:var(--destaque);margin-bottom:6px}
+  .resultados{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+  .card{background:var(--papel);border:1px solid var(--linha);border-top:3px solid var(--azul);border-radius:6px;padding:20px}
+  .card .num{font-family:"Segoe UI",system-ui,sans-serif;font-size:34px;font-weight:600;color:var(--azul);line-height:1.1}
+  .card .num small{font-size:15px;font-weight:normal;color:var(--suave)}
+  .card p{font-size:15.5px;margin:8px 0 0}
+  .nota{font-size:14px;color:var(--suave);margin-top:18px}
+  .poster{display:grid;grid-template-columns:320px 1fr;gap:32px;align-items:start}
+  .poster img{width:100%;border:1px solid var(--linha);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  ul.docs{list-style:none;padding:0;margin:0}
+  ul.docs li{padding:14px 0;border-bottom:1px solid var(--linha)}
+  ul.docs li:last-child{border-bottom:0}
+  ul.docs a{font-weight:600;text-decoration:none}
+  ul.docs span{display:block;font-size:14.5px;color:var(--suave)}
+  .video{background:var(--papel);border:1px dashed var(--linha);border-radius:6px;padding:28px;text-align:center;color:var(--suave)}
+  .equipe{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .pessoa{background:var(--papel);border:1px solid var(--linha);border-radius:6px;padding:16px}
+  .pessoa .papel{font-size:13px;color:var(--suave);font-family:"Segoe UI",system-ui,sans-serif}
+  footer{padding:32px 0 48px;font-size:14px;color:var(--suave)}
+  .kw{font-size:14.5px;color:var(--suave)}
+  @media (max-width:820px){
+    .capa h1{font-size:30px}
+    .colunas,.poster{grid-template-columns:1fr}
+    .passos,.resultados{grid-template-columns:1fr}
+    .equipe{grid-template-columns:1fr 1fr}
+    nav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topo sans">
+  <div class="wrap">
+    <div><strong>Projeto de Formatura 2026</strong> · PCS · Escola Politécnica da USP · Grupo C24</div>
+    <nav><a href="#resumo">Resumo</a><a href="#metodo">Método</a><a href="#resultados">Resultados</a><a href="#materiais">Materiais</a><a href="#equipe">Equipe</a></nav>
+  </div>
+</header>
+
+<div class="capa">
+  <div class="wrap">
+    <div class="rotulo sans">Engenharia de Computação · Trabalho de Conclusão de Curso</div>
+    <h1>Avaliação computacional do mecanismo de contemplação do Sistema de Consórcios brasileiro</h1>
+    <p class="sub">Sorteio ou lance? Uma simulação multiagente, calibrada nos dados públicos do Banco Central, compara a regra que decide quem recebe primeiro a carta de crédito com desenhos alternativos que a própria lei permite.</p>
+    <div class="botoes sans">
+      <a class="botao cheio" href="arquivos/Monografia_TCC_Consorcio_Grupo_C24.pdf">Monografia (PDF)</a>
+      <a class="botao" href="arquivos/Banner_PCS3860_COOP_2026_Grupo_C24.pdf">Pôster</a>
+      <a class="botao" href="arquivos/Press_Release_PCS3860_QUADRIMESTRAL_2026_Grupo_C24.pdf">Press release</a>
+      <a class="botao" href="https://mac0413-simulador-de-consorcio.onrender.com/" target="_blank" rel="noopener">Simulador interativo</a>
+      <a class="botao" href="#video">Vídeo</a>
+    </div>
+  </div>
+</div>
+
+<section id="resumo">
+  <div class="wrap">
+    <h2>Resumo</h2>
+    <p>O Sistema de Consórcios brasileiro aloca crédito por sorteio e por lance, segundo regras fixadas pela Lei n. 11.795/2008 e por norma do Banco Central, que nunca foram comparadas com desenhos alternativos. Este trabalho formaliza o grupo de consórcio como um problema dinâmico de alocação entre participantes heterogêneos, com urgência e liquidez distintas, implementa um simulador multiagente da assembleia mensal e o calibra pelo método dos momentos simulados aos dados públicos do Banco Central, que não trazem os lances individuais. O modelo calibrado não é rejeitado no teste com estatísticas reservadas, que não entraram no ajuste.</p>
+    <p>Com o comportamento de lance calibrado e mantido fixo, um desenho de lance de preço uniforme, com lance mínimo e sorteio obrigatório do saldo não utilizado, domina o vigente: melhora o bem-estar dos participantes e a estabilidade do fundo sem piorar a dispersão da espera nem o tempo de restituição. Quando o lance passa a ser aprendido por agentes de Q-learning sob cada regra, o ganho de bem-estar do preço uniforme se mantém, mas a dispersão da espera piora, e a dominância desaparece. Uma busca exploratória, posterior a esse resultado, encontra um desenho com sorteio ponderado pela espera que domina o vigente com uma semente de treino dos agentes, mas não com outra. O ganho de bem-estar do preço uniforme é o resultado firme do trabalho; o peso da espera, uma direção.</p>
+    <p class="kw sans"><strong>Palavras-chave:</strong> consórcio; mecanismo de contemplação; desenho de mecanismos; simulação baseada em agentes; método dos momentos simulados; aprendizado por reforço.</p>
+  </div>
+</section>
+
+<section id="metodo">
+  <div class="wrap">
+    <h2>O problema e o método</h2>
+    <div class="colunas">
+      <div>
+        <p>No consórcio, um grupo paga parcelas mensais a um fundo comum e, a cada assembleia, o fundo entrega cartas de crédito a parte dos participantes: uma por sorteio e as demais por lance, a oferta de antecipar parcelas. Quem é contemplado cedo ganha tempo; quem é contemplado tarde esperou pagando.</p>
+      </div>
+      <div>
+        <p>Comparar regras alternativas esbarra em dois obstáculos: o grupo é um problema dinâmico sem solução fechada, e o Banco Central não publica os lances individuais. O trabalho contorna os dois com simulação, em etapas encadeadas, de modo que nenhuma conclusão sobre os desenhos seja tirada antes de o modelo ser verificado e validado.</p>
+      </div>
+    </div>
+    <ol class="passos" style="margin-top:20px">
+      <li><strong>Dados.</strong> Painéis de grupos e administradoras montados a partir dos arquivos públicos do Banco Central, no segmento de imóveis.</li>
+      <li><strong>Modelo.</strong> Grupo como jogo dinâmico entre participantes com urgência e liquidez distintas; 543 grupos reais reproduzidos assembleia a assembleia.</li>
+      <li><strong>Calibração.</strong> Comportamento de lance ajustado pelo método dos momentos simulados às estatísticas publicadas pelo regulador.</li>
+      <li><strong>Validação.</strong> Teste numa estatística que a calibração não usou, e comparação com uma segunda implementação do simulador, em Java.</li>
+      <li><strong>Comparação.</strong> Desenhos alternativos admitidos pela norma avaliados em bem-estar, dispersão da espera, estabilidade do fundo e tempo de restituição.</li>
+      <li><strong>Agentes.</strong> A comparação refeita com agentes de Q-learning que aprendem a ofertar sob cada regra.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="resultados">
+  <div class="wrap">
+    <h2>Principais resultados</h2>
+    <div class="resultados">
+      <div class="card">
+        <div class="num">+1,28% <small>bem-estar</small></div>
+        <p>Com o comportamento de lance atual, o lance de preço uniforme, com lance mínimo de 5% do crédito e sorteio obrigatório da sobra, melhora o bem-estar médio dos participantes e reduz em 3,30% as falhas de sorteio por falta de saldo, sem tornar a espera mais desigual.</p>
+      </div>
+      <div class="card">
+        <div class="num">+2,49% <small>bem-estar</small></div>
+        <p>Quando os participantes aprendem a ofertar sob a nova regra, o ganho de bem-estar cresce, mas a espera fica mais desigual entre quem dá lance e quem aguarda o sorteio, e o desenho deixa de dominar o vigente.</p>
+      </div>
+      <div class="card">
+        <div class="num">0 <small>mudanças de lei</small></div>
+        <p>Nenhuma das cláusulas avaliadas exige alterar lei ou resolução: cabem no que a norma delega ao contrato, e duas delas já são praticadas por administradoras.</p>
+      </div>
+    </div>
+    <p class="nota sans">Números da monografia, seções 4.4 e 5.2. O modelo calibrado não foi rejeitado no teste com estatísticas reservadas, e a segunda implementação, em Java, produziu resultados equivalentes aos do simulador em Python.</p>
+  </div>
+</section>
+
+<section id="materiais">
+  <div class="wrap">
+    <h2>Materiais</h2>
+    <div class="poster">
+      <a href="arquivos/Banner_PCS3860_COOP_2026_Grupo_C24.pdf"><img src="arquivos/poster.jpg" alt="Pôster do projeto: avaliação computacional do mecanismo de contemplação do Sistema de Consórcios brasileiro"></a>
+      <ul class="docs sans">
+        <li><a href="arquivos/Monografia_TCC_Consorcio_Grupo_C24.pdf">Monografia</a><span>Texto completo do trabalho, em PDF.</span></li>
+        <li><a href="arquivos/Banner_PCS3860_COOP_2026_Grupo_C24.pdf">Pôster</a><span>Banner do projeto, formato A0, em PDF.</span></li>
+        <li><a href="arquivos/Press_Release_PCS3860_QUADRIMESTRAL_2026_Grupo_C24.pdf">Press release</a><span>Resumo do projeto para o público geral, em PDF.</span></li>
+        <li><a href="https://mac0413-simulador-de-consorcio.onrender.com/" target="_blank" rel="noopener">Simulador interativo “Consórcio: espera ou lance?”</a><span>Jogo web sobre as regras de contemplação. Hospedado em plano gratuito: no primeiro acesso, pode levar cerca de um minuto para carregar.</span></li>
+      </ul>
+    </div>
+    <div id="video" class="video sans" style="margin-top:32px">
+      <strong>Vídeo da demonstração prática</strong><br>
+      Disponível em breve.
+    </div>
+  </div>
+</section>
+
+<section id="equipe">
+  <div class="wrap">
+    <h2>Equipe</h2>
+    <div class="equipe">
+      <div class="pessoa"><div class="papel">Integrante</div>Antônio Freitas Fassini</div>
+      <div class="pessoa"><div class="papel">Integrante</div>Pedro Freitas Fassini</div>
+      <div class="pessoa"><div class="papel">Integrante</div>Pedro Paulo Teles Silveira</div>
+      <div class="pessoa"><div class="papel">Orientador</div>Prof. Dr. Paulo Sergio Cugnasca</div>
+    </div>
+    <p class="nota sans">Departamento de Engenharia de Computação e Sistemas Digitais (PCS), Escola Politécnica da Universidade de São Paulo. Projeto de Formatura, 2026.</p>
+  </div>
+</section>
+
+<footer class="sans">
+  <div class="wrap">Projeto de Formatura 2026 · PCS · Escola Politécnica da USP · Grupo C24. Dados: Banco Central do Brasil, Consórcios — banco de dados.</div>
+</footer>
+
+</body>
+</html>
