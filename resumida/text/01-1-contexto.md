@@ -17,13 +17,14 @@ paginas_alvo: 2
 
 # Contexto
 
+O Sistema de Consórcios é um arranjo de autofinanciamento coletivo regulado pela Lei n. 11.795, de 8 de outubro de 2008, e supervisionado pelo Banco Central do Brasil [@brasil2008lei11795]. Um grupo de consórcio reúne um número determinado de participantes, que contribuem mensalmente para um fundo comum destinado à aquisição de um bem ou serviço de referência. A cada assembleia mensal, o saldo disponível nesse fundo é atribuído a uma ou mais cotas, que passam à condição de contempladas e recebem o crédito correspondente. Todo participante que se mantém adimplente é contemplado até o encerramento do grupo; o que varia entre eles é o momento em que isso acontece. A Figura 1.1 resume o caminho do dinheiro num grupo.
+
 **Figura 1.1 — O caminho do dinheiro num grupo de consórcio.**
 
 ![](results/figuras/fig_caminho_dinheiro.png){width=100%}
 
 Fonte: elaborado pelos autores.
 
-O Sistema de Consórcios é um arranjo de autofinanciamento coletivo regulado pela Lei n. 11.795, de 8 de outubro de 2008, e supervisionado pelo Banco Central do Brasil [@brasil2008lei11795]. Um grupo de consórcio reúne um número determinado de participantes, que contribuem mensalmente para um fundo comum destinado à aquisição de um bem ou serviço de referência. A cada assembleia mensal, o saldo disponível nesse fundo é atribuído a uma ou mais cotas, que passam à condição de contempladas e recebem o crédito correspondente. Todo participante que se mantém adimplente é contemplado até o encerramento do grupo; o que varia entre eles é o momento em que isso acontece.
 
 A atribuição do crédito ocorre por dois canais. No **sorteio**, o crédito é atribuído aleatoriamente a uma das cotas habilitadas, sem custo adicional para o sorteado. No **lance**, o participante oferece antecipar parte das parcelas que ainda deve e, se a sua oferta estiver entre as maiores, é contemplado antes da vez. O sorteio ocorre primeiro; o lance disputa os recursos que restam no fundo depois dele. As regras que articulam os dois canais, e as condições em que cada um opera, são apresentadas em detalhe no Capítulo 2.
 

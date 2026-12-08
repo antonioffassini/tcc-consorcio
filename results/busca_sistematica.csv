@@ -1,0 +1,15 @@
+base,consulta,campo,encontrados,retidos_novos
+BDTD,"""consórcio"" AND ""contemplação""",todos,4,2
+BDTD,"""consórcio"" AND ""lance"" AND ""sorteio""",todos,0,0
+BDTD,"""administradora de consórcio""",todos,12,4
+Teses USP,"consórcio E contemplação",resumo,0,0
+Teses USP,"consórcio E lance E sorteio",resumo,0,0
+Teses USP,"consórcio",título,47,2
+Catálogo CAPES,"""consórcio"" AND ""contemplação""",todos,79,1
+Catálogo CAPES,"""consórcio"" AND ""lance"" AND ""sorteio""",todos,1,1
+Catálogo CAPES,"""administradora de consórcio""",todos,16,4
+SciELO,"consórcio AND contemplação",todos,0,0
+SciELO,"consórcio AND lance AND sorteio",todos,0,0
+SciELO,"""administradora de consórcio""",todos,0,0
+SciELO,"autofinanciamento",todos,9,0
+SPELL,"consórcio",título,79,3

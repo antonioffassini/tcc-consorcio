@@ -11,6 +11,8 @@ paginas_alvo: 1
 
 # Objetivos
 
+Os objetivos desdobram a pergunta de pesquisa em um objetivo geral e em objetivos específicos, cada um ligado a uma etapa do método.
+
 ## Objetivo geral
 
 Avaliar computacionalmente o mecanismo de contemplação vigente no Sistema de Consórcios brasileiro, por meio de um modelo multiagente ajustado a dados regulatórios públicos, e compará-lo a desenhos alternativos de alocação sob critérios explícitos de bem-estar dos participantes e de estabilidade financeira do grupo.
@@ -29,8 +31,8 @@ e) Verificar o simulador, confirmando que ele reproduz as soluções analíticas
 
 f) Ajustar os parâmetros de comportamento por método de momentos simulados e testar o modelo ajustado em estatísticas não utilizadas no ajuste;
 
-g) Comparar o mecanismo vigente a desenhos alternativos admissíveis e verificar se a ordenação entre eles se mantém em toda a faixa de parâmetros compatível com os dados;
+g) Comparar o mecanismo vigente a desenhos alternativos admissíveis e verificar se a ordenação entre eles se mantém diante da incerteza que resta sobre os parâmetros calibrados;
 
 h) Refazer a comparação entre desenhos com agentes que aprendem por reforço a ofertar sob cada regra.
 
-Os objetivos (a) e (b) são desenvolvidos no Capítulo 5; (c) no Capítulo 4; (d), (e) e (f) no Capítulo 6; (g) no Capítulo 7; e (h) no Capítulo 8.
+Os objetivos (a) a (g) são desenvolvidos no Capítulo 4: (c) na seção 4.1, (a) e (b) na seção 4.2, (d), (e) e (f) na seção 4.3 e (g) na seção 4.4. O objetivo (h) é desenvolvido no Capítulo 5.

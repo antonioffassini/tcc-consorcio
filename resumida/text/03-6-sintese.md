@@ -30,4 +30,6 @@ A lacuna está na combinação. A literatura de associações rotativas formulou
 
 Este trabalho combina as quatro: um simulador do grupo de consórcio fiel às regras da lei, da norma e dos regulamentos; a calibração por momentos simulados contra os agregados públicos, contornando a falta de lances individuais; a comparação de desenhos admissíveis por critérios definidos antes de cada rodada; e a repetição da comparação com agentes que aprendem a ofertar sob cada desenho.
 
-[RESULTADO PENDENTE: confirmar, com o log de buscas da seção 3.1, que não há trabalho nacional que avalie computacionalmente a regra de contemplação do consórcio]
+Na busca sistemática da seção 3.1, nenhum trabalho nacional tem a regra de contemplação do consórcio como objeto: a produção encontrada trata das administradoras, do contrato e da desistência.
+
+A revisão deixa, portanto, as peças disponíveis e a lacuna que justifica juntá-las. O Capítulo 4 começa a fazê-lo pelo caso mais simples, em que o comportamento de lance é estimado nos dados e mantido fixo sob todos os desenhos; o Capítulo 5 retira essa simplificação.

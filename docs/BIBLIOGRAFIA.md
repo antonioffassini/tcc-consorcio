@@ -25,8 +25,9 @@ Atualizado em 22/11 (noite): 23 PDFs conferidos na página de rosto (título, au
 | **Fontes institucionais** | | |
 | brasil2008lei11795, bcb2009circ3432, bcb2023res285 | pdf baixado (25/09) | — |
 | bcb2023res362, bcb2024in525, bcb2024res381 | pdf baixado (25/09); entradas criadas no `.bib` em 22/11 | — |
-| bcb2026consorcios | verificada | salvar página/CSV de referência |
-| abac2026anuario | verificada, **sem PDF**: o download (materiais.abac.org.br/anuario-do-sistema-de-consorcios-2026) exige formulário com nome e e-mail | Pedro preencher e baixar |
+| bcb2026consorcios | citada (PDF: captura datada da página, 08/12/2026) | — |
+| bcb2026selic | citada (PDF: série SGS 432 lida em 08/12/2026) | — |
+| abac2026anuario | pdf baixado (Pedro, 08/12/2026) | fichar se for citado |
 | portoseguro2025regulamento, itau2024condicoes, sicredi2026regulamento, santander2026regulamento | pdf baixado (22/11) | conferir as cláusulas citadas e trocar os [CITAR] (4.2, 4.3) |
 | santander2025regulamento | verificada, **PDF indisponível** (404) | substituir no texto por `santander2026regulamento` |
 | ademicon2024contrato | verificada, **PDF indisponível**: o arquivo de mesmo nome em Downloads (63 KB) é uma página HTML de erro, não o contrato | localizar a versão vigente no site da Ademicon |
@@ -37,7 +38,7 @@ Atualizado em 22/11 (noite): 23 PDFs conferidos na página de rosto (título, au
 | klonner2003rotating | pdf baixado (22/11, IER via JSTOR) | — |
 | klonner2008private | pdf baixado (renomeado em 22/11) | ler primeiro |
 | vandenbrink1997microeconomics | pdf baixado (22/11, EDCC via JSTOR) | — |
-| kovsted1999rotating, handa1999economics | verificada, **sem PDF**: ScienceDirect bloqueia o navegador do Claude | Pedro baixar no Chrome (JDE 60(1)) |
+| kovsted1999rotating, handa1999economics | verificada, **sem PDF**; kovsted retirada do texto em 08/12/2026 (01-3), nenhuma das duas é citada | — |
 | kuo1993loans | verificada, sem PDF | não bloqueante |
 | **Econometria de leilões** | | |
 | guerre2000optimal | pdf baixado (renomeado em 22/11) | — |

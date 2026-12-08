@@ -6,12 +6,15 @@ responsavel:
 insumos:
 fontes:
 excecoes:
+  - 11.795
   - 285
   - 2024
 paginas_alvo: 1
 ---
 
 # Escopo e contribuições esperadas
+
+Esta seção delimita o que o trabalho examina e o que ele espera acrescentar ao conhecimento sobre o consórcio.
 
 ## Escopo
 

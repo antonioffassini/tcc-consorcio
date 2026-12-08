@@ -34,15 +34,17 @@ caminho = sys.argv[1]
 doc = Document(caminho)
 C, J = WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.JUSTIFY
 FORMATO = {  # estilo: (alinhamento, tamanho, negrito, maiúsculas, espaço antes, espaço depois, recuo esquerdo)
+    # capa e folha de rosto no modelo da monografia PCS3860 de referência (abnTeX2): autores no alto,
+    # título no meio, local e ano embaixo, em fonte sem serifa e sem caixa-alta
     "Capa Logo": (C, 12, False, False, 0, 36, None),
-    "Capa Autores": (C, 12, True, True, 0, 0, None),
-    "Capa Titulo": (C, 14, True, False, 150, 150, None),
-    "Capa Local": (C, 12, True, False, 0, 0, None),
-    "Folha Titulo": (C, 14, True, False, 60, 40, None),
+    "Capa Autores": (C, 12, False, False, 0, 0, None),
+    "Capa Titulo": (C, 16, True, False, 220, 260, None),
+    "Capa Local": (C, 12, False, False, 0, 0, None),
+    "Folha Titulo": (C, 14, True, False, 90, 50, None),
     "Natureza": (J, 10, False, False, 12, 30, Cm(8)),
     "Folha Instituicao": (C, 12, False, False, 0, 0, None),
     "Folha Orientador": (C, 12, False, False, 30, 60, None),
-    "Pretexto Titulo": (C, 12, True, True, 0, 24, None),
+    "Pretexto Titulo": (C, 20, False, False, 0, 30, None),
     "Palavras Chave": (J, 12, False, False, 18, 0, None),
     "Legenda Figura": (C, 12, False, False, 12, 6, None),
     "Legenda Quadro": (C, 12, False, False, 12, 6, None),
@@ -65,12 +67,22 @@ for nome, (al, tam, neg, mai, antes, depois, recuo) in FORMATO.items():
     st.font.bold = neg
     st.font.all_caps = mai
     st.font.italic = False
+# Títulos do texto como no modelo de referência: capítulo grande, sem negrito nem caixa-alta;
+# seções e subseções em tamanhos decrescentes (a fonte sem serifa é aplicada adiante)
+TITULO = {"Heading 1": (20, False, False, 30, 36), "Heading 2": (14, False, False, 18, 12),
+          "Heading 3": (12, False, False, 12, 6), "Heading 4": (12, False, True, 12, 6)}
+for nome, (tam, neg, ita, antes, depois) in TITULO.items():
+    st = nomes.get(nome)
+    if st is None:
+        continue
+    st.font.size, st.font.bold, st.font.italic, st.font.all_caps = Pt(tam), neg, ita, False
+    st.paragraph_format.space_before, st.paragraph_format.space_after = Pt(antes), Pt(depois)
 doc.save(caminho)
 
 # Fontes (estilos) e updateFields (settings)
 import re
 ROMANA, SEM_SERIFA, MONO, MATEMATICA = "LM Roman 12", "LM Sans 10", "LM Mono 10", "Latin Modern Math"
-TITULOS = {"Title", "Subtitle", "TOCHeading", "PretextoTitulo"} | {f"Heading{i}" for i in range(1, 10)}
+TITULOS = {"Title", "Subtitle", "TOCHeading", "PretextoTitulo", "CapaAutores", "CapaTitulo", "CapaLocal", "FolhaTitulo"} | {f"Heading{i}" for i in range(1, 10)}
 
 
 def rfonts(nome):

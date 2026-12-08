@@ -13,15 +13,15 @@ paginas_alvo: 2
 
 # Hipóteses
 
-As hipóteses são afirmações verificáveis que, em conjunto, sustentam a proposição central. Cada uma responde a uma das questões da seção 1.3 e corresponde a um procedimento específico de verificação.
+As hipóteses são afirmações verificáveis que, em conjunto, sustentam a proposição central. Cada uma responde a uma das questões da seção 1.3 e corresponde a um procedimento específico de verificação. O Quadro 1.2 resume as hipóteses, a questão a que cada uma responde e o procedimento de verificação.
 
 **Quadro 1.2 — Hipóteses, questões e verificação**
 
 | Hipótese | Papel | Responde a | Verificação |
 |---|---|---|---|
-| H1 — Adequação empírica do modelo | validação | Q1 | Ajuste por momentos simulados e teste em momentos reservados (seções 6.4 e 6.5) |
-| H2 — Dominância de desenho alternativo | comparação | Q2 | Comparação entre mecanismos com comportamento fixo e varredura de robustez (seções 7.2 e 7.3) |
-| H3 — Persistência da ordenação com lance adaptado | central | Q3 | Comparação entre mecanismos com agentes treinados sob cada desenho (seção 8.3) |
+| H1 — Adequação empírica do modelo | validação | Q1 | Ajuste por momentos simulados e teste em momentos reservados (seções 4.3.4 e 4.3.5) |
+| H2 — Dominância de desenho alternativo | comparação | Q2 | Comparação entre mecanismos com comportamento fixo e varredura de robustez (seções 4.4.2 e 4.4.3) |
+| H3 — Persistência da ordenação com lance adaptado | central | Q3 | Comparação entre mecanismos com agentes treinados sob cada desenho (seção 5.2.1) |
 
 Fonte: elaborado pelos autores.
 

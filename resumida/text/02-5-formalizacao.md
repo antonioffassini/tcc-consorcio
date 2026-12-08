@@ -12,7 +12,7 @@ paginas_alvo: 3
 
 # O consórcio como jogo dinâmico de alocação
 
-As seções anteriores descreveram o consórcio em linguagem institucional. Esta seção reorganiza a mesma descrição em linguagem de teoria dos jogos, sem ainda introduzir notação formal — reservada ao Capítulo 4 —, com o propósito de tornar explícito por que o objeto exige tratamento computacional.
+As seções anteriores descreveram o consórcio em linguagem institucional. Esta seção reorganiza a mesma descrição em linguagem de teoria dos jogos, sem ainda introduzir notação formal, reservada ao Capítulo 4, com o propósito de tornar explícito por que o objeto exige tratamento computacional.
 
 ## Os elementos do jogo
 
@@ -20,7 +20,7 @@ As seções anteriores descreveram o consórcio em linguagem institucional. Esta
 
 **Horizonte.** Finito e conhecido, correspondente ao prazo de duração do grupo. Todo participante adimplente é contemplado até o encerramento; a disputa é sobre o momento, não sobre o acesso.
 
-**Ações.** A cada assembleia, o participante ativo e adimplente escolhe se oferta lance e, em caso afirmativo, de que magnitude e por qual modalidade — em particular, se contra sua liquidez corrente ou contra o próprio crédito, no caso do lance embutido. Não ofertar é uma ação, e corresponde a aguardar o sorteio.
+**Ações.** A cada assembleia, o participante ativo e adimplente escolhe se oferta lance e, em caso afirmativo, de que magnitude e por qual modalidade; em particular, se contra sua liquidez corrente ou contra o próprio crédito, no caso do lance embutido. Não ofertar é uma ação, e corresponde a aguardar o sorteio.
 
 **Regra de alocação.** Sorteio entre as cotas habilitadas e apuração dos lances, condicionados ambos à suficiência de recursos do fundo comum e sujeitos à precedência descrita na seção 2.2.
 
@@ -39,3 +39,5 @@ Cada uma das características abaixo, isoladamente, já dificulta a obtenção d
 **Repetição com população decrescente.** Cada contemplação retira um concorrente da disputa e altera a distribuição de tipos entre os remanescentes. O jogo da assembleia seguinte não é o mesmo da anterior, e a inferência sobre os tipos dos concorrentes evolui ao longo do plano. É a estrutura das associações rotativas por lance, uma sequência de leilões em que quem recebe o fundo deixa de concorrer [@besley1993economics; @klonner2008private], com a diferença de que, no consórcio, a sequência tem centenas de etapas, e não algumas dezenas.
 
 **Realimentação por exclusão.** Inadimplência e exclusão alteram simultaneamente o número de concorrentes e a disponibilidade de recursos, em sentidos opostos, com efeito líquido dependente do estado. Pelas regras da Resolução BCB n. 285/2023, a cota excluída continua a disputar sorteios para restituição, e a vaga pode ser recolocada [@bcb2023res285], de modo que o mesmo evento retira um concorrente da disputa pelo crédito e acrescenta um à disputa pelo fundo.
+
+Essas quatro características distinguem o consórcio dos problemas de alocação já estudados e explicam por que o mecanismo não pode ser avaliado com um modelo de leilão isolado: o resultado de cada assembleia depende do estado deixado pelas anteriores, e o comportamento de quem oferta depende da regra. O capítulo deixa, assim, o objeto descrito em termos institucionais e o problema enunciado em termos de alocação. O Capítulo 3 verifica o que as literaturas próximas já dizem sobre problemas com essa estrutura e o que falta para tratá-lo; a notação formal só aparece no Capítulo 4, quando o grupo é modelado.

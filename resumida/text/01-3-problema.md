@@ -15,9 +15,11 @@ paginas_alvo: 3
 
 # Problema e pergunta de pesquisa
 
+Esta seção identifica a lacuna de que o trabalho trata e formula a pergunta de pesquisa que dela decorre.
+
 ## A lacuna
 
-Dois corpos de literatura tocam o objeto deste trabalho sem tratá-lo diretamente. A literatura brasileira sobre consórcios concentra-se na ótica da administradora e no problema atuarial de suficiência do fundo comum. A literatura internacional estuda as associações rotativas de poupança e crédito (ROSCAs, na sigla em inglês), arranjos informais presentes em muitos países em que um grupo de conhecidos contribui periodicamente para um fundo que é entregue, a cada rodada, a um dos membros, escolhido por sorteio ou por lance [@besley1993economics; @kovsted1999rotating; @klonner2003rotating; @klonner2008private]. A ROSCA é o antecedente informal do consórcio, e sua literatura compara justamente os dois canais de alocação que a regulação brasileira adotou. O Quadro 1.1 resume as diferenças que impedem a transposição direta desses resultados.
+Dois corpos de literatura tocam o objeto deste trabalho sem tratá-lo diretamente. A literatura brasileira sobre consórcios concentra-se na ótica da administradora e no problema atuarial de suficiência do fundo comum. A literatura internacional estuda as associações rotativas de poupança e crédito (ROSCAs, na sigla em inglês), arranjos informais presentes em muitos países em que um grupo de conhecidos contribui periodicamente para um fundo que é entregue, a cada rodada, a um dos membros, escolhido por sorteio ou por lance [@besley1993economics; @klonner2003rotating; @klonner2008private]. A ROSCA é o antecedente informal do consórcio, e sua literatura compara justamente os dois canais de alocação que a regulação brasileira adotou. O Quadro 1.1 resume as diferenças que impedem a transposição direta desses resultados.
 
 **Quadro 1.1 — ROSCA e consórcio brasileiro**
 

@@ -47,7 +47,7 @@ for k in range(fim_yaml, len(linhas)):
         ident = "sec-" + num.replace(".", "-")
     novos = [x for x in attrs.split() if not x.startswith("#")] + [f"#{ident}"]
     linhas[k] = f"{m.group(1)} {texto} {{{' '.join(novos)}}}"
-    if nivel <= 2:
+    if nivel <= 3:
         entradas.append((nivel, num, texto, ident))
 
 from xml.sax.saxutils import escape
@@ -63,7 +63,7 @@ for k, (nivel, num, texto, ident) in enumerate(entradas):
     ini = ""
     if k == 0:
         ini = ('<w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r>'
-               '<w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\z \\u </w:instrText></w:r>'
+               '<w:r><w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText></w:r>'
                '<w:r><w:fldChar w:fldCharType="separate"/></w:r>')
     fim = '<w:r><w:fldChar w:fldCharType="end"/></w:r>' if k == len(entradas) - 1 else ""
     negrito = "<w:b/>" if nivel == 1 else ""

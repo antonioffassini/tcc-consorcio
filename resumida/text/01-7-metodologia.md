@@ -11,13 +11,14 @@ paginas_alvo: 2
 
 # Metodologia
 
+Esta seção apresenta a visão geral do método; os detalhes de cada etapa são tratados nos Capítulos 4 e 5. O trabalho segue sete etapas encadeadas, organizadas de modo que nenhuma conclusão sobre os desenhos de contemplação seja tirada antes que o modelo tenha sido verificado e validado. A Figura 1.2 resume as etapas em uma página.
+
 **Figura 1.2 — A metodologia em uma página.**
 
 ![](results/figuras/fig_metodologia.png){width=100%}
 
 Fonte: elaborado pelos autores.
 
-Esta seção apresenta a visão geral do método; os detalhes de cada etapa são tratados nos Capítulos 4 a 6. O trabalho segue sete etapas encadeadas, organizadas de modo que nenhuma conclusão sobre os desenhos de contemplação seja tirada antes que o modelo tenha sido verificado e validado.
 
 **1. Dados.** As bases públicas do Banco Central são consolidadas em dois painéis: um por grupo e mês, que informa quantas cotas foram contempladas, e outro por administradora e trimestre, que informa a repartição das contemplações entre sorteio e lance. Todo número do texto é regenerável a partir dos arquivos originais por código versionado.
 
@@ -27,8 +28,8 @@ Esta seção apresenta a visão geral do método; os detalhes de cada etapa são
 
 **4. Simulação.** O jogo é implementado como um simulador que reproduz cada assembleia. O comportamento de lance dos participantes simulados é dado por uma política com poucos parâmetros.
 
-**5. Verificação e calibração.** Antes de qualquer uso, o simulador é testado em configurações simplificadas para as quais a teoria dispõe de solução analítica; ele deve reproduzir essas soluções. Em seguida, os parâmetros de comportamento são ajustados por método de momentos simulados [@mcfadden1989method; @duffie1993simulated] O modelo ajustado é então avaliado nas estatísticas reservadas (H1) e comparado com uma segunda implementação independente, escrita em Java, num exercício de alinhamento de modelos [@axtell1996aligning].
+**5. Verificação e calibração.** Antes de qualquer uso, o simulador é testado em configurações simplificadas para as quais a teoria dispõe de solução analítica; ele deve reproduzir essas soluções. Em seguida, os parâmetros de comportamento são ajustados por método de momentos simulados [@mcfadden1989method; @duffie1993simulated]. O modelo ajustado é então avaliado nas estatísticas reservadas (H1) e comparado com uma segunda implementação, escrita em Java, num exercício de alinhamento de modelos [@axtell1996aligning].
 
-**6. Comparação de mecanismos.** Com o modelo validado, a regra de contemplação é substituída por desenhos alternativos, e cada desenho é avaliado por simulação repetida segundo quatro critérios: o bem-estar agregado dos participantes, a dispersão do tempo de espera até a contemplação, a instabilidade do fundo e o tempo de restituição aos excluídos. A comparação é repetida em toda a faixa de parâmetros compatível com os dados, para verificar se a ordenação entre desenhos se mantém (H2).
+**6. Comparação de mecanismos.** Com o modelo validado, a regra de contemplação é substituída por desenhos alternativos, e cada desenho é avaliado por simulação repetida segundo quatro critérios: o bem-estar agregado dos participantes, a dispersão do tempo de espera até a contemplação, a instabilidade do fundo e o tempo de restituição aos excluídos. A comparação é repetida com parâmetros sorteados entre os compatíveis com os dados, para verificar se a ordenação entre desenhos se mantém (H2).
 
 **7. Aprendizado por reforço.** Em experimento separado, os participantes de política fixa são substituídos por agentes que aprendem a ofertar lances por tentativa e erro, com o algoritmo Q-learning [@watkins1992qlearning], treinados sob o desenho vigente e sob cada desenho alternativo, e a comparação da etapa 6 é refeita com o lance adaptado a cada regra (H3). É a resposta computacional à objeção de que o comportamento estimado sob uma regra não serve para prever o efeito de outra [@lucas1976econometric].
